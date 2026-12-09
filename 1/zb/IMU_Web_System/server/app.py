@@ -20,7 +20,7 @@ from simple_websocket import ConnectionClosed
 from werkzeug.exceptions import HTTPException
 
 if __package__:
-    from . import database, tasks, records, assistant, images, vision
+    from . import database, tasks, records, assistant, images, vision, observations
     from .camera import BOUNDARY, CameraStream
     from .telemetry import TelemetryHub
 else:
@@ -30,6 +30,7 @@ else:
     import assistant
     import images
     import vision
+    import observations
     from camera import BOUNDARY, CameraStream
     from telemetry import TelemetryHub
 
@@ -151,6 +152,7 @@ def create_app(test_config=None):
         return device
 
     records.register_records(app, selected_device, serialize_sample)
+    observations.register(app, selected_device, DEFAULT_DEVICE)
 
     @app.get("/")
     def index():

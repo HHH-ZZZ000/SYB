@@ -1,6 +1,7 @@
 import { element, dateTime } from "../lib/format.js";
 import { DataTable } from "../components/DataTable.js";
 import { ImageViewer } from "../components/ImageViewer.js";
+import { ContextEvidence } from "../components/ContextEvidence.js";
 import { AssistantSession } from "../services/assistantSession.js";
 import { AssistantVoice } from "../services/assistantVoice.js";
 import { pageShell } from "./shared.js";
@@ -12,7 +13,7 @@ export function mount(container, { api }) {
   const panel = element(`<section class="panel assistant-panel">
     <label class="assistant-device">本次设备<select aria-label="助手设备"><option value="">请选择设备，也可在对话中说明</option></select></label>
     <p class="assistant-inventory subtle" role="status"></p>
-    <div class="assistant-examples" aria-label="输入示例"><button type="button" class="pause-button" data-request="查看上次数据">查看上次数据</button><button type="button" class="pause-button" data-request="看看刚才采集的结果">查看刚才结果</button><button type="button" class="pause-button" data-request="查询今天的历史数据">查询今天历史</button><button type="button" class="pause-button" data-request="重新采集一次">重新采集一次</button></div>
+    <div class="assistant-examples" aria-label="输入示例"><button type="button" class="pause-button" data-request="查看上次数据">查看上次数据</button><button type="button" class="pause-button" data-request="看看刚才采集的结果">查看刚才结果</button><button type="button" class="pause-button" data-request="查询今天的历史数据">查询今天历史</button><button type="button" class="pause-button" data-request="重新采集一次">重新采集一次</button><button type="button" class="pause-button" data-request="查看多源上下文">查看多源上下文</button></div>
     <section class="assistant-voice" aria-label="按键说话与语音播报">
       <div class="assistant-voice-actions"><button type="button" class="pause-button assistant-voice-start">开始说话</button><button type="button" class="pause-button assistant-voice-stop" disabled>结束说话</button><button type="button" class="pause-button assistant-speak-stop" disabled>停止播报</button><label><input class="assistant-auto-speak" type="checkbox" checked> 自动播报回答</label></div>
       <p class="assistant-asr-status" role="status"></p>
@@ -253,6 +254,11 @@ export function mount(container, { api }) {
         const table = DataTable("助手查询记录");
         table.update(message.samples);
         evidence.append(table.root);
+      }
+      if (message.evidenceContext) {
+        const context = ContextEvidence();
+        context.update(message.evidenceContext);
+        evidence.append(context.root);
       }
       row.el.querySelector(".assistant-evidence").hidden = !evidence.childElementCount;
     }

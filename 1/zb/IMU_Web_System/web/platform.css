@@ -1,3 +1,14 @@
+.source-controls { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 12px; }
+.source-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 16px; }
+.source-grid[hidden], .source-controls [hidden] { display: none; }
+.source-card { padding: 18px; min-width: 0; }
+.source-card h2 { margin: 0; font-size: 17px; }
+.source-card dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 13px; }
+.source-card dt { color: var(--secondary); }
+.source-card dd { margin: 0; overflow-wrap: anywhere; }
+.context-evidence { margin-top: 16px; overflow-wrap: anywhere; }
+.context-evidence h3 { margin: 16px 0 6px; font-size: 15px; }
+.context-evidence p { margin: 5px 0; }
 /* Platform layout extends the existing industrial cards and color tokens. */
 :root {
   --nav-width: 200px;

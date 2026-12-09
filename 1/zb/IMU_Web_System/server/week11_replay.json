@@ -1,0 +1,194 @@
+[
+  {
+    "at": 1788228602000,
+    "title": "网络有接触 · 历史位置与 no_fix",
+    "events": [
+      {
+        "source": "network",
+        "result": "success",
+        "time": "2026-09-01T02:10:00.000Z",
+        "value": {
+          "path": "教学网络事件"
+        }
+      },
+      {
+        "source": "gnss",
+        "result": "success",
+        "time": "2026-09-01T02:00:00.000Z",
+        "value": {
+          "latitude": 30,
+          "longitude": 110
+        }
+      },
+      {
+        "source": "gnss",
+        "result": "no_fix",
+        "time": "2026-09-01T02:10:01.000Z",
+        "value": null,
+        "reason": "未获得有效定位解"
+      }
+    ]
+  },
+  {
+    "at": 1788228602000,
+    "title": "同一时刻的定位报告冲突",
+    "events": [
+      {
+        "source": "network",
+        "result": "success",
+        "time": "2026-09-01T02:10:00.000Z",
+        "value": {
+          "path": "教学网络事件"
+        }
+      },
+      {
+        "source": "imu",
+        "result": "success",
+        "time": "2026-09-01T02:10:01.000Z",
+        "value": {
+          "x": 0.1,
+          "y": -0.2,
+          "z": 0.9
+        }
+      },
+      {
+        "source": "gnss",
+        "result": "success",
+        "time": "2026-09-01T02:09:59.000Z",
+        "value": {
+          "latitude": 30,
+          "longitude": 110
+        }
+      },
+      {
+        "source": "gnss",
+        "result": "success",
+        "time": "2026-09-01T02:09:59.000Z",
+        "value": {
+          "latitude": 32,
+          "longitude": 112
+        }
+      }
+    ]
+  },
+  {
+    "at": 1788228602000,
+    "title": "画面遮挡 · 人工标注与模型结果",
+    "events": [
+      {
+        "source": "network",
+        "result": "success",
+        "time": "2026-09-01T02:10:00.000Z",
+        "value": {
+          "path": "教学网络事件"
+        }
+      },
+      {
+        "source": "camera",
+        "result": "success",
+        "time": "2026-09-01T02:09:58.000Z",
+        "value": {
+          "image_record_id": 11,
+          "width": 320,
+          "height": 240
+        }
+      }
+    ],
+    "model": {
+      "inference_id": "demo-model-1",
+      "image_record_id": 11,
+      "model_name": "教学样例",
+      "model_version": "fixture",
+      "status": "accepted",
+      "label": "quality_good",
+      "score": 20,
+      "inference_time": 1788228599
+    },
+    "correction": {
+      "feedback_id": "demo-human-1",
+      "inference_id": "demo-model-1",
+      "corrected_label": "occluded",
+      "feedback_time": 1788228600
+    }
+  },
+  {
+    "at": 1788228602000,
+    "title": "观测时间未知 · 位置来源缺失",
+    "events": [
+      {
+        "source": "network",
+        "result": "success",
+        "time": "2026-09-01T02:10:00.000Z",
+        "value": {
+          "path": "教学网络事件"
+        }
+      },
+      {
+        "source": "imu",
+        "result": "success",
+        "time": null,
+        "value": {
+          "x": 0.2,
+          "y": 0,
+          "z": 1
+        }
+      }
+    ]
+  },
+  {
+    "at": 1788228602000,
+    "title": "观测新鲜 · 来源时间错开",
+    "events": [
+      {
+        "source": "network",
+        "result": "success",
+        "time": "2026-09-01T02:10:00.000Z",
+        "value": {
+          "path": "教学网络事件"
+        }
+      },
+      {
+        "source": "imu",
+        "result": "success",
+        "time": "2026-09-01T02:10:01.000Z",
+        "value": {
+          "x": 0.1,
+          "y": -0.2,
+          "z": 0.9
+        }
+      },
+      {
+        "source": "gnss",
+        "result": "success",
+        "time": "2026-09-01T02:09:58.000Z",
+        "value": {
+          "latitude": 30,
+          "longitude": 110
+        }
+      }
+    ]
+  },
+  {
+    "at": 1788228602000,
+    "title": "定位仍有效 · 超出联合时间窗",
+    "events": [
+      {
+        "source": "network",
+        "result": "success",
+        "time": "2026-09-01T02:10:00.000Z",
+        "value": {
+          "path": "教学网络事件"
+        }
+      },
+      {
+        "source": "gnss",
+        "result": "success",
+        "time": "2026-09-01T02:09:32.000Z",
+        "value": {
+          "latitude": 30,
+          "longitude": 110
+        }
+      }
+    ]
+  }
+]

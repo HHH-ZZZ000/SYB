@@ -1,5 +1,81 @@
 # 智能传感监控平台
 
+## 按需图像采集 → 视觉推理 → 主动询问（第 7–9 周）
+
+在原 **智能助手**（`#/assistant`）选择设备后，可用文字或语音走通一条完整链路：**按需拍一张环境图 → 由模型判断画面画质并保留人工纠正 → 画面不可用时系统主动询问是否重拍**。三周使用同一输入样例、同一构建版本与同一真实设备接口。
+
+| 周次 | 目标 | 说明文档 |
+| --- | --- | --- |
+| 第 7 周 | 按需环境图像采集、有效性与保留 | [server/IMAGES.md](server/IMAGES.md) |
+| 第 8 周 | 视觉推理结果、分数语义、拒识与反馈闭环 | [server/VISION.md](server/VISION.md) |
+| 第 9 周 | 视觉事件触发的主动询问、确认／忽略与冷却 | [server/VISUAL_EVENTS.md](server/VISUAL_EVENTS.md) |
+
+### 触发与停止条件
+
+- **触发**：仅由用户在助手中明确提出的拍摄或分析请求触发，或第 9 周视觉事件经用户确认后触发。没有后台定时取图，也不会自动选择数据库中的“最新图片”。
+- **停止**：设备侧没有消费者时释放摄像头资源；QMA6100P 总线与周期采集任务不受影响，继续运行。
+- **预览**：默认不启动旧的 MJPEG 预览连接，仅在启动服务前设置 `IMU_CAMERA_PREVIEW=1` 后启用。按需图像任务不依赖该开关，也不复用视频缓存帧。
+- **保留**：每台设备保留最近 20 张，另保护最近生成或读取的图片 10 分钟；过期只删文件，任务、时间与记录元数据保留，访问返回 410。
+
+### 表达什么、不表达什么
+
+第 8 周接入的是 OpenCV BRISQUE LIVE-R2 **公开预训练画质基线**（`server/models/brisque/`，本地 CPU 推理，每次运行校验权重 SHA-256，不向外部服务上传图片）。它不是本项目训练的模型，也没有人脸、身份、地点、人员安全或场景分类能力。
+
+- 原始输出是 **0–100 的失真回归分数，越低越好**；它不是置信度、准确率或遮挡概率，不能反向换算成“可用概率”。
+- 页面上的 `quality_good` / `quality_poor` / `unknown` 是**应用画质分段**，阈值 30/60 为显式可调整的试运行参数，未经校准；中间区间与特征无效一律拒识为 `unknown`，不裁剪数值制造判断。阈值可在启动后端前用 `IMU_VISION_GOOD_MAX` / `IMU_VISION_POOR_MIN` 覆盖，须满足 `0 ≤ good_max < poor_min ≤ 100`；配置错误明确返回推理失败而不猜测标签，每条记录保存当时的策略快照。
+- 模型不输出遮挡标签，也不确认画面是否符合具体使用目的；场景类别不会转换为精确位置或人身安全判断。
+- 未经校准的分数一律不写成现实正确率。人工纠正标签 `usable / unusable / occluded / unknown` 均标记为人工判断，不说成模型预测。
+
+### 主动询问与冷却
+
+画面不可用、图像无效、本次拍摄失败或模型拒识时，会在当前回复中询问一次“是否重新拍摄”。点击“重新拍摄”，或输入/说出“重拍”“是”“确认”，才会创建新图像任务并分析；点击“忽略”，或说“不用”“忽略”“算了”，则不调用设备接口，并对同一设备的同类事件进入冷却（默认 120 秒，可在助手页“视觉询问设置”设为 1–3600 秒）。冷却只限制主动打扰，用户主动发起的拍摄不受影响。确认后生成新的 request_id、任务编号、图片记录与推理编号，旧记录不覆盖。
+
+### 复现与测试
+
+第 8 周视觉推理的定向后端测试（2026-10-09 复核：12 项全部通过）：
+
+```powershell
+cd server
+../.venv/Scripts/python.exe -m unittest test_vision.VisionTests test_vision.RealBaselineTests -q
+```
+
+第 7 周图像采集与关联相关模块：
+
+```powershell
+cd server
+../.venv/Scripts/python.exe -m unittest test_images test_tasks test_capture test_assistant test_timeout -q
+```
+
+前端测试（2026-10-09 复核：58 项全部通过，需要 Node.js 18+）：
+
+```powershell
+node --test tests/test_assistant_images.mjs tests/test_vision.mjs tests/test_visual_events.mjs tests/test_assistant_requests.mjs
+```
+
+### 当前已知问题（2026-10-09 本机复核）
+
+复核时未改动任何测试或实现代码，以下是直接运行观察到的结果：
+
+| 位置 | 现象 | 归因 |
+| --- | --- | --- |
+| `server/test_images.py:188` | `test_v5_migration_preserves_samples_tasks_and_running_deadlines` 断言 `user_version` 等于 6，实际为 7，每次必现失败 | 第 8 周把 schema 由 v6 升到 v7 时，只同步了 `test_tasks.py` 与 `test_timeout.py` 的迁移断言，`test_images.py` 未同步 |
+| `server/test_tasks.py` 并发用例 | 跨实例终态竞争、并发命令领取、并发创建 UUID 三组用例不稳定，复现为 1 error + 1~2 failure，且失败的具体用例每次略有不同 | 并发时序相关，需按第 9 周集中排错环节定位是 SQLite 锁等待还是线程池调度问题 |
+
+第 8 周定向的 12 项后端用例、前端 58 项用例，以及 `test_capture`、`test_assistant`、`test_timeout` 均通过。上表两项建议正式列入第 9 周的问题归因与修复清单，修复后重新验证。
+
+### 已留存的验证证据
+
+| 项目 | 证据 |
+| --- | --- |
+| 第 7 周真实采集 | `.qa/week7-real-task.json`、`.qa/week7-task-real.jpg`（2026-09-29，3230 B，创建到解码约 1.094 秒） |
+| 第 8 周真实模型推理 | `.qa/week8-real-model-api-report.json`、`.qa/week8-live-inferences.json`、`.qa/week8-live-feedback.json` |
+| 第 9 周真实重拍闭环 | `.qa/week9-verification.json`（2026-09-30 09:41:26 实拍 4775 B → 新推理 `de65844d…`，旧推理保留） |
+| 界面截图 | `.qa/week7-assistant-real.png`、`.qa/week8-final-vision.png`、`.qa/week9-confirmation.png`、`.qa/week9-cooldown.png` |
+
+### 尚未现场验证
+
+真人麦克风说出确认/拒绝、实际听取 TTS、物理拔线或拔摄像头排线、真实镜头遮挡，以及真实设备取消中途的迟到推理，均未在硬件上验收；这些项目前只有软件隔离测试，或尚未执行。`.qa/week9-verification.json` 中 `real_voice_verified` 与 `hardware_failure_injection_verified` 均为 `false`。
+
 ## 自然语言助手
 
 重启 Flask 服务并刷新网页后，在侧栏打开 **智能助手**（`#/assistant`）。明确选择设备，或在对话中提供设备 ID，然后输入“查看上次数据”查询已有记录，输入“重新采集一次”创建一次新任务并等待真实关联结果。缺少设备或请求有歧义时会先澄清。
@@ -83,6 +159,13 @@ ESP32-S3-EYE 读取真实 QMA6100P 三轴加速度，并采集 OV2640 摄像头�
 | `server/camera.py`、`server/telemetry.py` | 单路真实视频上游缓存、同源转发和实时消息 |
 | `server/sensor.db` | 正式数据库，包含历史真实记录，不要删除 |
 | `web/index.html`、`web/style.css`、`web/app.js` | 中文工业界面、真实曲线与视频显示 |
+| `server/images.py` | 第 7 周：按需 JPEG 校验、入库、保留清理与过期处理 |
+| `server/vision.py`、`server/vision_model.py` | 第 8 周：推理接口、追加式人工反馈与 BRISQUE 模型封装 |
+| `server/models/brisque/` | BRISQUE LIVE-R2 权重、特征范围、官方 LICENSE 与来源说明 |
+| `web/services/visualEvents.js` | 第 9 周：视觉事件判定、优先级、冷却与本地交互日志 |
+| `web/services/visionTools.js` | 推理请求与人工纠正／重拍的前端入口 |
+| `server/images/` | 按需采集的 JPEG 文件目录，已加入 `.gitignore` |
+| `server/IMAGES.md`、`server/VISION.md`、`server/VISUAL_EVENTS.md` | 第 7／8／9 周功能、限制与验证记录 |
 | `design.md` | 工业视觉、布局、交互与状态规范 |
 | `test_client.py` | 独立软件测试工具，只能向自己的隔离实例发送模拟数据 |
 | `run.bat` | Windows 服务器启动入口 |
@@ -96,7 +179,7 @@ QMA 的 I²C 地址为 `0x12`（驱动也探测 `0x13`）；SDA 为 GPIO4、SCL 
 需要 Python 3.10+。双击项目中的 `run.bat`，或在 PowerShell 执行：
 
 ```powershell
-cd D:\SYB\2\zb\IMU_Web_System
+cd D:\SYB\1\zb\IMU_Web_System
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r server\requirements.txt
 .\.venv\Scripts\python.exe server\app.py
@@ -104,7 +187,7 @@ python -m venv .venv
 
 本机访问 <http://127.0.0.1:5000>；同一局域网其他设备访问 `http://电脑IPv4:5000`。服务器监听 `0.0.0.0:5000`，保持窗口打开，不要同时启动两个实例。安装依赖后可在无公网的局域网运行。网页断开后会自动重试，服务恢复后重新同步数据库历史。
 
-依赖为 Flask、Flask-Sock 和 simple-websocket。当前部署面向受信任的课程局域网，使用单个 Flask 进程；实时缓存与视频上游由该进程共享。不要直接改为多进程部署后假定进程内广播仍可互通。
+依赖为 Flask、Flask-Sock、simple-websocket，第 7 周起增加 **Pillow**（JPEG 有效性校验），第 8 周起增加 **opencv-contrib-python-headless==4.10.0.84** 与 **numpy==2.2.6**（BRISQUE 画质基线推理）。完整清单见 `server/requirements.txt`。当前部署面向受信任的课程局域网，使用单个 Flask 进程；实时缓存与视频上游由该进程共享。不要直接改为多进程部署后假定进程内广播仍可互通。
 
 ## Wi-Fi 与摄像头配置
 
@@ -133,7 +216,7 @@ Windows 防火墙需允许当前受信任网络上的 Python TCP 5000 入站；�
 
 ```powershell
 . 'D:\AI\esp\Espressif\frameworks\esp-idf-v5.4.4\export.ps1'
-cd D:\SYB\2\zb\IMU_Web_System\device
+cd D:\SYB\1\zb\IMU_Web_System\device
 python "$env:IDF_PATH\tools\idf.py" build
 python "$env:IDF_PATH\tools\idf.py" -p COM3 flash
 python "$env:IDF_PATH\tools\idf.py" -p COM3 monitor
@@ -158,21 +241,54 @@ USB 控制命令：`pause` / `resume` 只暂停或恢复上传；`wifi-reconnect
 | `POST /api/upload` | 校验并保存一条真实数据，成功返回 201 和 ID |
 | `GET /api/latest` | 最新值、总采样数量、服务器时间、10秒在线状态 |
 | `GET /api/history?limit=2000&after_id=记录ID` | 有界增量历史；省略游标时返回最近记录 |
+| `GET /api/records` | 只读历史查询，支持北京时间筛选、升降序与分页 |
+| `GET /api/records/export` | 导出当前筛选结果的完整 CSV |
+| `GET /api/devices` | 从真实数据库已有设备标识发现设备 |
 | `GET /api/time` | 局域网校时，返回 Unix 秒 |
 | `GET /api/status` | 设备状态与独立摄像头状态、实测帧率/最后帧时间 |
 | `GET /api/camera` | 实际 MJPEG 视频；相机不可用时返回 503 |
 | `WS /ws/telemetry` | 初始快照、成功入库的新记录和心跳；重连后通过历史接口补齐 |
 
+远程采集任务与助手：
+
+| 接口 | 功能 |
+| --- | --- |
+| `POST /api/task/create` | 创建采集任务，成功返回 201 与任务 UUID |
+| `GET /api/task/<request_id>` | 查询任务状态；SUCCESS 时返回关联的真实采样 |
+| `GET /api/task/latest` | 恢复最近任务编号 |
+| `GET /api/device/command` | 设备原子领取最新 PENDING 任务 |
+| `POST /api/device/task/<request_id>/status` | 设备回报 RUNNING / FAILED；不能直接回报 SUCCESS |
+| `POST /api/assistant/interpret` | 自然语言解析；缺设备或有歧义时先澄清 |
+
+第 7–9 周新增的按需图像与视觉接口：
+
+| 接口 | 功能 |
+| --- | --- |
+| `POST /api/device/task/<task_id>/image` | 设备上传本次 JPEG（`image/jpeg`，带 `X-Device-ID`、`X-Capture-Time-Ms`）；校验通过才置 SUCCESS |
+| `GET /api/images/<record_id>` | 按明确编号读取图片；过期返回 410，任务与记录元数据保留 |
+| `GET /api/vision/images/<image_id>` | 只查明确编号对应的任务；不提供“最新图片”路由 |
+| `POST /api/vision/infer` | 对明确关联的图片推理；路径由数据库获取，客户端不能传入任意路径或 URL |
+| `GET /api/vision/inferences/<id>` | 读取原预测及其纠正／重拍记录 |
+| `POST /api/vision/feedback` | 追加 correction 或 retake 反馈，不能更新原预测 |
+
 三轴上传仍使用 `device`、`sensor="QMA6100P"`、`acc_x`、`acc_y`、`acc_z`、`timestamp`，原有设备格式保持兼容。可选 `gyro_x/y/z` 省略或为 null 时保存 SQL NULL；只有真实陀螺仪扩展接入后才能提供完整、有限数值的三元组，不能混用加速度的 ±2g 校验范围。布尔值、非法日期、非有限值、错误传感器、未知字段会被拒绝；错误请求不刷新在线状态。
 
-数据库结构版本 3：`id, device, sensor, acc_x, acc_y, acc_z, timestamp, received_at, gyro_x, gyro_y, gyro_z`。已知版本2的三轴数据库在事务中添加三个可空列，原记录、时间和 ID 不变；未知非空旧结构停止自动迁移，保留数据等待检查。迁移前应使用 SQLite backup 制作一致性备份，不能在运行时只复制主文件而遗漏 WAL。
+`sensor_data` 表结构自版本 3 起保持不变：`id, device, sensor, acc_x, acc_y, acc_z, timestamp, received_at, gyro_x, gyro_y, gyro_z`。已知版本2的三轴数据库在事务中添加三个可空列，原记录、时间和 ID 不变；未知非空旧结构停止自动迁移，保留数据等待检查。迁移前应使用 SQLite backup 制作一致性备份，不能在运行时只复制主文件而遗漏 WAL。
+
+当前 schema 版本为 **7**：第 7 周由 v5 事务迁移至 v6（新增 `image_records`），第 8 周由 v6 迁移至 v7（新增 `vision_inferences`、`vision_feedback`）。迁移只增表，不重建采样表，不改动 IMU 与图像任务数据；本地迁移前备份位于 `.qa/week7-before/sensor.db` 与 `.qa/week8-before/sensor.db`，不要用旧备份覆盖新增记录。
+
+| 表 | 用途 |
+| --- | --- |
+| `image_records` | 按需采集记录：任务编号、设备、设备拍摄时间、接收时间、SHA-256、字节数、尺寸、保留到期 |
+| `vision_inferences` | 推理结果：推理编号、助手 request_id、图片与任务编号、设备、拍摄时间、模型名与版本、标签、分数、状态、原因、策略快照与原始输出 |
+| `vision_feedback` | 追加式人工反馈：纠正标签或重拍关联，原预测保留不被覆盖 |
 
 网页的实时与历史缓存覆盖 120秒×10Hz，按真实记录 ID 去重。冻结只冻结曲线，设备状态和数值继续更新。页面隐藏时减少实时请求与视频负担，恢复可见后重新同步。
 
 ## 隔离软件测试
 
 ```powershell
-cd D:\SYB\2\zb\IMU_Web_System
+cd D:\SYB\1\zb\IMU_Web_System
 .\.venv\Scripts\python.exe -m unittest discover -s server -v
 .\.venv\Scripts\python.exe test_client.py --samples 20 --interval 0.1 --verify
 ```
@@ -195,6 +311,8 @@ node --test tests/test_dashboard.cjs
 4. 分别测试上传暂停、摄像头停止、Wi-Fi 断开、服务器重启；确认独立状态和自动恢复，历史数据不丢失。
 5. 检查30/60/120秒窗口、冻结/恢复、历史列表、桌面和手机布局。
 6. 测量 Flask 进程 CPU、API 响应时间、视频流量及持续入库，记录环境与测量时段，不用配置值代替实测结果。
+7. 在助手中拍一张环境图，核对图片、设备拍摄时间、任务编号与图片记录编号四者一致；摄像头不可用或图像无效时确认返回明确失败状态，不会用上一次成功的图片顶替。
+8. 分析图片后核对标签、分数、模型版本与限制说明是否一并展示；提交人工纠正后确认原预测未被覆盖；模型拒识时确认只询问一次，忽略后进入冷却且不再打扰。
 
 硬件参考：[ESP32-S3-EYE 官方板卡说明](https://github.com/espressif/esp-bsp/blob/master/bsp/esp32_s3_eye/README.md)、[官方摄像头组件](https://github.com/espressif/esp32-camera/tree/v2.1.3)。
 

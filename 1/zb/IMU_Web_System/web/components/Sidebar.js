@@ -4,6 +4,7 @@ export const routes = [
   ["dashboard", "首页总览", "dashboard"],
   ["monitor", "设备监控", "monitor"],
   ["realtime", "实时数据", "realtime"],
+  ["sources", "多源状态", "chip"],
   ["history", "历史数据", "history"],
   ["assistant", "智能助手", "assistant"],
   ["settings", "系统设置", "settings"],

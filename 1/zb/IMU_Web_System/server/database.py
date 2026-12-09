@@ -7,7 +7,12 @@ from pathlib import Path
 
 from flask import current_app, g
 
-SCHEMA_VERSION = 7
+if __package__:
+    from .observations import install as install_observations
+else:
+    from observations import install as install_observations
+
+SCHEMA_VERSION = 8
 
 class TaskConflict(ValueError):
     """A valid request conflicts with a task's owner, state or saved result."""
@@ -52,7 +57,7 @@ def init_app(app):
             types = {"id": "INTEGER", "device": "TEXT", "sensor": "TEXT", "timestamp": "TEXT",
                      "acc_x": "REAL", "acc_y": "REAL", "acc_z": "REAL", "received_at": "REAL",
                      "gyro_x": "REAL", "gyro_y": "REAL", "gyro_z": "REAL"}
-            known = (columns == legacy_columns and version == 2) or (columns == expected and version in (3, 4, 5, 6, 7))
+            known = (columns == legacy_columns and version == 2) or (columns == expected and version in (3, 4, 5, 6, 7, 8))
             known = known and all(
                 row[2].upper() == types.get(row[1])
                 and row[3] == int(row[1] not in gyro_columns | {"id"})
@@ -202,6 +207,7 @@ def init_app(app):
                 CHECK((kind = 'correction' AND corrected_label IS NOT NULL AND new_task_id IS NULL)
                     OR (kind = 'retake' AND corrected_label IS NULL AND new_task_id IS NOT NULL))
             )""")
+            install_observations(db)
             db.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
             db.commit()
         except Exception:

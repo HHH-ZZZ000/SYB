@@ -1,0 +1,25 @@
+{
+  "device": "ESP32_S3_EYE",
+  "transport": "COM3 USB 115200 -> local verification adapter -> temporary SQLite -> Flask HTTP -> browser",
+  "origin": "device",
+  "sample": {
+    "result": "success",
+    "raw_time": null,
+    "observed_ms": null,
+    "received_ms": 1796829461090,
+    "value": {
+      "x": -0.06616,
+      "y": -0.12207,
+      "z": -0.97852,
+      "magnitude": 0.98832,
+      "sequence": 3546,
+      "uptime_ms": 358676,
+      "raw": "I (358676) IMU: ACC seq=3546 X=-0.06616 g Y=-0.12207 g Z=-0.97852 g MAG=0.98832 g"
+    },
+    "channel": "serial",
+    "reason": "串口仅提供开机计时，缺少可核验的观测日历时间。",
+    "ref": 1
+  },
+  "network_attempt": null,
+  "gnss_available": false
+}

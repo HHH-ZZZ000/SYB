@@ -76,6 +76,20 @@ def time_filters(message, now):
             "end": end.isoformat(sep=" ") if end else ""}
 
 
+def context_topic(message):
+    # Full utterances only. A status question never authorizes another tool.
+    phrase = message.rstrip("？?。！!").strip()
+    for topic, pattern in (
+        ("all", r"(?:查看|看看|查询)?(?:当前)?(?:多源上下文|多源状态|设备上下文)"),
+        ("position", r"查看定位依据|当前定位如何|(?:设备)?(?:现在|当前)(?:在)?哪(?:里|儿)?|网络在线(?:就)?代表定位成功吗"),
+        ("motion", r"查看运动依据|(?:设备)?(?:现在|当前)(?:是否移动|在移动吗|在动吗)"),
+        ("vision", r"查看画面依据|(?:摄像头|镜头|画面)遮挡(?:有危险吗|意味着危险吗|能判断危险吗)"),
+    ):
+        if re.fullmatch(pattern, phrase):
+            return topic
+    return None
+
+
 def interpret(message, context, devices, aliases=None, now=None):
     if not isinstance(message, str) or not message.strip() or len(message) > 500:
         raise ValueError("请输入 1 到 500 个字符的请求。")
@@ -108,6 +122,13 @@ def interpret(message, context, devices, aliases=None, now=None):
         return {"status": status, "message": text, "parser": "local_rules",
                 "intent": params["intent"] if params else None, "parameters": params,
                 "context": {"device": device, "pending": wait}, "devices": choices}
+
+    topic = context_topic(message)
+    if topic:
+        if current not in ids:
+            return reply("clarify", "请选择设备后再查询多源上下文。", device=None)
+        return reply("ready", "已识别多源上下文查询。",
+                     params={"intent": "query_context", "device": current, "topic": topic})
 
     if message in ("取消", "算了", "停止", "不用了"):
         return reply("clarify", "已取消待澄清的请求。已有采集任务不会因此被取消。")

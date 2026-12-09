@@ -1,6 +1,7 @@
 import { query_existing_data, collect_new_data, wait_for_collection } from "./assistantTools.js";
 import { analyze_image, explicit_image, save_feedback } from "./visionTools.js";
 import { VisualEventLog, visualEventOf } from "./visualEvents.js";
+import { buildContext } from "../models/interactionContext.js";
 
 const CANCEL = /^(取消|算了|停止这个任务|取消当前任务|不用了|停止)[。！!\s]*$/;
 const STOP_SPEECH = /^停止播报[。！!\s]*$/;
@@ -332,7 +333,15 @@ export class AssistantSession {
       this.clearContext();
       let result;
       const analyzing = parsed.intent === "vision_analyze";
-      if (parsed.intent === "query_existing") {
+      if (parsed.intent === "query_context") {
+        const { device, topic } = parsed.parameters;
+        const snapshot = await api.fetchJson(`/api/observations?context=1&device=${encodeURIComponent(device)}`);
+        if (snapshot.device !== device || !["device", "simulation"].includes(snapshot.origin))
+          throw new Error("Unexpected observation source");
+        const context = buildContext(snapshot, topic);
+        this.apply(request, { status: "success", kind: "context", device, message: context.message, evidenceContext: context });
+        return;
+      } else if (parsed.intent === "query_existing") {
         result = await query_existing_data(api, parsed.parameters, { lastTask: this.lastTask });
       } else if (analyzing && parsed.parameters.mode === "image_existing") {
         const image = parsed.parameters.image_record_id

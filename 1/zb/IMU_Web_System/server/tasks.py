@@ -10,8 +10,10 @@ from flask import current_app
 
 if __package__:
     from .database import get_db, TaskConflict
+    from .observations import record_poll
 else:
     from database import get_db, TaskConflict
+    from observations import record_poll
 
 
 DEVICE_PATTERN = re.compile(r"[A-Za-z0-9_-]{1,64}\Z")
@@ -125,6 +127,7 @@ def claim_command(device):
     with db:
         db.execute("BEGIN IMMEDIATE")
         # Increasing IDs define creation order even if the wall clock changes.
+        record_poll(db, device)  # Independent evidence of HTTP contact even without an IMU sample.
         task = db.execute("""
             SELECT request_id, action, created_at FROM tasks
             WHERE device = ? AND status = 'PENDING' ORDER BY id DESC LIMIT 1

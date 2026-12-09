@@ -2,6 +2,7 @@ const loaders = {
   dashboard: () => import("./pages/Dashboard.js"),
   monitor: () => import("./pages/DeviceMonitor.js"),
   realtime: () => import("./pages/RealTimeData.js"),
+  sources: () => import("./pages/SourceStatus.js"),
   history: () => import("./pages/HistoryData.js"),
   assistant: () => import("./pages/Assistant.js"),
   cameras: () => import("./pages/CameraManage.js"),
