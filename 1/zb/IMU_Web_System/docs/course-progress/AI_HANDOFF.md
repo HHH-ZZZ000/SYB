@@ -1,5 +1,9 @@
 # 后续 AI 协作交接
 
+**2026-12-10 · SYB-W13。** 现有设备工程新增可选 `IMU_TARGET_INFERENCE`，复用端侧课 ESP-DL 原模型。加入 USB 串口回执与「推理能力」页，Flask 视觉记录含主机位置及耗时。5073 为进程级回环验收实例，5 次真主机 BRISQUE 及浏览器通过；普通和 W13 固件均编译成功。板上仍为旧采集固件，刷写和实体 T09 待验。整周部分完成，停在第 13 周。[交付报告](week-13/WEEK13_REPORT.md)
+
+**2026-12-10 · SYB-W12。** 智能助手新增「提醒与偏好」。前端沿用结构化视觉事件及人工纠正 API，标签页偏好、去重和短期状态由 `VisualEventLog` 保存，`AssistantSession` 处理到期重验证。5072 为标注模拟数据的临时验收实例。Node 87/87，Python 41/42，唯一失败为历史 schema 断言。整周部分完成，独立个人工程接入及现场验收待补，本轮停止于 W12。[交付报告](week-12/WEEK12_REPORT.md)
+
 **2026-12-09 · SYB-W11 交接。** 新入口位于多源状态页和助手“查看多源上下文”。`/api/observations?context=1` 复用 W10 快照，`web/models/interactionContext.js` 以规则 w11.1 输出可追溯回复。5071 回环实例使用临时库，回放明确标注 W11-DEMO。Python 30/30、Node 82/82，并有浏览器证据。整周部分完成，个人工程迁移及教师验收待补，本轮停在 W11。[第 11 周交付](week-11/WEEK11_REPORT.md)
 
 **2026-12-09 夜间接续 · W10 已开发，等待二次验收。** 当前代码 schema 8，正式库本轮保持 v7。新入口 `#/sources`、只读 `/api/observations`、`server/observations.py` 和 `web/models/sourceState.js`。四个来源独立判断；教学 GNSS 不写真实库。硬件证据为 23:17:41.090 收到的 USB 真样本 #1（seq=3546），没有可核验的墙上观测时间。热点直传和独立个人项目迁移仍待验。复验请先读本周文档，以下为此前审计，不能把其中“缺多源页面”当成当前结论。 [本周报告](week-10/WEEK10_REPORT.md) · [测试及局限](week-10/TIME_PROCESSING_TESTS.md)

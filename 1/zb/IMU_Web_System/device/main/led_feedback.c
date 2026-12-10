@@ -20,8 +20,18 @@ static void led_task(void *unused)
     for (;;) {
         led_feedback_state_t next;
         if (xQueueReceive(feedback_events, &next, pdMS_TO_TICKS(25)) == pdTRUE) {
+#ifdef IMU_TARGET_INFERENCE
+            // Inference feedback never replaces an active physical-button indication.
+            if (next == LED_FEEDBACK_INFERENCE_SUCCESS || next == LED_FEEDBACK_INFERENCE_ERROR) {
+                next = state != LED_FEEDBACK_OFF ? state :
+                    next == LED_FEEDBACK_INFERENCE_SUCCESS ? LED_FEEDBACK_SUCCESS : LED_FEEDBACK_ERROR;
+                if (next != state) started_us = esp_timer_get_time();
+            } else
+#endif
+            {
+                started_us = esp_timer_get_time();
+            }
             state = next;
-            started_us = esp_timer_get_time();
         }
         int64_t elapsed_ms = (esp_timer_get_time() - started_us) / 1000;
         bool on = false;
@@ -31,6 +41,10 @@ static void led_task(void *unused)
         case LED_FEEDBACK_SUCCESS: on = elapsed_ms < 1000; break;
         case LED_FEEDBACK_ERROR: on = elapsed_ms < 600 && (elapsed_ms / 100) % 2 == 0; break;
         case LED_FEEDBACK_OFF: break;
+#ifdef IMU_TARGET_INFERENCE
+        case LED_FEEDBACK_INFERENCE_SUCCESS:
+        case LED_FEEDBACK_INFERENCE_ERROR: break; // Mapped on dequeue.
+#endif
         }
         if (on != previous_on) {
             /* GPIO3 is open-drain: 1 releases the pin; it never drives high. */
@@ -70,3 +84,10 @@ void led_feedback_show(led_feedback_state_t state)
 {
     if (feedback_events) xQueueOverwrite(feedback_events, &state);
 }
+#ifdef IMU_TARGET_INFERENCE
+void led_feedback_show_inference(bool success)
+{
+    led_feedback_state_t state = success ? LED_FEEDBACK_INFERENCE_SUCCESS : LED_FEEDBACK_INFERENCE_ERROR;
+    if (feedback_events) xQueueSend(feedback_events, &state, 0);
+}
+#endif

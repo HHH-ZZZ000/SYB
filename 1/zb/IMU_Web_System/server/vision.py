@@ -126,7 +126,10 @@ def register_vision(app):
                 if not 0 <= good < poor <= 100:
                     raise ValueError("Invalid quality-band configuration")
                 policy.update(good_max=good, poor_min=poor)
+                start = time.perf_counter()
                 raw = model.predict(data, app.config["VISION_MODEL_DIRECTORY"])
+                raw["pipeline_ms"] = round((time.perf_counter() - start) * 1000, 3)
+                raw["execution_site"] = "flask_host_cpu"
                 score = raw["score"]
                 label, status, reason = model.decide(raw, good, poor)
             except model.ModelUnavailable as error:

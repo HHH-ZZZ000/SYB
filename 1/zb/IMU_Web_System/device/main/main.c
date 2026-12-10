@@ -22,6 +22,12 @@
 #include "freertos/task.h"
 #include "nvs_flash.h"
 #include "config.local.h"
+#ifdef IMU_TARGET_INFERENCE
+#include "target_inference.h"
+#define USB_CONSOLE_STACK 8192
+#else
+#define USB_CONSOLE_STACK 3072
+#endif
 #include "qma6100p.h"
 #include "camera_monitor.h"
 #include "button_capture.h"
@@ -561,9 +567,19 @@ static void console_task(void *unused)
 {
     char command[32];
     ESP_LOGI(TAG, "USB commands: pause / resume / wifi-reconnect / camera-off / camera-on");
+#ifdef IMU_TARGET_INFERENCE
+    ESP_LOGI(TAG, "USB inference: sin <8 lowercase hex digits> <0-360 degrees>");
+#endif
     while (true) {
         if (fgets(command, sizeof(command), stdin) != NULL) {
             command[strcspn(command, "\r\n")] = '\0';
+#ifdef IMU_TARGET_INFERENCE
+            target_inference_status_t inference = target_inference_command(command);
+            if (inference != TARGET_INFERENCE_NOT_HANDLED) {
+                led_feedback_show_inference(inference == TARGET_INFERENCE_SUCCESS);
+                continue;
+            }
+#endif
             if (strcmp(command, "pause") == 0) {
                 xEventGroupSetBits(status_bits, UPLOAD_PAUSED);
                 ESP_LOGI(TAG, "UPLOAD_PAUSED; any in-flight request may finish; sensor still reads real data");
@@ -629,7 +645,7 @@ void app_main(void)
     ESP_ERROR_CHECK(esp_wifi_set_ps(WIFI_PS_NONE));
     if (xTaskCreate(sensor_task, "qma_sensor", 4096, NULL, 5, NULL) != pdPASS ||
         xTaskCreate(uploader_task, "imu_upload", 8192, NULL, 4, NULL) != pdPASS ||
-        xTaskCreate(console_task, "imu_console", 3072, NULL, 3, NULL) != pdPASS) {
+        xTaskCreate(console_task, "imu_console", USB_CONSOLE_STACK, NULL, 3, NULL) != pdPASS) {
         ESP_LOGE(TAG, "Task creation failed; restart required");
     }
     esp_err_t camera_err = camera_monitor_start(i2c_mutex);

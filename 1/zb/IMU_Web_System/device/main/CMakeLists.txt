@@ -6,3 +6,7 @@ idf_component_register(
     INCLUDE_DIRS "."
     PRIV_REQUIRES esp_driver_i2c esp_driver_gpio esp_adc esp_timer esp_wifi esp_event esp_netif nvs_flash esp_http_client esp_http_server esp_psram esp32-camera lwip json
 )
+if(IMU_TARGET_INFERENCE)
+    idf_component_optional_requires(PRIVATE target_inference)
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE IMU_TARGET_INFERENCE=1)
+endif()

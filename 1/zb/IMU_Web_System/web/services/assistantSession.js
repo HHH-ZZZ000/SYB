@@ -1,12 +1,13 @@
 import { query_existing_data, collect_new_data, wait_for_collection } from "./assistantTools.js";
 import { analyze_image, explicit_image, save_feedback } from "./visionTools.js";
-import { VisualEventLog, visualEventOf } from "./visualEvents.js";
+import { VisualEventLog, SUPPRESSION_LABELS, visualEventOf } from "./visualEvents.js";
 import { buildContext } from "../models/interactionContext.js";
 
 const CANCEL = /^(取消|算了|停止这个任务|取消当前任务|不用了|停止)[。！!\s]*$/;
 const STOP_SPEECH = /^停止播报[。！!\s]*$/;
 const VISUAL_CONFIRM = /^(重拍|是|确认|好的?|重新拍(?:摄)?(?:一张)?|重新拍一张照片)[。！!\s]*$/;
 const VISUAL_IGNORE = /^(不用|不用了|忽略|算了|不拍了|不需要|不要|否)[。！!\s]*$/;
+const VISUAL_LATER = /^(稍后|稍后提醒|晚点提醒|过会儿提醒)[。！!\s]*$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const aborted = () => Object.assign(new Error("Request no longer current"), { name: "AbortError" });
 function interactionId() {
@@ -39,6 +40,9 @@ export class AssistantSession {
     this.storage = storage;
     this.visualEvents = new VisualEventLog(storage, visualOptions);
     this.awaitingVisualEvent = null;
+    this.snoozedReminder = null;
+    this.setReminderTimer = visualOptions.setTimer || ((callback, delay) => setTimeout(callback, delay));
+    this.clearReminderTimer = visualOptions.clearTimer || (timer => clearTimeout(timer));
     this.context = { device: null, pending: null };
     this.shortContext = null;
     this.messages = [];
@@ -103,6 +107,7 @@ export class AssistantSession {
       this.invalidate(this.requests.get(this.currentRequestId), false);
       this.state = "idle"; this.stopSpeaking();
     }
+    if (this.snoozedReminder?.event.device_id !== device) this.clearSnoozedReminder(true);
     if (this.imageContext?.device !== device) this.imageContext = null;
     this.context.device = device || null;
     if (this.shortContext) this.shortContext.device = this.context.device;
@@ -128,6 +133,7 @@ export class AssistantSession {
   }
   invalidate(request, cancelled) {
     if (!request) return;
+    if (this.snoozedReminder?.owner === request) this.clearSnoozedReminder(true);
     if (this.awaitingVisualEvent?.request_id === request.request_id) {
       this.visualEvents.decide(this.awaitingVisualEvent, cancelled ? "cancelled" : "superseded");
       this.awaitingVisualEvent = null;
@@ -154,6 +160,7 @@ export class AssistantSession {
     this.emit();
   }
   begin(text, continuationContext = null) {
+    this.clearSnoozedReminder(true);
     const previous = this.requests.get(this.currentRequestId);
     if (previous && (this.busy || this.state === "clarifying" || this.pendingTask || this.awaitingVisualEvent)) this.invalidate(previous, false);
     this.stopSpeaking();
@@ -263,17 +270,21 @@ export class AssistantSession {
       image_task_id: result.image?.task_id || result.requestId || request.task_id || null,
       device_id: result.device, event_type: evidence.event_type, category: evidence.category,
       event_time: this.visualEvents.now(), status: "recorded", question: evidence.question,
+      preference_version: this.visualEvents.version,
       decision: null, decision_time: null, cooldown_until: null };
     if (evidence.event_type !== candidate.event_type && availability?.camera?.last_capture)
       event.device_evidence_task_id = availability.camera.last_capture.request_id;
+    event.identity = this.visualEvents.identity(event);
     if (evidence.question) {
       event.cooldown_until = this.visualEvents.cooldownUntil(event);
-      if (event.cooldown_until > event.event_time) {
-        event.status = "suppressed"; event.reason = "cooldown"; request.suppressAutoSpeak = true;
+      const suppression = this.visualEvents.suppression(event);
+      if (suppression) {
+        event.status = "suppressed"; event.reason = suppression; request.suppressAutoSpeak = true;
       } else if (!availability || result.resumable) {
         event.status = "deferred"; event.reason = result.resumable ? "task_still_pending" : "device_status_unconfirmed";
       } else {
         event.status = "awaiting_confirmation"; this.awaitingVisualEvent = event;
+        this.visualEvents.shown(event);
       }
     }
     request.visualEvent = this.visualEvents.append(event);
@@ -284,7 +295,7 @@ export class AssistantSession {
     else if (evidence.event_type === "capture_failed" && candidate.event_type === "visual_uncertain")
       result = { ...result, status: "error", message: "最近拍摄任务执行失败。原图片的未知结果仍保留，当前优先反馈设备拍摄问题。" };
     if (event.status === "suppressed" && candidate.event_type === "visual_uncertain")
-      result = { ...result, message: `本次视觉结果仍为未知 / 拒识；同类提示处于冷却中，本次不再询问。\n${result.inference.score_semantics}` };
+      result = { ...result, message: `本次视觉结果仍为未知 / 拒识。${SUPPRESSION_LABELS[event.reason]}。\n${result.inference.score_semantics}` };
     return { ...result, visual_event: event };
   }
   async decideVisual(event, decision, text) {
@@ -293,12 +304,83 @@ export class AssistantSession {
     this.visualEvents.decide(event, decision);
     this.awaitingVisualEvent = null; owner.status = owner.answer.status; this.state = "idle";
     this.stopSpeaking();
-    if (decision === "ignored") {
+    if (decision === "ignored" || decision === "snoozed") {
       this.messages.push({ role: "user", message: text, request_id: owner.request_id });
+      if (decision === "snoozed") this.scheduleReminder(owner, event);
       this.emit(); return; // No task call and no automatic reply/speech after refusal.
     }
     return this.send("看看当前画面是否可用", { device: event.device_id,
       ...(event.inference_id ? { retakeFrom: event.inference_id } : {}), confirmedVisualEvent: event });
+  }
+  clearSnoozedReminder(ended = false) {
+    if (!this.snoozedReminder) return;
+    if (ended) {
+      this.snoozedReminder.event.reason = "request_ended";
+      this.visualEvents.persist();
+    }
+    this.clearReminderTimer(this.snoozedReminder.timer);
+    this.snoozedReminder = null;
+  }
+  scheduleReminder(owner, event) {
+    this.clearSnoozedReminder();
+    const pending = { owner, event };
+    this.snoozedReminder = pending;
+    pending.timer = this.setReminderTimer(() => this.returnReminder(pending), Math.max(0, event.snooze_until - this.visualEvents.now()));
+    pending.timer?.unref?.();
+  }
+  async returnReminder(pending) {
+    const { owner, event } = pending;
+    const active = () => this.snoozedReminder === pending && this.isCurrent(owner) && !this.busy;
+    if (!active()) return;
+    if (this.visualEvents.now() < event.snooze_until) {
+      this.scheduleReminder(owner, event);
+      return;
+    }
+    let state;
+    try { state = await this.scopedApi(owner).fetchJson(`/api/status?device=${encodeURIComponent(event.device_id)}`); }
+    catch { /* Missing status evidence cannot reopen a reminder. */ }
+    if (!active()) return;
+    this.clearSnoozedReminder();
+    const suppression = this.visualEvents.suppression(event, true);
+    if (suppression || state?.device !== event.device_id || state?.status !== "online"
+        || state.camera?.mode === "camera_unavailable") {
+      event.status = "deferred";
+      event.reason = suppression || "device_status_unconfirmed";
+    } else {
+      event.status = "awaiting_confirmation";
+      event.reason = null;
+      event.reminded_at = this.visualEvents.now();
+      event.preference_version = this.visualEvents.version;
+      this.awaitingVisualEvent = event;
+      this.state = owner.status = "awaiting_confirmation";
+      if (this.autoSpeak()) this.speakCurrent();
+    }
+    this.visualEvents.persist();
+    this.emit();
+  }
+  updateReminderPreferences(changes) {
+    this.visualEvents.configure(changes);
+    this.applyReminderPreferences();
+  }
+  restoreReminderPreferences(action, version) {
+    this.visualEvents.restore(action, version);
+    this.clearSnoozedReminder(true);
+    this.applyReminderPreferences();
+  }
+  applyReminderPreferences() {
+    const event = this.awaitingVisualEvent;
+    const reason = event && this.visualEvents.suppression(event, true);
+    if (reason) {
+      event.reason = reason;
+      event.status = "suppressed";
+      this.awaitingVisualEvent = null;
+      const owner = this.requests.get(event.request_id);
+      if (owner) owner.status = owner.answer.status;
+      this.state = "idle";
+      this.stopSpeaking();
+      this.visualEvents.persist();
+    }
+    this.emit();
   }
   async send(message, target = {}) {
     const text = message.trim();
@@ -307,6 +389,7 @@ export class AssistantSession {
     if (target.visualEventId && target.visualEventId !== this.awaitingVisualEvent?.event_id) return;
     if (this.awaitingVisualEvent && VISUAL_CONFIRM.test(text)) return this.decideVisual(this.awaitingVisualEvent, "confirmed", text);
     if (this.awaitingVisualEvent && VISUAL_IGNORE.test(text)) return this.decideVisual(this.awaitingVisualEvent, "ignored", text);
+    if (this.awaitingVisualEvent && VISUAL_LATER.test(text)) return this.decideVisual(this.awaitingVisualEvent, "snoozed", text);
     if (this.busy && VISUAL_CONFIRM.test(text) && this.requests.get(this.currentRequestId)?.confirmedVisualEvent) return;
     if (CANCEL.test(text)) { this.cancel(); return; }
     // Keep only the prior unfinished parameter set. The existing parser decides
@@ -339,7 +422,8 @@ export class AssistantSession {
         if (snapshot.device !== device || !["device", "simulation"].includes(snapshot.origin))
           throw new Error("Unexpected observation source");
         const context = buildContext(snapshot, topic);
-        this.apply(request, { status: "success", kind: "context", device, message: context.message, evidenceContext: context });
+        this.apply(request, { status: "success", kind: "context", device, message: context.message, evidenceContext: context,
+          reminder_version: this.visualEvents.version });
         return;
       } else if (parsed.intent === "query_existing") {
         result = await query_existing_data(api, parsed.parameters, { lastTask: this.lastTask });
@@ -422,6 +506,8 @@ export class AssistantSession {
       const result = await save_feedback(this.api, { inference_id: message.inference.inference_id,
         kind: "correction", corrected_label: label });
       (message.feedback ||= []).push(result); // Append human feedback; never rewrite inference or trigger speech.
+      this.visualEvents.correct(message.inference.device || message.device, label, message.inference.inference_id,
+        result.feedback_id, message.visual_event);
       if (label === "usable" && this.awaitingVisualEvent?.inference_id === message.inference.inference_id &&
           this.isCurrent(this.requests.get(message.request_id))) {
         this.visualEvents.decide(this.awaitingVisualEvent, "human_usable", "ignored");
@@ -429,6 +515,7 @@ export class AssistantSession {
         this.requests.get(message.request_id).status = message.status;
         this.state = "idle"; this.stopSpeaking();
       }
+      this.applyReminderPreferences();
     } catch { message.feedbackError = "人工纠正未保存，请检查连接后重试。"; }
     finally { message.savingFeedback = false; this.emit(); }
   }

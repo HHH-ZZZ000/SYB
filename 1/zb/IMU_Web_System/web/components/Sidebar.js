@@ -7,6 +7,7 @@ export const routes = [
   ["sources", "多源状态", "chip"],
   ["history", "历史数据", "history"],
   ["assistant", "智能助手", "assistant"],
+  ["inference", "推理能力", "chip"],
   ["settings", "系统设置", "settings"],
 ];
 export function Sidebar() {

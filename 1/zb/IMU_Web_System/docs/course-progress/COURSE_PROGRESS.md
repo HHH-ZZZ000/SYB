@@ -1,5 +1,9 @@
 # 18 周课程进度对照
 
+**2026-12-10 · SYB-W13 为 🟠 部分完成。** 真主机推理与能力区分已验，可选 ESP32 推理固件已编译。刷写授权、实物推理及 T09 实体反馈待补。[第 13 周报告](week-13/WEEK13_REPORT.md)
+
+**2026-12-10 · SYB-W12 为 🟠 部分完成。** 五类反馈、去重、冷却与版本回退已通过软件及浏览器复核。独立个人项目迁移与现场验收待完成。[第 12 周报告](week-12/WEEK12_REPORT.md)
+
 **2026-12-09 · SYB-W11 当前状态为 🟠 部分完成。** 三层上下文、来源时间窗、可追溯回复、冲突及缺失回放通过本地软件和浏览器验证。独立个人迁移、真实多源联调与教师验收待补。下方原审计表为历史基线。[第 11 周交付报告](week-11/WEEK11_REPORT.md)
 
 **2026-12-09 夜间增补 · W10 仍为 🟠 部分完成。** 开发主线现已进入第 10 周。独立状态页和 W10-T01～T11 软件/回放证据齐全，T12 本次用真 QMA6100P、COM3、隔离 SQLite 及浏览器复验；板端热点 HTTP 直传和独立个人项目迁移仍待验。下表和统计为先前审计快照，周数统计未因局部实测而上调。 [本周逐项验收](week-10/WEEK10_REPORT.md)
@@ -23,8 +27,8 @@
 | [9](https://ai.openkub.com/courses/ai-interaction-ux/#week-09) | 视觉事件、确认/忽略/冷却、中期测试 | 🟠 部分完成 | 事件优先级、一次确认、会话冷却、旧请求隔离；有真实重拍、新推理和拒绝不重拍记录 | [分类/冷却](../../web/services/visualEvents.js)、[会话协调](../../web/services/assistantSession.js#L238)、[中期历史证据](../../server/VISUAL_EVENTS.md)、`.qa/week9-verification.json` | 同版本语音/视觉/实体联合演示、首轮同伴任务原始记录、个人迁移选题及闭合修复记录 | T08/T12，确认/忽略/过期、模型与采集失败、语音选择，按三类原因记录 | P1 |
 | [10](https://ai.openkub.com/courses/ai-interaction-ux/#week-10) | 独立多源观测与当前状态 | 🟠 部分完成 | IMU 采样/接收时间分列、IMU 新鲜度和摄像头模式；已有历史图时间；拒绝假陀螺仪 | [latest_payload](../../server/app.py#L265)、[toDevice](../../web/models/Device.js#L26)、[图像记录](../../server/database.py#L93) | 缺统一多源状态页及各源“未尝试/失败/成功/陈旧”、独立年龄和来源、回放标签与原时保留；没有 GNSS/no_fix 功能 | T06/T07，真 IMU＋已验证第二来源或标注回放，模拟旧位置＋新 no_fix/网络在线 | P2 |
 | [11](https://ai.openkub.com/courses/ai-interaction-ux/#week-11) | 从多源证据解释和追问 | 🟠 部分完成 | 三层对照、异步证据窗、规则版本及可追溯回复，T07 软件与回放复核 | [本周报告](week-11/WEEK11_REPORT.md) · [冲突测试](week-11/CONFLICT_TESTS.md) | 独立个人工程迁移 | 教师验收与真实多源联调 | P2 |
-| [12](https://ai.openkub.com/courses/ai-interaction-ux/#week-12) | 用户纠错改变提醒、可撤回 | 🟠 部分完成 | 原推理与人工纠正持久化分开，忽略/部分可用纠正影响会话内冷却 | [反馈接口](../../server/vision.py#L165)、[决定和冷却记录](../../web/services/visualEvents.js) | 提醒偏好查看、关闭、稍后、恢复默认、版本/撤回、按事件 ID 重放去重、前后对照 | T08，重放同一事件、关闭后不提醒、恢复默认且有版本记录 | P2 |
-| [13](https://ai.openkub.com/courses/ai-interaction-ux/#week-13) | 目标端真实推理和联网服务 | ❌ 未完成 | 项目目前在电脑 CPU 做视觉；同 Git 根另有独立 sin_model 教学示例可参考 | [BRISQUE](../../server/vision_model.py)、[固件构建组件](../../device/main/CMakeLists.txt)、`1/cww/mvp/microcourses/03_run_sin_model/main/app_main.cpp`（相对 Git 根） | 本项目无目标端推理调用、版本/性能对照、断外网本地推理实体反馈及能力矩阵 | T09，接课程认可板端/目标端接口，断外网后实物输入→真实推理→实体反馈 | P2 |
+| [12](https://ai.openkub.com/courses/ai-interaction-ux/#week-12) | 用户纠错改变提醒、可撤回 | 🟠 部分完成 | 五类反馈、短期暂缓、同观测去重、配置审计和版本回退。纠正前后提示 3→1，均无新任务 | [提醒规则](week-12/REMINDER_RULES.md) · [实际测试](week-12/FEEDBACK_TESTS.md) | 独立个人项目接入 | T08 隔离通过，真实硬件与教师现场待验 | P2 |
+| [13](https://ai.openkub.com/courses/ai-interaction-ux/#week-13) | 目标端真实推理和联网服务 | 🟠 部分完成 | ESP-DL 板端接口和 USB 页面已接入，可选固件构建通过；主机断外联真模型和联网能力提示已验 | [运行位置](week-13/RUNTIME_LOCATION_MATRIX.md) · [测试](week-13/OFFLINE_INFERENCE_TESTS.md) | 云语言服务未配置，VPS 缺确认入口 | T09 板端推理和实体反馈在授权刷写后现场验证 | P2 |
 | [14](https://ai.openkub.com/courses/ai-interaction-ux/#week-14) | 离线本地确认、恢复补传、队列满 | 🟠 部分完成 | Wi-Fi 重连、按键本地确认、浏览器断线增量回读，历史有重连实测 | [uploader_task](../../device/main/main.c#L270)、[遥测重连](../../web/services/telemetry.js)、[历史验收](../../README.md#2026-09-16-实机验收结果) | 板端无原观测持久补传队列、待发送/已接收/失败语义、队列满/丢失报告。浏览器补读已入库记录不等于设备补传 | T10，断网积压→队列满→恢复；原观测与接收分列，重复不会增加提醒；4G 仅实测后认定 | P2 |
 | [15](https://ai.openkub.com/courses/ai-interaction-ux/#week-15) | 重复、乱序、过期与取消任务 | 🔴 存在故障 | 隔离测试证明终态不可覆写、相同任务关联上传幂等、旧 UI 回复隔离；已有 SENT/RUNNING 超时 | [领取](../../server/tasks.py#L116)、[超时](../../server/tasks.py#L203)、[交互取消](../../web/services/assistantSession.js#L144)、本次一小时模拟时钟实验 | 旧 PENDING 仍被下发；服务端无取消或领取前过期语义；无完整重试/重复命令契约和三课联调 | T05/T09/T10/T11，旧设备回复、取消、过期、并发及服务恢复组合故障 | P0 |
 | [16](https://ai.openkub.com/courses/ai-interaction-ux/#week-16) | 两轮可比较任务体验测试 | ❌ 未完成 | 有自动化工程回归、历史耗时和交互截图，可当准备材料 | [验证索引](VERIFICATION_CHECKLIST.md)、`.qa/` | 未发现两个可比较轮次的匿名参与者原始记录、失败与帮助次数、指标及问题—改动证据 | T12，按课标同类任务对照首轮与第二轮，报告样本与局限 | P3 |

@@ -66,11 +66,22 @@ function fixture(options = {}) {
       original_label: "unknown", original_score: 45 };
     throw new Error(`Unhandled test API ${path}`);
   } };
-  const session = new AssistantSession(api, options.storage || null, { now: () => clock, cooldownMs: options.cooldownMs || 120000 });
+  const timers = new Map();
+  let nextTimer = 0;
+  const session = new AssistantSession(api, options.storage || null, {
+    now: () => clock, cooldownMs: options.cooldownMs || 120000,
+    setTimer(callback, ms) { timers.set(++nextTimer, { callback, at: clock + ms }); return nextTimer; },
+    clearTimer(id) { timers.delete(id); },
+  });
   session.chooseDevice(device);
   session.attachVoice({ stopSpeaking() {}, speak(text, id, valid) { if (valid()) spoken.push({ text, id }); } });
-  const analyze = () => session.send("分析这张图片", { image: original.result });
+  const analyze = (image = original.result) => session.send("分析这张图片", { image });
+  const analyzeNew = () => analyze(createTask(null).result);
   return { api, session, controls, original, calls, tasks, spoken, analyze, inference,
+    analyzeNew, async advanceReminder(ms) {
+      clock += ms;
+      for (const [id, timer] of [...timers]) if (timer.at <= clock) { timers.delete(id); await timer.callback(); }
+    },
     advance: ms => clock += ms, get creates() { return calls.filter(c => c.path === "/api/task/create").length; } };
 }
 
@@ -125,12 +136,12 @@ for (const text of ["不用", "忽略", "算了", "不拍了"]) {
 test("cooldown records the next event silently; expiry allows a new question", async () => {
   const f = fixture({ cooldownMs: 3000 }); await f.analyze(); await f.session.send("忽略");
   const spoken = f.spoken.length;
-  await f.analyze();
+  await f.analyzeNew();
   const second = f.session.messages.at(-1).visual_event;
   assert.equal(second.status, "suppressed"); assert.equal(second.reason, "cooldown");
   assert.equal(f.session.awaitingVisualEvent, null); assert.equal(f.spoken.length, spoken);
   assert.doesNotMatch(f.session.messages.at(-1).message, /请重新拍摄|是否重新拍摄/);
-  f.advance(3001); await f.analyze();
+  f.advance(3001); await f.analyzeNew();
   assert.equal(f.session.awaitingVisualEvent.status, "awaiting_confirmation");
   assert.equal(f.session.visualEvents.records.length, 3); assert.equal(f.creates, 0);
 });
@@ -301,4 +312,91 @@ test("structured event classification prioritizes device > capture > invalid > u
   assert.equal(visualEventOf({ ...base, imageStatus: "invalid" }).event_type, "image_invalid");
   assert.equal(visualEventOf({ ...base, inference: { status: "failed" } }), null);
   assert.equal(visualEventOf({ ...base, kind: "existing" }), null);
+});
+
+test("same image reanalysis and reload preserve deduplication even after cooldown", async () => {
+  const saved = storage(), f = fixture({ storage: saved, cooldownMs: 3000 });
+  await f.analyze(); const first = f.session.awaitingVisualEvent;
+  await f.session.send("忽略"); f.advance(3001);
+  await f.analyze();
+  const repeat = f.session.messages.at(-1).visual_event;
+  assert.notEqual(repeat.inference_id, first.inference_id);
+  assert.equal(repeat.identity, first.identity);
+  assert.equal(repeat.reason, "duplicate");
+  const reload = new VisualEventLog(saved, { now: () => 2000000 });
+  assert.equal(reload.suppression(first), "duplicate");
+  assert.equal(f.spoken.length, 1); assert.equal(f.creates, 0);
+});
+
+test("disabled category withdraws an open prompt, suppresses future evidence and records version rollback", async () => {
+  const f = fixture(); await f.analyze();
+  const log = f.session.visualEvents, base = log.version, event = f.session.awaitingVisualEvent;
+  f.session.updateReminderPreferences({ disabled: ["visual_uncertain"] });
+  assert.equal(event.reason, "disabled"); assert.equal(f.session.awaitingVisualEvent, null);
+  await f.session.send("确认", { visualEventId: event.event_id });
+  await f.analyzeNew();
+  assert.equal(f.session.messages.at(-1).visual_event.reason, "disabled");
+  const disabled = log.version;
+  f.session.restoreReminderPreferences("rollback", base);
+  assert.ok(log.version > disabled);
+  assert.equal(log.versions.at(-1).from, base);
+  await f.analyzeNew();
+  assert.ok(f.session.awaitingVisualEvent); assert.equal(f.creates, 0);
+  f.session.restoreReminderPreferences("clear");
+  f.session.restoreReminderPreferences("reset");
+  assert.deepEqual(log.config.disabled, []);
+  assert.deepEqual(log.feedback.slice(-3).map(f => f.action), ["rollback", "clear", "reset"]);
+});
+
+test("compare identical input sequence with and without usable correction, without device tasks", async () => {
+  const baseline = fixture(), corrected = fixture();
+  for (const f of [baseline, corrected]) {
+    await f.analyze();
+    if (f === corrected) await f.session.correct(f.session.messages.at(-1), "usable");
+    await f.analyzeNew(); await f.analyzeNew();
+  }
+  const outcomes = [baseline, corrected].map(f => [f.spoken.length, f.creates]);
+  assert.deepEqual(outcomes, [[3, 0], [1, 0]]);
+  const log = corrected.session.visualEvents;
+  assert.equal(log.feedback.at(-1).action, "correction");
+  assert.ok(log.feedback.at(-1).feedback_id);
+  assert.equal(corrected.session.messages.at(-1).visual_event.reason, "corrected_usable");
+  await corrected.session.correct(corrected.session.messages.at(-1), "occluded");
+  assert.equal(log.config.corrections[device], "occluded");
+  await corrected.analyzeNew();
+  assert.ok(corrected.session.awaitingVisualEvent);
+  console.log("W12 compare (prompts, task POSTs): default (3, 0), usable correction (1, 0)");
+});
+
+test("snooze waits until due, revalidates device, and needs confirmation before a new task", async () => {
+  const f = fixture(); f.session.updateReminderPreferences({ snoozeMs: 3000 });
+  await f.analyze();
+  const event = f.session.awaitingVisualEvent;
+  await f.session.send("稍后提醒", { visualEventId: event.event_id });
+  assert.equal(event.status, "snoozed");
+  await f.advanceReminder(2999);
+  assert.equal(f.session.awaitingVisualEvent, null); assert.equal(f.spoken.length, 1);
+  await f.advanceReminder(1);
+  assert.equal(f.session.awaitingVisualEvent, event);
+  assert.equal(f.spoken.length, 2); assert.equal(f.creates, 0);
+  f.controls.inferenceStatus = "accepted";
+  await f.session.send("确认", { visualEventId: event.event_id });
+  assert.equal(f.creates, 1);
+  assert.equal(f.session.messages.at(-1).inference.label, "quality_good");
+  assert.equal(f.session.visualEvents.feedback.at(-1).action, "confirmed");
+});
+
+test("snooze does not reopen a replaced request or an offline device", async () => {
+  for (const replace of [true, false]) {
+    const f = fixture(); f.session.updateReminderPreferences({ snoozeMs: 1000 });
+    await f.analyze(); await f.session.send("稍后提醒");
+    if (replace) {
+      await f.analyzeNew();
+      assert.equal(f.session.messages.at(-1).visual_event.reason, "snoozed");
+    } else f.controls.online = false;
+    await f.advanceReminder(1000);
+    assert.equal(f.session.awaitingVisualEvent, null);
+    assert.equal(f.spoken.length, 1);
+    assert.equal(f.creates, 0);
+  }
 });

@@ -5,6 +5,7 @@ const loaders = {
   sources: () => import("./pages/SourceStatus.js"),
   history: () => import("./pages/HistoryData.js"),
   assistant: () => import("./pages/Assistant.js"),
+  inference: () => import("./pages/InferenceRuntime.js"),
   cameras: () => import("./pages/CameraManage.js"),
   settings: () => import("./pages/Settings.js"),
 };

@@ -1,3 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
+option(IMU_TARGET_INFERENCE "Build the Week 13 ESP-DL USB inference command" OFF)
+if(IMU_TARGET_INFERENCE)
+    list(APPEND EXTRA_COMPONENT_DIRS "${CMAKE_CURRENT_LIST_DIR}/target_inference")
+endif()
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 project(imu_qma6100p)

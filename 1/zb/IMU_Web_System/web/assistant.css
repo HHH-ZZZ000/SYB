@@ -132,7 +132,10 @@ html:has(.image-viewer[open]) { overflow: hidden; }
 .assistant-vision { margin-top: 10px; font-size: 12px; line-height: 1.8; color: var(--secondary); }
 .assistant-visual-settings { margin: 0 0 8px; font-size: 12px; color: var(--secondary); }
 .assistant-visual-settings label { display: inline-flex; align-items: center; gap: 6px; margin: 8px; }
-.assistant-visual-settings input { width: 80px; }
+.assistant-visual-settings input[type="number"] { width: 80px; }
+.assistant-visual-settings fieldset { margin: 8px 0; border: 1px solid var(--border); border-radius: 6px; }
+.assistant-visual-settings button { margin: 4px 6px 4px 0; }
+.assistant-visual-settings ul { margin: 5px 0; }
 .assistant-visual-confirmation { margin-top: 10px; padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; }
 .assistant-visual-confirmation[hidden] { display: none; }
 .assistant-visual-confirmation button { margin: 8px 8px 0 0; }

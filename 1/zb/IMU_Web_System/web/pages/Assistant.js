@@ -2,6 +2,8 @@ import { element, dateTime } from "../lib/format.js";
 import { DataTable } from "../components/DataTable.js";
 import { ImageViewer } from "../components/ImageViewer.js";
 import { ContextEvidence } from "../components/ContextEvidence.js";
+import { ReminderSettings } from "../components/ReminderSettings.js";
+import { SUPPRESSION_LABELS } from "../services/visualEvents.js";
 import { AssistantSession } from "../services/assistantSession.js";
 import { AssistantVoice } from "../services/assistantVoice.js";
 import { pageShell } from "./shared.js";
@@ -26,7 +28,7 @@ export function mount(container, { api }) {
       <p class="assistant-tts-status" role="status"></p>
       </details>
     </section>
-    <details class="assistant-visual-settings"><summary>视觉询问设置</summary><label>忽略后冷却 <input type="number" min="1" max="3600" step="1" aria-label="视觉询问冷却秒数"> 秒</label><button type="button" class="pause-button">保存</button><span class="subtle" role="status"></span></details>
+    <div class="assistant-reminder-settings"></div>
     <div class="assistant-messages" role="log" aria-label="助手对话" aria-live="polite" tabindex="0"></div>
     <button type="button" class="pause-button assistant-resume" hidden>继续查询本次任务</button>
     <form class="assistant-form"><textarea id="assistant-input" aria-label="你的请求" maxlength="500" rows="2" required placeholder="输入请求，例如：查看上次数据"></textarea><button type="submit" class="pause-button primary-button">发送请求</button><button type="button" class="pause-button assistant-cancel" disabled>取消当前任务</button></form>
@@ -37,14 +39,8 @@ export function mount(container, { api }) {
     form = panel.querySelector("form"),
     input = panel.querySelector("textarea");
   const messages = panel.querySelector(".assistant-messages");
-  const visualSettings = panel.querySelector(".assistant-visual-settings");
-  visualSettings.querySelector("input").value = conversation.visualEvents.cooldownMs / 1000;
-  visualSettings.querySelector("button").addEventListener("click", () => {
-    try {
-      conversation.visualEvents.setCooldown(Number(visualSettings.querySelector("input").value) * 1000);
-      visualSettings.querySelector("span").textContent = "已保存；下次忽略时生效。";
-    } catch (error) { visualSettings.querySelector("span").textContent = error.message; }
-  });
+  const reminders = ReminderSettings(conversation);
+  panel.querySelector(".assistant-reminder-settings").replaceWith(reminders.root);
   const imageViewer = ImageViewer();
   let autoSpeak = true;
   // Voice and keyboard share this exact entry; no second parser or task API.
@@ -78,6 +74,7 @@ export function mount(container, { api }) {
   let signature = "";
   const rows = new Map();
   const unsubscribe = conversation.subscribe((state) => {
+    reminders.update(state.visualEvents);
     // Follow only this history pane, and only when already near its bottom.
     const scroller = messages;
     const followLatest = scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < 60;
@@ -157,6 +154,8 @@ export function mount(container, { api }) {
           ["模型分数", inference.score == null ? "无法计算有效分数" : `${inference.score.toFixed(2)} / 100（失真分数，越低越好）`],
           ["状态", { accepted: "画质参考 · 需人工确认", unknown: "未知 / 拒识", failed: "推理失败" }[inference.status]],
           ["模型版本", `${inference.model_name} · ${inference.model_version}`],
+          ...(inference.raw_output?.execution_site === "flask_host_cpu" && Number.isFinite(inference.raw_output.pipeline_ms)
+            ? [["运行位置", "Flask 主机 CPU"], ["处理耗时", `${inference.raw_output.pipeline_ms} 毫秒`]] : []),
         ]) { const p = document.createElement("p"); p.textContent = `${label}：${value}`; vision.append(p); }
         for (const feedback of message.feedback || []) {
           const p = document.createElement("p"); p.textContent = `人工纠正：${humanLabels[feedback.corrected_label]} · ${dateTime(feedback.feedback_time * 1000)}（原模型输出保留）`; vision.append(p);
@@ -184,7 +183,9 @@ export function mount(container, { api }) {
           choice.required = true;
           save.type = "submit"; save.className = "pause-button"; save.textContent = message.savingFeedback ? "保存中…" : "保存人工纠正";
           save.disabled = !!message.savingFeedback;
-          correctionForm.append(choice, save);
+          const scope = document.createElement("p"); scope.className = "subtle";
+          scope.textContent = "标记可用会暂停该设备后续的画质询问。你可以在提醒与偏好中撤回。";
+          correctionForm.append(choice, save, scope);
           correctionForm.addEventListener("submit", event => { event.preventDefault(); if (choice.value) conversation.correct(message, choice.value); });
           correction.append(correctionForm); actions.append(retake, correction);
           if (message.feedbackError) { const p = document.createElement("p"); p.textContent = message.feedbackError; actions.append(p); }
@@ -198,15 +199,17 @@ export function mount(container, { api }) {
         const text = document.createElement("p");
         text.textContent = active ? visualEvent.question : {
           confirmed: "已确认重拍，原图片与推理记录保留。", ignored: "已忽略，本类提示进入冷却。",
-          suppressed: "本类提示仍在冷却，本次不再询问。", cancelled: "此询问已取消。",
+          suppressed: SUPPRESSION_LABELS[visualEvent.reason], cancelled: "此询问已取消。",
+          snoozed: visualEvent.reason === "request_ended" ? "本次对话的稍后提醒已结束。"
+            : `已延后至 ${dateTime(visualEvent.snooze_until)}。`,
           superseded: "此询问已被新的请求替代。", recorded: "设备不可用，暂不询问重拍。",
           deferred: "本次暂不询问重拍，可查看详细信息。",
         }[visualEvent.status] || "此询问已结束。";
         confirmation.append(text);
         if (active) {
-          for (const [label, reply] of [["重新拍摄", "重新拍摄"], ["忽略", "忽略"]]) {
+          for (const reply of ["重新拍摄", "忽略", "稍后提醒"]) {
             const button = document.createElement("button");
-            button.type = "button"; button.className = "pause-button"; button.textContent = label;
+            button.type = "button"; button.className = "pause-button"; button.textContent = reply;
             button.disabled = state.busy;
             button.addEventListener("click", () => submitMessage(reply, { visualEventId: visualEvent.event_id }));
             confirmation.append(button);
@@ -230,6 +233,10 @@ export function mount(container, { api }) {
         ["用户选择", visualEvent?.decision],
         ["选择时间", visualEvent?.decision_time ? dateTime(visualEvent.decision_time) : null],
         ["冷却至", visualEvent?.cooldown_until ? dateTime(visualEvent.cooldown_until) : null],
+        ["提醒配置版本", visualEvent?.preference_version],
+        ["查询时的提醒配置版本", message.reminder_version],
+        ["稍后提醒时间", visualEvent?.snooze_until ? dateTime(visualEvent.snooze_until) : null],
+        ["再次提醒时间", visualEvent?.reminded_at ? dateTime(visualEvent.reminded_at) : null],
         ["确认后的请求编号", visualEvent?.decision_request_id],
         ["新图像任务编号", visualEvent?.new_task_id],
         ["未询问原因", visualEvent?.reason],
