@@ -4,7 +4,7 @@
 
 ## 目标端检查
 
-COM3 读到 `START device=ESP32_S3_EYE sensor=QMA6100P`、三轴采样和 `WIFI_CONNECTED ip=192.168.3.14`。发出只读操作 `sin 3cd72b15 90` 后，当前固件报告 `Unknown command`。这是板端接口尚未安装的现场证据。没有真实 `W13_SIN` 推理回执、结果、时延或指示灯验收记录。
+COM3 读到 `START device=ESP32_S3_EYE sensor=QMA6100P`、三轴采样和 `WIFI_CONNECTED`。发出只读操作 `sin 3cd72b15 90` 后，当前固件报告 `Unknown command`。这是板端接口尚未安装的现场证据。没有真实 `W13_SIN` 推理回执、结果、时延或指示灯验收记录。
 
 已使用 ESP-IDF 5.4.4 和缓存组件在临时目录构建含 W13 的 ESP32-S3 版本。使用占位 Wi‑Fi 配置和本地缓存，不包含可供现场联网的固件私有配置。先定位组件扫描阶段的模型路径校验及可选组件头文件依赖问题，再完成链接。正式板卡未烧录，真实目标端 T09 待验。
 

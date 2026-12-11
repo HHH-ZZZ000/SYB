@@ -1,5 +1,7 @@
 # 第 8 周：视觉推理与反馈
 
+以下实测属于近端 CPU 或本地接口。教学版已停用主机视觉推理，W13 板端正弦模型另有独立入口和待验条件。[运行位置](../docs/course-progress/week-13/RUNTIME_LOCATION_MATRIX.md)
+
 本周接入的是**公开预训练画质基线**，不是本项目专用模型或教师模型。没有训练、校准，
 也没有增加人脸、身份、地点、人员安全或场景分类能力。ESP32 固件、ASR/TTS 未修改。
 
@@ -20,7 +22,7 @@
 
 采用 OpenCV 官方 BRISQUE LIVE-R2 预训练支持向量回归模型。来源：
 [官方模型文件](https://github.com/opencv/opencv_contrib/blob/4.10.0/modules/quality/samples/brisque_model_live.yml)、
-[说明与分数定义](https://docs.opencv.org/4.10.0/d8/d99/classcv_1_1quality_1_1QualityBRISQUE.html)。
+[说明与分数定义](https://github.com/opencv/opencv_contrib/blob/4.10.0/modules/quality/include/opencv2/quality/qualitybrisque.hpp)。
 约 555 KB 权重及特征范围文件包含在 `server/models/brisque/`，附官方 LICENSE。
 每次运行校验两文件 SHA-256，无运行时下载，无向外部服务上传图片。
 
@@ -138,7 +140,7 @@ node --test tests/test_vision.mjs tests/test_assistant_images.mjs tests/test_ass
 
 ### 尚未现场验证
 
-电脑 WLAN 为 10.252.246.183，设备仍访问 192.168.3.15:5000；COM3 实际显示 IMU 运行以及
+电脑 WLAN 与板端配置的局域网接收端不在同一网段；COM3 实际显示 IMU 运行以及
 ESP_ERR_HTTP_CONNECT/连接超时。仅执行已有 resume 命令，未改固件或 WiFi。
 用户选择不切换网络，故**本周真实新拍摄→推理→重拍尚未硬件验收**。
 真实设备的取消中途/迟到推理、物理遮挡、现场画质阈值、真人麦克风和 TTS 听感也未验证。

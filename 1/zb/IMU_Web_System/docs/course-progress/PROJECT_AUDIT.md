@@ -1,5 +1,7 @@
 # 学期项目审计
 
+这份文件保留 2026-12-09 的审计快照。最新 schema、各周状态和远端部署证据见[课程进度](COURSE_PROGRESS.md)和[交接](AI_HANDOFF.md)。
+
 审计日期：2026-12-09（北京时间）。Git 基线：`main`，`4eec2dd2914eec923cf61b66959f745bc30b28ce`，本地 `origin/main` 跟踪引用同点（未 fetch）。上一提交 `21d111b`。工程根为 `D:\SYB\1\zb\IMU_Web_System`，Git 根为 `D:\SYB`。进入审计时已有工程 `README.md` 修改和工作区 `.workbuddy/` 未跟踪内容，均保留。
 
 工程为 ESP32-S3-EYE 智能传感监控平台。按公开 V2.1 任务卡，开发主线到第 9 周，后续若干机制已有底座。Windows 本地程序可启动，软件测试有可复现的红项。历史实物记录支持加速度、命令下发和抓图。本次没有现场测量，新鲜度和部署状态见下。 [逐周对照与判定口径](COURSE_PROGRESS.md)
@@ -13,7 +15,7 @@
 | Web | 原生 ES modules、CSS、Hash 路由、ECharts 5.6.0 本地包。总览、监控、实时、历史、助手、设置，保留摄像头路由实现 | [页面入口](../../web/index.html)、[路由](../../web/router.js)、[实时订阅和回退](../../web/services/telemetry.js)、[架构约定](../../web/ARCHITECTURE.md) |
 | 语言与语音 | 服务端正则/规则解释中文，Web 工具层校验后提交查询/任务。浏览器 Web Speech ASR/TTS，文字继续可用 | [意图解释](../../server/assistant.py#L79)、[任务工具](../../web/services/assistantTools.js)、[请求归属](../../web/services/assistantSession.js)、[语音](../../web/services/assistantVoice.js) |
 | 图像与视觉 | Pillow 12.3.0 验证 JPEG，真实 OpenCV BRISQUE LIVE-R2（opencv-contrib-python-headless 4.10.0.84、NumPy 2.2.6、主机 CPU、模型文件校验）；记录人工纠正/重拍；20 张/设备加 10 分钟近期保护 | [图像](../../server/images.py)、[模型](../../server/vision_model.py)、[模型和反馈 API](../../server/vision.py)、[事件与冷却](../../web/services/visualEvents.js) |
-| 运行与配置 | Windows `run.bat` 可自动检查并尝试安装依赖。审计使用已有 venv，避免触发安装。服务入口 `server/app.py`，默认监听 `0.0.0.0:5000`。开发配置由 `device/configure.py` 生成被忽略的 `device/main/config.local.h` | [运行入口](../../run.bat)、[配置脚本](../../device/configure.py)、[启动说明](../../README.md#windows-启动服务器) |
+| 运行与配置 | Windows `run.bat` 可自动检查并尝试安装依赖。审计使用已有 venv，避免触发安装。服务入口 `server/app.py`，默认监听 `0.0.0.0:5000`。开发配置由 `device/configure.py` 生成被忽略的 `device/main/config.local.h` | [运行入口](../../run.bat)、[配置脚本](../../device/configure.py)、[启动说明](../../README.md#启动本地版) |
 
 ## 接口与数据流
 

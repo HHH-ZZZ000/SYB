@@ -1,6 +1,6 @@
 # 第 2 周：远程采集任务
 
-用户在 Dashboard 点击“采集一次最新数据”后，服务器创建 UUID4 任务；设备领取命令并回报 RUNNING；原有 `sensor_task` 再读一次 QMA6100P；设备带 `request_id` 上传结果。服务器在同一 SQLite 事务中写入新采样并把任务置为 SUCCESS，Web 查询该任务的关联记录。普通周期采集、上传和实时显示继续运行。
+用户在设备监控页点击“采集一次最新数据”后，服务器创建 UUID4 任务；设备领取命令并回报 RUNNING；原有 `sensor_task` 再读一次 QMA6100P；设备带 `request_id` 上传结果。服务器在同一 SQLite 事务中写入新采样并把任务置为 SUCCESS，Web 查询该任务的关联记录。普通周期采集、上传和实时显示继续运行。
 
 ```text
 Web POST /api/task/create → PENDING
@@ -18,7 +18,7 @@ Web POST /api/task/create → PENDING
 
 ## 数据库与迁移
 
-启动时在事务中将原有版本 3 或 4 升级为版本 5；重复启动不重建数据。原 `sensor_data` 的字段、历史记录、ID 和自增序列保持不变。`tasks` 表字段保持不变：
+当前代码 schema 9，在事务中迁移已识别的旧库，历史采样 ID 和任务关联继续保留。下表聚焦最初的远程采样字段，单拍任务的扩展见[图像协议](IMAGES.md)。旧库全量回归仍有已知版本断言失败。[验收清单](../docs/course-progress/VERIFICATION_CHECKLIST.md)
 
 | 字段 | 说明 |
 | --- | --- |
@@ -38,7 +38,7 @@ Web POST /api/task/create → PENDING
 
 正式服务启动时创建守护线程 `task_timeout_worker`，启动后立即检查，此后每 5 秒检查一次。SENT 使用 `sent_at`，超过 30 秒转 TIMEOUT；RUNNING 使用辅助表中的 `started_at`，超过 60 秒转 TIMEOUT。两种转换都写入 `finished_at` 与 `error: "task timeout"`，并在事务提交后记录 UUID、原状态、TIMEOUT 和 UTC 时间。重复 RUNNING 回执不会重置计时。
 
-检查在 `BEGIN IMMEDIATE` 事务中只选择 SENT 和 RUNNING。采样提交、设备回执和超时检查的竞争由 SQLite 串行化；SUCCESS、FAILED、TIMEOUT 均不能再被改写。PENDING 没有下发时间，不在本阶段的超时范围。隔离测试实例默认不启动线程，单独验证线程的测试显式使用正式服务启动条件。
+检查在 `BEGIN IMMEDIATE` 事务中只选择 SENT 和 RUNNING。采样提交、设备回执和超时检查的竞争由 SQLite 串行化；SUCCESS、FAILED、TIMEOUT 均不能再被改写。PENDING 的 30 秒期限在设备领取事务中另行检查。满 30 秒仍未领取时，状态置 TIMEOUT，原因为 `command_expired_before_dispatch`。隔离测试实例默认不启动线程，单独验证线程的测试显式使用正式服务启动条件。
 
 ## 接口
 
@@ -59,7 +59,9 @@ Web POST /api/task/create → PENDING
 
 `command_task` 独立轮询，优先级 3、栈 8192 字节。领取任务后先用自己的 HTTP client 报告 RUNNING，再把 UUID 放进独立采集请求队列。优先级 5 的原 `sensor_task` 仍是唯一使用 QMA6100P 驱动的任务：收到内部请求后在正常读取路径完成一次新采样，同时保留周期采样队列。命令任务等待对应 UUID 的采集结果，使用独立 HTTP client 上传；失败时尝试回报 FAILED。状态回执和任务上传在网络异常时最多重试 5 次，并复用相同请求内容。原 `uploader_task` 与相机任务不参与命令流程。
 
-## 验证
+## 历史验证
+
+本节记录第 2 周当时的测试和实物条件。当前回归及教学环境待验见[验收清单](../docs/course-progress/VERIFICATION_CHECKLIST.md)。
 
 在项目根目录运行：
 
@@ -76,7 +78,7 @@ Phase 4 的隔离测试验证 30/60 秒边界、重复 RUNNING 回执不延期�
 
 ### 2026-09-23 实机验收
 
-ESP-IDF 5.4.4 构建通过；备份旧应用后仅向 COM3 的 ESP32-S3 应用分区 `0x10000` 烧录新固件，校验通过。隔离服务与数据库接收真实设备 `192.168.3.14` 的上传。
+ESP-IDF 5.4.4 构建通过；备份旧应用后仅向 COM3 的 ESP32-S3 应用分区 `0x10000` 烧录新固件，校验通过。隔离服务与数据库接收真实设备的局域网上传。
 服务器完整测试 64 项、Web 测试 7 项均通过；驱动源文件及正式 `sensor.db` 的 SHA-256 与修改前一致。
 
 - 网页创建 UUID `8e1178e7-f1ee-4bc6-add8-2eaa325a4fb9`；服务记录 PENDING → SENT → RUNNING → SUCCESS。

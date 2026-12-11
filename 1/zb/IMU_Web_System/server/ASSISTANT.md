@@ -1,5 +1,7 @@
 # 自然语言助手
 
+本地助手适用于 localhost 和具备权限的安全上下文。教学 HTTP 部署可用文字规则，真人语音、远端真板采集及单拍待验。[当前验收](../docs/course-progress/VERIFICATION_CHECKLIST.md)
+
 ## 使用
 
 重启当前 Flask 服务（关闭旧 `run.bat` 服务窗口后重新运行），刷新网页，在侧栏打开 **智能助手**，地址为 `http://127.0.0.1:5000/#/assistant`。

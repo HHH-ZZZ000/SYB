@@ -1,69 +1,44 @@
-# SYB-DEPLOY-01 教学服务器部署说明
+# 教学服务器部署
 
-**2026-12-10 启动配置复核。** 教师文档规定平台网关对本组网页及 API 执行 Basic 认证。当前本地教学代码依赖该网关，不再要求应用的 `IMU_WEB_USER`、`IMU_WEB_PASSWORD` 或 `IMU_DEVICE_TOKEN`。应用保留设备 ID 和网页写请求 Origin 校验。默认 Origin 为 `http://123.58.43.162`，默认数据目录为 `/data`，可以分别通过 `IMU_PUBLIC_ORIGIN` 和 `IMU_DATA_DIR` 覆盖。先前下文中关于应用独立认证、HTTPS 必需及旧测试结果的内容属于历史记录，使用当前源码重新打包并验证后再发布。服务器须确保容器仅通过该认证网关访问。
+## 当前状态
 
-日期：2026-12-10（北京时间）。工程：`D:/SYB/1/zb/IMU_Web_System`。本地准备的产物包含当前工作区的第14周实现和本次部署适配。
-
-**SYB-DEPLOY-02 预检。** 已通过经固定 ED25519 指纹校验的 SFTP 只读核对平台的 `deploy.example.json`。现有模板使用 `action=start`、`runtime=python` 和 `entry`，已将本地清单入口指定为 `launch.py`。候选包在 `.qa/deploy-02/SYB-DEPLOY-02-linux-x86_64-py312.zip`。服务器还处于 `waiting`，公开 HTTP 入口由 nginx 返回 Basic 认证挑战，直接访问给定 IP 的 HTTPS 端口失败。可信 HTTPS 入口、凭据注入及设备认证透传待教学平台确认。远端文件及运行状态未修改。
-
-## 交付产物
-
-- 本地压缩包 `.qa/deploy-01/SYB-DEPLOY-01-linux-x86_64-py312.zip`，**8,472,056 字节（8.08 MiB）**。解压 24,884,367 字节（23.73 MiB），共 561 个文件。
-- SHA-256 为 `918e95c782082132c3cf171561c6a9db94d5e09bc3b449ddf8721e648793c348`。CRC 和归档路径检查通过。
-- 根目录包含 `launch.py`、`deploy.json`、依赖版本清单。程序部分仅包含运行所需的 Flask 模块、静态 Web 文件、课程自编回放及预装 Linux 依赖。运行时无需 pip、npm 或下载。历史 SQLite、图片、固件、Wi-Fi 配置和凭据均在归档范围之外。
-- [deploy.json](deploy.json) 采用 SYB-DEPLOY-02 读取到的平台样例结构。SYB-DEPLOY-01 原始压缩包仍保留其旧清单，使用新版候选包可取得修正后结构。程序入口已在本地通过 `python3 -B launch.py` 验证，远端启动行为待验。
-
-## 部署配置
-
-| 项 | 当前设置 |
+| 层级 | 最近证据 |
 |---|---|
-| 运行环境 | CPython 3.12、Linux x86_64。归档中的 Pillow 和 MarkupSafe 是 glibc manylinux 轮子。实际使用 Ubuntu 24.04、glibc 2.39 验证 |
-| 服务 | Gunicorn 1 工作进程、4 线程，监听 `0.0.0.0:8000`。关闭额外的控制套接字，工作进程心跳临时文件使用数据目录 |
-| 路径 | 对外 `/groups/huchuning/`。支持代理保留或剥离前缀。静态资源、API、CSV 和 JPEG 链接均使用同一前缀 |
-| 写入 | 默认 `/data/sensor.db` 和 `/data/images`。程序目录可以只读，SQLite 以空库启动并使用 schema 9 |
-| 存储预算 | 主数据库 96 MiB，回滚日志另计；JPEG 目录 16 MiB，正常保留最近 8 张和有效查看期内文件。数据库或 JPEG 超出应用预算时返回 HTTP 507。历史按范围单次最多导出 5,000 条 |
-| 网页认证 | HTTP Basic，涵盖页面、静态资源及网页 API。网页写请求的 Origin 须匹配公开的 HTTPS 站点 |
-| 设备认证 | HTTPS Bearer，限该组的 `ESP32_S3_EYE`。设备凭据用于对时、上传、领取命令和任务回执，网页登录凭据与设备凭据独立 |
+| 平台运行 | 2026-12-10 22:19（北京时间）SFTP 下载的 `status.json` 为 `running`，日志显示 Gunicorn 27.0.1 在 `0.0.0.0:8000` 启动。首次发布因原示例 `server.py` 被误导入而失败，加入包标识后重启成功。 [包标识](../../server/__init__.py) |
+| 网关与页面 | 2026-12-11 无凭据请求返回 HTTP 401 和组 Basic 挑战。使用者报告登录后能打开首页，设备离线、累计采样 0 条。本次未重新登录。 [教学入口](http://123.58.43.162/groups/huchuning/) |
+| 数据和设备 | 网页显示的计数尚未用认证 API 与远端 SQLite 独立复核。合成数据上传查询、真实 ESP32 上传、远端 JPEG 单拍均待验。COM3 曾被动读到真实三轴串口输出。 |
+| TLS 与资源 | 12-11 从本机探测该 IP 的 443 端口连接失败。SFTP 上次显示工作区使用约 24.1 MB、可用约 202 MB，远端进程实际 CPU 与内存尚未测得。 |
 
-通过平台提供的私有环境变量入口设置 `IMU_WEB_USER`、`IMU_WEB_PASSWORD`、`IMU_DEVICE_TOKEN` 与 `IMU_PUBLIC_ORIGIN`。网页密码至少 16 个可打印 ASCII 字符，设备令牌使用 32–128 个 URL 安全字符。公开 Origin 填 `https://实际域名`，包含端口时须一致，尾部不带路径或斜杠。发布环境保持 `IMU_DEPLOY_LOCAL_TEST` 未设置。若平台没有经认可的密钥注入或代理鉴权方式，先解决该条件再发布。
+原始日志保存在本机忽略提交的 `.qa/deploy-02/`，主要文件为 `status06-after.json`、`runtime06-after.log`、`after06.log`。DEPLOY-06 的旧 HTTP 测试未取得可复核结果。旧版本本地受限环境压测曾完成 270 个请求和 200 条合成入库，峰值约 59.5 MiB，平均 0.058 核，P95 15.83 ms，约 20.32 秒。该记录用于容量参考，实机教学运行占用待测。
 
-本机开发入口仍为 `python server/app.py`，默认 5000 端口，沿用本机配置。教学模式使用出站关闭的路径：WebSocket 改为轮询，禁用服务器拉取 ESP32 连续视频及服务器 BRISQUE 推理，保留设备主动上传的单张 JPEG。文字助手仍使用内置规则。云端语言能力未配置；ASR、TTS 和 USB 推理由用户浏览器运行，受浏览器、HTTPS、设备权限及语音服务可用性影响，离线可用性需分别验证。
+## 运行约定
 
-## 获授权后的 SFTP 发布顺序
-
-1. 向老师获取实际 SFTP 目录、服务端指纹、`deploy.json` 样例、健康检查约定、密钥注入方式和对外 HTTPS 入口。核对公开路径、代理对 `Authorization` 的透传，以及同源路径下其他小组内容的隔离。若网页与其他不受信任的应用共享同一浏览器源，应由教学平台提供对应隔离。
-2. 验证本地包哈希，在本机解压。通过 SFTP 上传解压后的运行目录内容，保持 `launch.py`、`server/`、`web/`、`vendor/` 的相对位置。若平台监视清单触发发布，在授权发布时依平台说明提交对应清单。部署包无需上传历史记录或设备私有设置。
-3. 核对 `/data` 可写、Python 及 glibc 兼容。配置私有环境变量，按已确认的清单规则启动。访问公开前缀，检查未登录返回 401、登录后历史和静态资源可用，分别验证设备授权和 TLS。
-4. 设备联调在后续获授权时用 `python device/configure.py --teaching --server https://实际域名/groups/huchuning`。配置工具私下提示设备令牌并写入本机私有 `config.local.h`，固件随 HTTPS 请求提交 Bearer。板卡所在网络必须可达该入口。实际服务器证书链、设备 TLS、真实采集和单图上传须走实物验收。
-
-## 本轮验证证据
-
-| 验证 | 结果 |
+| 项目 | 当前配置 |
 |---|---|
-| 后端定向回归 | **67/67**。覆盖原本机入口、代理两种路径、授权互斥、写请求 Origin 校验、设备绑定、图像任务与前缀下载、SQLite/导出约束 |
-| 前端定向回归 | **34/34**。覆盖遥测、图像任务、视觉错误表达及补传状态 |
-| Linux 最终归档 | 在只读挂载与仅回环网络下，以 0.25 核 CPU、384 MiB 内存限制启动。20.32 秒完成 270 次请求，含 200 条合成观测，全部入库。请求 P95 为 15.83 ms，进程组内存峰值约 59.5 MiB，平均 CPU 0.058 核，测试数据 212,992 字节。短时测试覆盖单设备及一路轮询 |
-| 浏览器回环 | 已用独立夹具加载实际历史页、执行查询、检查前缀静态资源和 CSV 链接、切换到推理能力页验证降级说明。浏览器夹具由本地代理注入临时凭据。真实拒绝与授权通过前两类 HTTP 测试独立验证 |
-| ESP32-S3 | ESP-IDF 5.4.4 在隔离副本中编译普通 LAN 配置及使用测试令牌的教学 HTTPS 配置。固件分别为 `0x102200`、`0x113a70` 字节，未刷写 |
+| 入口与依赖 | Linux x86_64 / CPython 3.12。随包依赖经可复现版本锁构建。Gunicorn 一个工作进程、四线程、端口 8000。 [入口](launch.py) · [依赖锁](requirements.lock) |
+| 目录和持久化 | SFTP 程序在 `/workspace/app`，发布配置在 `/workspace/control`。容器内程序目录只读，数据库与图片默认使用 `/data/sensor.db` 和 `/data/images`。SQLite 代码 schema 9，教学版使用 DELETE 日志模式。 |
+| 容量 | 教师文档配额为 256 MiB 共享存储、384 MiB 内存、0.25 核、64 个进程或线程、32 MiB 临时内存盘。应用限制主库 96 MiB、JPEG 目录 16 MiB、最近 8 张及近期保护窗口，单次 CSV 导出最多 5,000 条。 |
+| 路径与认证 | 外部前缀为 `/groups/huchuning/`，平台代理转发时剥离前缀。网关为网页、静态资源和 API 提供本组 Basic 认证，应用依赖容器只能从该网关访问。应用校验设备接口上的 `ESP32_S3_EYE` 和网页写请求的 Origin。 [教学应用](../../server/classroom.py) |
+| 环境参数 | `IMU_DATA_DIR` 和 `IMU_PUBLIC_ORIGIN` 为可选覆盖项。默认 Origin 是当前 HTTP 教学入口的源，配置值不带路径。平台为应用提供端口 8000，无应用级私有凭据注入要求。 |
+| 功能边界 | 实时数据通过 HTTP 轮询，教学版停用 WebSocket、连续视频和服务端 BRISQUE。单拍 API 保留。语音、USB 和麦克风受客户端安全上下文及权限约束。 |
 
-本次没有连接教学服务器或执行发布。平台清单字段、私有环境注入、正式入口证书和代理行为，以及真板到服务器链路均待现场验证。资源数据只代表本地短时合成负载。
+ESP32 真机验收沿用已约定的凭据边界，只有 HTTPS 或明确获准的临时独立凭据可用于设备认证。平台说明当前网页网关使用 Basic，固件中的可选教学配置实现 HTTPS Bearer，实际设备认证入口和兼容方式仍需确认。教学 HTTP 只用于合成数据或经授权的联调；SFTP 连接须使用已核对的 SSH 指纹。
 
-## 本地复现
+## 打包与发布
 
-在工程根目录运行：
-
-```powershell
-$env:PYTHONPATH = 'server'
-& ./.venv/Scripts/python.exe -m unittest test_classroom test_delivery test_app test_web_entry test_records test_tasks
-node --test tests/test_platform.mjs tests/test_assistant_images.mjs tests/test_vision.mjs tests/test_delivery_state.mjs
-```
-
-在 Linux x86_64 的工程根目录打包。此构建阶段需能访问 Python 软件包源，生成的包自带运行依赖。
+从工程目录，在 Linux x86_64 的 CPython 3.12 中准备依赖和归档。构建阶段需要软件包源，运行阶段使用随包依赖。
 
 ```sh
 stage=$(mktemp -d)
 python3 -m pip install --only-binary=:all: --no-compile --target "$stage/vendor" -r deploy/classroom/requirements.lock
-python3 -B deploy/classroom/build_package.py "$stage/vendor" .qa/deploy-01/SYB-DEPLOY-01-linux-x86_64-py312.zip
+python3 -B deploy/classroom/build_package.py "$stage/vendor" .qa/deploy-02/SYB-DEPLOY-06-linux-x86_64-py312.zip
 ```
 
-运行 [verify_package.py](verify_package.py) 时，将解压目录设为只读，使用隔离网络和同一 cgroup 限额，并保持回环接口 `lo` 开启。脚本生成一次性凭据与数据目录，退出时停止本次服务。测试系统使用 systemd 的 `MemoryMax=384M`、`CPUQuota=25%`，以及隔离的用户、网络和挂载命名空间。
+DEPLOY-06 最终本机包有 562 个文件，压缩 8,471,682 字节，SHA-256 为 `b6d092e58f9811cb72b8446f90df6ade18738f9772a4ec08139afa65c200c719`。包清单从源码选取运行文件，历史数据库、设备配置和现场日志放在本地。
+
+1. 通过 SFTP 检查运行状态、空间和待覆盖文件，先备份本组已知部署文件。更新正在运行的应用前提交 `action=stop` 并检查平台状态。
+2. 解压后上传 `launch.py`、`server/`、`web/`、`vendor/` 及锁文件到 `/workspace/app/`，保留原示例。上传完整发布清单的临时文件，再在控制目录重命名为 `deploy.json`。清单使用 `{"action":"start","runtime":"python","entry":"launch.py"}`。 [发布清单](deploy.json)
+3. 平台约每 20 秒处理，启动请求至少间隔 60 秒。读取 `/status/status.json` 和 `/status/runtime.log` 确认进程，再核对认证后首页、静态资源、状态 API。授权合成样本用返回的记录 ID 查询同一行，记录来源和观测时间。
+4. 联调真实设备时，对照串口、HTTP 回执、远端记录和网页，分别记录三轴观测与图片任务。使用专门的测试输入与测试时段。
+
+本机回归可用 `test_classroom` 核对网关转发后的应用路由、Origin、设备 ID、JPEG 保留与容量结构。仓库中的 [verify_package.py](verify_package.py) 保留旧的应用 Basic/Bearer 压测条件，其鉴权断言不适用于当前网关版。最新测试口径见[验收清单](../../docs/course-progress/VERIFICATION_CHECKLIST.md)。

@@ -42,7 +42,7 @@ node --test tests/test_source_state.mjs tests/test_platform.mjs
 
 ## 硬件现场记录
 
-串口实际读到 `WIFI_CONNECTING (2.4 GHz)`、`WIFI_CONNECTED ip=192.168.3.14`、`CLOCK_SYNC_FAILED HTTP=0 error=ESP_ERR_HTTP_CONNECT` 和 `COMMAND_POLL_FAILED HTTP=0 error=ESP_ERR_HTTP_CONNECT`。电脑热点地址为 `10.63.129.183/24`；用户选择维持现有网络。COM3 初次打开时还看到 ESP-ROM 启动行。第一次导入遇到两段串口输出拼接，被校验拒绝；随后把读取端匹配收紧到完整行，重新读取真板并成功。
+串口实际读到 `WIFI_CONNECTING (2.4 GHz)`、`WIFI_CONNECTED`、`CLOCK_SYNC_FAILED HTTP=0 error=ESP_ERR_HTTP_CONNECT` 和 `COMMAND_POLL_FAILED HTTP=0 error=ESP_ERR_HTTP_CONNECT`。电脑热点与板端上报地址不在同一局域网；用户选择维持现有网络。COM3 初次打开时还看到 ESP-ROM 启动行。第一次导入遇到两段串口输出拼接，被校验拒绝；随后把读取端匹配收紧到完整行，重新读取真板并成功。
 
 ```text
 I (358676) IMU: ACC seq=3546 X=-0.06616 g Y=-0.12207 g Z=-0.97852 g MAG=0.98832 g
