@@ -41,7 +41,9 @@ export function alertPanel() {
       root.textContent = s.error
         ? "无法连接服务器，正在自动重试。保留的上次测量值可能已过期。"
         : s.device.lastUpdate === null
-          ? "尚未收到设备数据，请检查连接，等待设备首次上传。"
+          ? s.device.sampleCount > 0
+            ? "服务器已有历史观测，正在等待设备上传新的实时采样。"
+            : "尚未收到设备数据，请检查连接，等待设备首次上传。"
           : "数据未更新，请检查设备连接。当前显示上次真实测量值。";
     },
   };
@@ -61,7 +63,7 @@ export function refreshButton(store) {
 }
 export function StatsCards() {
   const root = element(
-    '<div class="stats-grid"><article class="panel stat-card"><span>接入设备</span><strong class="stat-total mono">—</strong><small>当前平台设备总数</small></article><article class="panel stat-card"><span><i class="status-dot online"></i>在线设备</span><strong class="stat-online mono">—</strong><small>最近 10 秒有采样入库</small></article><article class="panel stat-card"><span><i class="status-dot offline"></i>离线设备</span><strong class="stat-offline mono">—</strong><small>等待设备恢复连接</small></article><article class="panel stat-card"><span>累计采样记录</span><strong class="stat-samples mono">—</strong><small>所有接入设备的真实记录</small></article></div>',
+    '<div class="stats-grid"><article class="panel stat-card"><span>接入设备</span><strong class="stat-total mono">—</strong><small>当前平台设备总数</small></article><article class="panel stat-card"><span><i class="status-dot online"></i>在线设备</span><strong class="stat-online mono">—</strong><small>最近 10 秒有实时采样入库</small></article><article class="panel stat-card"><span><i class="status-dot offline"></i>离线设备</span><strong class="stat-offline mono">—</strong><small>等待设备恢复连接</small></article><article class="panel stat-card"><span>累计采样记录</span><strong class="stat-samples mono">—</strong><small>所有接入设备的真实记录</small></article></div>',
   );
   return {
     root,

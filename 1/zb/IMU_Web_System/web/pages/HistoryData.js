@@ -1,4 +1,5 @@
 import { element, text, count, button } from "../lib/format.js";
+import { appPath, classroom } from "../lib/appPath.js";
 import { DataTable } from "../components/DataTable.js";
 import { pageShell, devicePicker } from "./shared.js";
 export function mount(container, { store, api }) {
@@ -14,7 +15,7 @@ export function mount(container, { store, api }) {
   const list = element(
     '<section class="panel history-panel"><div class="panel-heading"><div><h2>历史采样记录</h2><p class="subtle query-count">正在加载…</p></div><a class="pause-button export-link" aria-disabled="true">导出筛选结果 CSV</a></div></section>',
   );
-  const table = DataTable("历史采样记录表格");
+  const table = DataTable("历史采样记录表格", true);
   list.append(table.root);
   const pager = element(
     '<div class="table-pagination"><span class="page-info mono"></span><div class="pagination-actions"></div></div>',
@@ -65,11 +66,12 @@ export function mount(container, { store, api }) {
       total = result.total;
       table.update(result.samples, "当前筛选范围内没有采样记录");
       text(list, ".query-count", `共 ${count(total)} 条记录 · 每页 20 条`);
-      note.textContent = "查询完成。导出包含本次筛选的全部记录。";
+      note.textContent = "按服务器接收时间查询。标记为设备历史补传的记录可查看原始观测时间。";
+      if (classroom) note.textContent += " 单次最多导出 5,000 条，请按日期筛选。";
       const link = list.querySelector(".export-link");
-      link.href = `/api/records/export?${new URLSearchParams(filters)}`;
-      link.setAttribute("aria-disabled", String(!total));
-      if (!total) link.removeAttribute("href");
+      const canExport = total > 0 && (!classroom || total <= 5000);
+      if (canExport) link.href = appPath(`/api/records/export?${new URLSearchParams(filters)}`);
+      link.setAttribute("aria-disabled", String(!canExport));
     } catch (error) {
       if (disposed || id !== requestId) return;
       total = 0;

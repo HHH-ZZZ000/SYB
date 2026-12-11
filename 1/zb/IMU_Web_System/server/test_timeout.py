@@ -102,7 +102,7 @@ class TimeoutTests(unittest.TestCase):
 
     def test_worker_resumes_after_restart_and_expires_existing_running_task(self):
         now = time.time()
-        request_id = self.create_sent(now - 150, now - 120)
+        request_id = self.create_sent(now - 149, now - 120)
         self.running(request_id, now - 70)
         restarted = create_app({**self.config, "TESTING": False, "CAMERA_ENABLED": False,
                                 "TASK_TIMEOUT_CHECK_INTERVAL": .05})

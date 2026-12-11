@@ -92,12 +92,15 @@ def journal_candidates(db, device, source):
 def live_sources(db, device, known_board, ttl):
     sources = {s: journal_candidates(db, device, s) for s in ttl}
     for key in (f"coalesce({IMU_TRUSTED},received_at)", IMU_TRUSTED, "id"):
-        row = db.execute(f"""SELECT *, {IMU_TRUSTED} AS measured FROM sensor_data WHERE device=?
+        row = db.execute(f"""SELECT *, {IMU_TRUSTED} AS measured,
+                         (SELECT mode FROM sample_delivery WHERE sample_id=sensor_data.id) AS delivery_mode
+                         FROM sensor_data WHERE device=?
                          ORDER BY {key} DESC,id DESC LIMIT 1""", (device,)).fetchone()
         if row:
             sources["imu"].append(event("success", row["timestamp"],
                 row["measured"] * 1000 if row["measured"] is not None else None,
-                round(row["received_at"]*1000), {a: row["acc_"+a] for a in "xyz"}, "imu_http", ref=row["id"]))
+                round(row["received_at"]*1000), {a: row["acc_"+a] for a in "xyz"},
+                "imu_backfill" if row["delivery_mode"] == "backfill" else "imu_http", ref=row["id"]))
     row = db.execute("SELECT id,received_at FROM sensor_data WHERE device=? ORDER BY id DESC LIMIT 1",
                      (device,)).fetchone()
     if row:

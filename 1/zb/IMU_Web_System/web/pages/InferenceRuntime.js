@@ -1,4 +1,5 @@
 import { element } from "../lib/format.js";
+import { classroom } from "../lib/appPath.js";
 import { runTargetInference } from "../services/targetInference.js";
 import { pageShell } from "./shared.js";
 
@@ -21,6 +22,10 @@ export function mount(container) {
     <p>BRISQUE 使用 Flask 所在主机的模型文件。可用已有图片在本机或局域网运行。</p>
     <a class="action-link" href="#/assistant">在助手中分析已有图片</a>
   </section>`);
+  if (classroom) {
+    host.querySelector("p").textContent = "教学服务器未启用主机画质推理。本机版可使用已有图片运行 BRISQUE。";
+    host.querySelector("a").remove();
+  }
   const cloud = element(`<section class="panel source-card">
     <h2>云端 · 联网语言增强</h2>
     <p role="status">不可用。当前项目没有配置联网语言服务。助手的现有文字指令使用本地规则。</p>

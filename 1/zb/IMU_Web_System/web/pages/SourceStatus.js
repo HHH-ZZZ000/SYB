@@ -5,7 +5,7 @@ import { ContextEvidence } from "../components/ContextEvidence.js";
 import { devicePicker, pageShell } from "./shared.js";
 
 const names = { imu: "惯性 · 三轴加速度", network: "网络 · 后端接触", gnss: "GNSS · 定位", camera: "摄像头 · 单帧观测" };
-const channels = { imu_http: "设备 HTTP 上报", server_http: "服务端观测到请求", serial: "真实设备 · USB 串口",
+const channels = { imu_http: "设备 HTTP 上报", imu_backfill: "设备历史补传", server_http: "服务端观测到请求", serial: "真实设备 · USB 串口",
   image_task: "图像采集任务", task_status: "服务端任务结果", replay: "自编教学回放" };
 const results = { success: "成功", no_fix: "本次未获得有效定位", failed: "本次采集失败",
   not_attempted: "尚未记录采集尝试", missing: "无接入证据" };
@@ -41,6 +41,7 @@ function card(source) {
     else if (state.outcome === "no_fix") message = "当前定位未知。" + (valid ? "保留最近有效历史位置。" : "");
     else if (state.outcome === "failed") message = "本次尝试失败，当前状态未确认。";
     else if (attempt.observed_ms == null) message = "已收到记录，观测时间无法确认。";
+    else if (attempt.channel === "imu_backfill" || valid?.channel === "imu_backfill") message = "已收到历史补传，按原始观测时间查看。";
     else if (state.current) message = source === "network" ? "近期有网络接触，仅反映该链路。" : "已获得有效数据。";
     else message = "数据已陈旧，当前状态未确认。";
     text(root, ".source-message", message);

@@ -83,7 +83,7 @@ test("assistant only reads chosen device context and refuses accidental replay",
   await assistant.send("查看定位依据", { device });
   const answer = assistant.messages.at(-1);
   assert.equal(answer.status, "success");
-  assert.equal(answer.evidenceContext.ruleVersion, "w11.1");
+  assert.equal(answer.evidenceContext.ruleVersion, "w11.2");
   assert.match(answer.message, /当前定位待确认/);
   assert.deepEqual(calls, Array(2).fill(["/api/assistant/interpret", "/api/observations?context=1&device=" + device]).flat());
 });

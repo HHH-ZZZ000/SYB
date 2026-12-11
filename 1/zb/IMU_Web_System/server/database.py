@@ -12,7 +12,10 @@ if __package__:
 else:
     from observations import install as install_observations
 
-SCHEMA_VERSION = 8
+SCHEMA_VERSION = 9
+DELIVERY_FIELDS = "d.observation_id, d.mode AS delivery_mode"
+DELIVERY_JOIN = "LEFT JOIN sample_delivery d ON d.sample_id = sensor_data.id"
+LIVE_ROW = "COALESCE(d.mode, 'live') = 'live'"
 
 class TaskConflict(ValueError):
     """A valid request conflicts with a task's owner, state or saved result."""
@@ -24,6 +27,13 @@ def get_db():
         g.db.row_factory = sqlite3.Row
         g.db.execute("PRAGMA busy_timeout = 5000")
         g.db.execute("PRAGMA foreign_keys = ON")
+        if budget := current_app.config.get("DATABASE_MAX_BYTES"):
+            page_size = g.db.execute("PRAGMA page_size").fetchone()[0]
+            pages = g.db.execute(f"PRAGMA max_page_count = {budget // page_size}").fetchone()[0]
+            if pages * page_size > budget:
+                g.db.close()
+                g.pop("db", None)
+                raise RuntimeError("SQLite file already exceeds the teaching database limit.")
     return g.db
 
 
@@ -41,7 +51,10 @@ def init_app(app):
     Path(app.config["DATABASE"]).resolve().parent.mkdir(parents=True, exist_ok=True)
     with app.app_context():
         db = get_db()
-        db.execute("PRAGMA journal_mode = WAL")
+        journal = app.config.get("DATABASE_JOURNAL", "WAL")
+        if journal not in ("WAL", "DELETE"):
+            raise ValueError("Unsupported SQLite journal mode.")
+        db.execute(f"PRAGMA journal_mode = {journal}")
         legacy_columns = {"id", "device", "sensor", "acc_x", "acc_y", "acc_z", "timestamp", "received_at"}
         gyro_columns = {"gyro_x", "gyro_y", "gyro_z"}
         expected = legacy_columns | gyro_columns
@@ -57,7 +70,7 @@ def init_app(app):
             types = {"id": "INTEGER", "device": "TEXT", "sensor": "TEXT", "timestamp": "TEXT",
                      "acc_x": "REAL", "acc_y": "REAL", "acc_z": "REAL", "received_at": "REAL",
                      "gyro_x": "REAL", "gyro_y": "REAL", "gyro_z": "REAL"}
-            known = (columns == legacy_columns and version == 2) or (columns == expected and version in (3, 4, 5, 6, 7, 8))
+            known = (columns == legacy_columns and version == 2) or (columns == expected and 3 <= version <= SCHEMA_VERSION)
             known = known and all(
                 row[2].upper() == types.get(row[1])
                 and row[3] == int(row[1] not in gyro_columns | {"id"})
@@ -94,6 +107,16 @@ def init_app(app):
             )
             """)
             db.execute("CREATE INDEX IF NOT EXISTS idx_sensor_device_id ON sensor_data(device, id)")
+            db.execute("""CREATE TABLE IF NOT EXISTS sample_delivery (
+                sample_id INTEGER PRIMARY KEY REFERENCES sensor_data(id),
+                device TEXT NOT NULL, observation_id TEXT NOT NULL,
+                mode TEXT NOT NULL CHECK(mode IN ('live', 'backfill')),
+                UNIQUE(device, observation_id)
+            )""")
+            db.execute("CREATE INDEX IF NOT EXISTS idx_delivery_device_mode ON sample_delivery(device, mode, sample_id)")
+            db.execute("""CREATE TABLE IF NOT EXISTS delivery_status (
+                device TEXT PRIMARY KEY, received_at REAL NOT NULL, status_json TEXT NOT NULL
+            )""")
             db.execute("""
                 CREATE TABLE IF NOT EXISTS image_records (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -222,6 +245,16 @@ def insert_sample(sample, received_at, *, return_created=False):
         with db:
             db.execute("BEGIN IMMEDIATE")
             request_id = sample.get("request_id")
+            observation_id = sample.get("observation_id")
+            if observation_id:
+                saved = db.execute("""SELECT sensor_data.* FROM sensor_data JOIN sample_delivery d
+                    ON d.sample_id = sensor_data.id WHERE d.device = ? AND d.observation_id = ?""",
+                    (sample["device"], observation_id)).fetchone()
+                if saved:
+                    fields = ("sensor", "acc_x", "acc_y", "acc_z", "timestamp", "gyro_x", "gyro_y", "gyro_z")
+                    if any(saved[key] != sample.get(key) for key in fields):
+                        raise TaskConflict("Observation identifier already received with different data.")
+                    return (saved["id"], False) if return_created else saved["id"]
             task = None
             if request_id is not None:
                 task = db.execute("SELECT * FROM tasks WHERE request_id = ?", (request_id,)).fetchone()
@@ -251,6 +284,9 @@ def insert_sample(sample, received_at, *, return_created=False):
                 VALUES (:device, :sensor, :acc_x, :acc_y, :acc_z,
                         :timestamp, :received_at, :gyro_x, :gyro_y, :gyro_z)
             """, {"gyro_x": None, "gyro_y": None, "gyro_z": None, **sample, "received_at": received_at})
+            if observation_id:
+                db.execute("INSERT INTO sample_delivery VALUES (?, ?, ?, ?)",
+                           (cursor.lastrowid, sample["device"], observation_id, sample["delivery_mode"]))
             if task is not None:
                 # Commit the new reading and its task result together; failures
                 # below roll back both, before counters or telemetry are updated.
@@ -274,10 +310,9 @@ def get_latest(device):
     with current_app.extensions["sample_lock"]:
         db.execute("BEGIN")
         try:
-            row = db.execute(
-                "SELECT * FROM sensor_data WHERE device = ? ORDER BY id DESC LIMIT 1", (device,)
-            ).fetchone()
-            latest_id = row["id"] if row else None
+            row = db.execute(f"""SELECT sensor_data.*, {DELIVERY_FIELDS} FROM sensor_data {DELIVERY_JOIN}
+                WHERE sensor_data.device = ? AND {LIVE_ROW} ORDER BY id DESC LIMIT 1""", (device,)).fetchone()
+            latest_id = db.execute("SELECT MAX(id) FROM sensor_data WHERE device = ?", (device,)).fetchone()[0]
             cached = current_app.extensions["sample_counts"].get(device)
             total = cached[1] if cached and cached[0] == latest_id else db.execute(
                 "SELECT COUNT(*) FROM sensor_data WHERE device = ?", (device,)
@@ -288,16 +323,18 @@ def get_latest(device):
     return row, total
 
 
-def get_history(device, limit, after_id=None):
+def get_history(device, limit, after_id=None, *, live_only=False):
     db = get_db()
+    where = f"sensor_data.device = ?{' AND ' + LIVE_ROW if live_only else ''}"
+    select = f"SELECT sensor_data.*, {DELIVERY_FIELDS} FROM sensor_data {DELIVERY_JOIN} WHERE {where}"
     if after_id is None:
         rows = db.execute(
-            "SELECT * FROM sensor_data WHERE device = ? ORDER BY id DESC LIMIT ?",
+            f"{select} ORDER BY id DESC LIMIT ?",
             (device, limit),
         ).fetchall()
         return list(reversed(rows)), False
     rows = db.execute(
-        "SELECT * FROM sensor_data WHERE device = ? AND id > ? ORDER BY id ASC LIMIT ?",
+        f"{select} AND id > ? ORDER BY id ASC LIMIT ?",
         (device, after_id, limit + 1),
     ).fetchall()
     return rows[:limit], len(rows) > limit

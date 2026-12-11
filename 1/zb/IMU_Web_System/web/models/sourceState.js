@@ -11,6 +11,7 @@ export function sourceState(source, nowMs) {
   const age = freshness(valid?.observed_ms, nowMs, source.ttl_ms);
   const outcome = attempt?.result || (source.available ? "not_attempted" : "missing");
   const current = outcome === "success" && Number.isFinite(attempt.observed_ms)
-    && age.freshness === "fresh" && attempt.observed_ms === valid?.observed_ms;
+    && age.freshness === "fresh" && attempt.observed_ms === valid?.observed_ms
+    && attempt.channel !== "imu_backfill" && valid.channel !== "imu_backfill";
   return { ...age, outcome, current };
 }

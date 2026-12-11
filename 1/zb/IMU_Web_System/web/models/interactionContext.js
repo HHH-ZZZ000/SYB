@@ -1,7 +1,7 @@
 import { dateTime, number } from "../lib/format.js";
 import { freshness, sourceState } from "./sourceState.js";
 
-export const RULE_VERSION = "w11.1";
+export const RULE_VERSION = "w11.2";
 const WINDOW_MS = 10000;
 export const SOURCE_NAMES = { imu: "惯性", network: "网络接触", gnss: "定位", camera: "摄像头" };
 const IN_SCOPE = { all: ["gnss", "network", "imu", "camera"], position: ["gnss", "network"],
@@ -68,7 +68,8 @@ export function buildContext(snapshot, topic = "all", now = snapshot.now_ms) {
     const status = conflict ? "conflict" : state.outcome !== "success" ? state.outcome
       : !Number.isFinite(attempt.observed_ms) || attempt.observed_ms > now ? "time_unknown"
       : source === "gnss" && !coordinates(valid?.value) ? "invalid"
-      : state.current ? "current" : state.freshness === "stale" ? "stale" : "time_unknown";
+      : state.current ? "current" : state.freshness === "stale" ? "stale"
+      : attempt.channel === "imu_backfill" || valid?.channel === "imu_backfill" ? "historical" : "time_unknown";
     const current = status === "current";
     const historical = conflict ? reports.filter(row => row.result === "success" && coordinates(row.value)
       && Number.isFinite(row.observed_ms) && row.observed_ms < Math.min(...conflicts))
@@ -132,6 +133,6 @@ export function buildContext(snapshot, topic = "all", now = snapshot.now_ms) {
   return { device, origin, asOf: now, ruleVersion: RULE_VERSION, raw, states, facts, unknowns, reasons, question, message };
 }
 
-export const STATE_LABELS = { current: "近期有效", stale: "已陈旧", time_unknown: "时间不可信",
+export const STATE_LABELS = { current: "近期有效", historical: "历史补传", stale: "已陈旧", time_unknown: "时间不可信",
   missing: "未接入或无证据", not_attempted: "尚无尝试记录", failed: "采集失败", no_fix: "未获得有效解",
   conflict: "证据冲突", invalid: "的坐标无效" };

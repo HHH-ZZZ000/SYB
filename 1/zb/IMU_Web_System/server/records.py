@@ -1,4 +1,4 @@
-"""Read-only record queries. Legacy telemetry history and upload stay unchanged."""
+"""Read-only record queries with original observation and delivery metadata."""
 import csv
 import io
 import re
@@ -14,7 +14,7 @@ else:
 
 def register_records(app, selected_device, serialize_sample):
     def filters():
-        clauses, values = ["device = ?"], [selected_device()]
+        clauses, values = ["sensor_data.device = ?"], [selected_device()]
         times = {}
         for key, op in (("start", ">="), ("end", "<=")):
             value = request.args.get(key)
@@ -53,7 +53,8 @@ def register_records(app, selected_device, serialize_sample):
             # Count and page share a SQLite snapshot while new uploads continue.
             total = db.execute(f'SELECT COUNT(*) FROM sensor_data WHERE {where}', values).fetchone()[0]
             rows = db.execute(
-                f'SELECT * FROM sensor_data WHERE {where} ORDER BY received_at {order}, id {order} LIMIT ? OFFSET ?',
+                f'SELECT sensor_data.*, {database.DELIVERY_FIELDS} FROM sensor_data {database.DELIVERY_JOIN} '
+                f'WHERE {where} ORDER BY received_at {order}, id {order} LIMIT ? OFFSET ?',
                 [*values, size, (page - 1) * size],
             ).fetchall()
         finally:
@@ -63,32 +64,37 @@ def register_records(app, selected_device, serialize_sample):
     @app.get('/api/records/export')
     def export_records():
         where, values, order = filters()
+        select = (f'SELECT sensor_data.*, {database.DELIVERY_FIELDS} FROM sensor_data {database.DELIVERY_JOIN} '
+                  f'WHERE {where} ORDER BY received_at {order}, id {order}')
+        limit = app.config.get("RECORD_EXPORT_LIMIT")
+        rows = database.get_db().execute(f"{select} LIMIT ?", [*values, limit + 1]).fetchall() if limit else None
+        if rows is not None and len(rows) > limit:
+            return jsonify(error="export_range_too_large", max_records=limit), 413
 
         @stream_with_context
         def generate():
             stream = io.StringIO()
             writer = csv.writer(stream)
-            fields = ['id', 'device', 'sensor', 'timestamp', 'received_at', 'acc_x', 'acc_y', 'acc_z']
-            writer.writerow(['记录编号', '设备', '传感器', '采样时间（北京时间）', '接收时间（UTC）', 'X / g', 'Y / g', 'Z / g'])
+            fields = ['id', 'device', 'sensor', 'timestamp', 'received_at', 'acc_x', 'acc_y', 'acc_z', 'delivery_mode', 'observation_id']
+            writer.writerow(['记录编号', '设备', '传感器', '采样时间（北京时间）', '接收时间（UTC）', 'X / g', 'Y / g', 'Z / g', '传输方式', '观测标识'])
             yield '\ufeff' + stream.getvalue()
-            cursor = database.get_db().execute(
-                f'SELECT * FROM sensor_data WHERE {where} ORDER BY received_at {order}, id {order}', values)
+            # The teaching setup releases the read lock before streaming to a client.
+            cursor = database.get_db().execute(select, values) if rows is None else None
+            batches = iter(lambda: cursor.fetchmany(500), []) if cursor is not None else (rows,)
             try:
-                while True:
-                    rows = cursor.fetchmany(500)
-                    if not rows:
-                        break
+                for batch in batches:
                     stream.seek(0)
                     stream.truncate()
-                    for row in rows:
+                    for row in batch:
                         sample = serialize_sample(row)
-                        cells = [sample[field] for field in fields]
+                        cells = [sample.get(field) for field in fields]
                         # Device IDs may legally start with '-'; Excel must treat them as text.
                         cells = ["'" + value if isinstance(value, str) and value.startswith(('=', '+', '-', '@', '\t', '\r', '\n')) else value for value in cells]
                         writer.writerow(cells)
                     yield stream.getvalue()
             finally:
-                cursor.close()
+                if cursor is not None:
+                    cursor.close()
         return Response(generate(), content_type='text/csv; charset=utf-8', headers={
             'Content-Disposition': 'attachment; filename="imu-history.csv"',
         })

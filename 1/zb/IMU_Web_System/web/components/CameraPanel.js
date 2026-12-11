@@ -1,6 +1,7 @@
 import { DEFAULT_DEVICE, cameraLabel } from "../models/Device.js";
 import { element, text } from "../lib/format.js";
 import { icon } from "./Icons.js";
+import { appPath } from "../lib/appPath.js";
 export function CameraPanel(api) {
   const root = element(
     `<section class="panel camera-panel" data-state="unknown"><div class="panel-heading"><h2>摄像头</h2><span class="status-indicator camera-status" role="status">状态待确认</span></div><div class="camera-view"><div class="camera-frame"><img class="camera-image" alt="开发板摄像头实时画面" hidden><div class="camera-empty">${icon("camera")}<strong class="camera-message">正在读取摄像头状态</strong><span class="camera-detail"></span></div></div></div><div class="camera-footer"><span class="mono camera-size">—</span><span class="camera-fps">— 帧/秒</span><span class="camera-mode">按需拍摄</span></div><div class="camera-controls"><button type="button" class="pause-button camera-toggle" hidden>开启实时预览</button><p class="camera-control-error" role="status"></p></div></section>`,
@@ -42,7 +43,7 @@ export function CameraPanel(api) {
       text(root, ".camera-detail", retrying ? "正在重试视频连接，按需拍照状态独立判断。" : detail[mode]);
       return;
     }
-    if (!image.hasAttribute("src")) image.src = `/api/camera?connection=${Date.now()}`;
+    if (!image.hasAttribute("src")) image.src = appPath(`/api/camera?connection=${Date.now()}`);
     image.hidden = false;
     root.querySelector(".camera-empty").hidden = image.naturalWidth > 0;
     text(root, ".camera-message", "正在接收实时画面");

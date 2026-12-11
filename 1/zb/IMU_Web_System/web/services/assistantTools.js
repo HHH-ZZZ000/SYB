@@ -1,5 +1,7 @@
 // Only these fixed API paths are available to the assistant. No arbitrary URLs,
 // commands, device-state writes or language-model claims enter this tool layer.
+import { appPath } from "../lib/appPath.js";
+
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const DEVICE = /^[A-Za-z0-9_-]{1,64}$/;
 const AXES = ["acc_x", "acc_y", "acc_z"];
@@ -80,7 +82,7 @@ export function verifyImageResult(task, expected) {
     task.action === "image_capture" && task.status === "SUCCESS" && task.image_status === "success" &&
     (!expected.interactionRequestId || task.interaction_request_id === expected.interactionRequestId), "图像任务与本次请求不匹配。");
   requireValue(image && Number.isSafeInteger(image.id) && image.id > 0 && image.id === task.result_image_id &&
-    image.task_id === expected.requestId && image.device === expected.device && image.url === `/api/images/${image.id}` &&
+    image.task_id === expected.requestId && image.device === expected.device && image.url === appPath(`/api/images/${image.id}`) &&
     /^[a-f0-9]{64}$/.test(image.sha256) && image.byte_length >= 512 && image.byte_length <= 256 * 1024 &&
     image.width >= 16 && image.width <= 1600 && image.height >= 16 && image.height <= 1200 && !image.purged_at,
     "尚无本次任务的有效图片，不能使用旧图片代替。");

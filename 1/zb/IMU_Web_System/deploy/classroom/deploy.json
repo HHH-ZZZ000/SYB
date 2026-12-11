@@ -1,0 +1,5 @@
+{
+  "action": "start",
+  "runtime": "python",
+  "entry": "launch.py"
+}

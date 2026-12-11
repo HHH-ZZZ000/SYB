@@ -1,6 +1,7 @@
 #include <errno.h>
 #include <inttypes.h>
 #include <math.h>
+#include <stdatomic.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -13,8 +14,10 @@
 #include "esp_http_client.h"
 #include "esp_log.h"
 #include "esp_netif.h"
+#include "esp_random.h"
 #include "esp_timer.h"
 #include "esp_wifi.h"
+#include "esp_crt_bundle.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/event_groups.h"
 #include "freertos/queue.h"
@@ -36,7 +39,10 @@
 #define WIFI_READY BIT0
 #define SENSOR_READY BIT1
 #define UPLOAD_PAUSED BIT2
-#define UPLOAD_INTERVAL_MS 100
+#define OBSERVATION_QUEUE_CAPACITY 256u
+#define UPLOAD_SPACING_US 25000
+#define DELIVERY_REPORT_INTERVAL_US 2000000
+#define UPLOAD_BACKOFF_LIMIT_MS 8000
 #define COMMAND_INTERVAL_MS 1000
 #define COMMAND_MAX_BACKOFF_MS 8000
 #define DEVICE_NAME "ESP32_S3_EYE"
@@ -45,6 +51,9 @@
 static const char *TAG = "IMU";
 static EventGroupHandle_t status_bits;
 static QueueHandle_t samples;
+static char delivery_boot_id[17];
+static _Atomic unsigned delivery_overflow, delivery_clock_skipped, delivery_rejected, delivery_failures;
+static _Atomic bool delivery_retrying;
 static QueueHandle_t capture_requests, capture_results;
 static i2c_master_bus_handle_t bus;
 static SemaphoreHandle_t i2c_mutex;
@@ -56,6 +65,7 @@ typedef struct {
     int64_t monotonic_us;
     time_t sampled_at;
     unsigned sequence;
+    bool buffered;
 } measurement_t;
 
 typedef struct {
@@ -92,6 +102,22 @@ static esp_err_t http_event(esp_http_client_event_t *event)
     return ESP_OK;
 }
 
+static esp_http_client_handle_t init_server_client(esp_http_client_config_t config)
+{
+#ifdef IMU_DEVICE_TOKEN
+    if (strncmp(config.url, "https://", 8) != 0) return NULL;
+    config.crt_bundle_attach = esp_crt_bundle_attach;
+#endif
+    esp_http_client_handle_t client = esp_http_client_init(&config);
+#ifdef IMU_DEVICE_TOKEN
+    if (client && esp_http_client_set_header(client, "Authorization", "Bearer " IMU_DEVICE_TOKEN) != ESP_OK) {
+        esp_http_client_cleanup(client);
+        return NULL;
+    }
+#endif
+    return client;
+}
+
 static esp_err_t http_request(const char *path, const char *payload, http_response_t *response, int *status)
 {
     char url[192];
@@ -101,7 +127,7 @@ static esp_err_t http_request(const char *path, const char *payload, http_respon
         .url = url, .timeout_ms = 1500, .disable_auto_redirect = true,
         .event_handler = http_event, .user_data = response,
     };
-    if (http_client == NULL) http_client = esp_http_client_init(&config);
+    if (http_client == NULL) http_client = init_server_client(config);
     if (http_client == NULL) return ESP_ERR_NO_MEM;
     esp_http_client_handle_t client = http_client;
     esp_err_t err = esp_http_client_set_url(client, url);
@@ -224,9 +250,8 @@ static void sensor_task(void *unused)
                 capture_pending = false;
             }
             xEventGroupClearBits(status_bits, SENSOR_READY);
-            xQueueReset(samples);
             if (err != ESP_OK || ++stale >= 20) {
-                ESP_LOGE(TAG, "SENSOR_READ_FAILED; samples cleared; reinitializing");
+                ESP_LOGE(TAG, "SENSOR_READ_FAILED; reinitializing; queued observations retained");
                 xSemaphoreTake(i2c_mutex, portMAX_DELAY);
                 i2c_master_bus_rm_device(sensor);
                 xSemaphoreGive(i2c_mutex);
@@ -246,7 +271,19 @@ static void sensor_task(void *unused)
                          capture.request_id, sample.sequence, sample.monotonic_us, esp_err_to_name(capture_error));
                 capture_pending = false;
             }
-            xQueueOverwrite(samples, &sample);
+            const EventBits_t bits = xEventGroupGetBits(status_bits);
+            sample.buffered = !(bits & WIFI_READY) || (bits & UPLOAD_PAUSED) || atomic_load(&delivery_retrying);
+            if (sample.sampled_at < 1700000000LL) {
+                unsigned lost = atomic_fetch_add(&delivery_clock_skipped, 1);
+                if (lost == 0) ESP_LOGW(TAG, "QUEUE_CLOCK_UNKNOWN; samples before clock sync cannot be dated");
+            } else if (xQueueSend(samples, &sample, 0) != pdTRUE) {
+                unsigned lost = atomic_fetch_add(&delivery_overflow, 1) + 1;
+                if (lost == 1 || lost % 100 == 0)
+                    ESP_LOGW(TAG, "QUEUE_FULL; newest observation dropped; overflow=%u", lost);
+            } else if (sample.buffered && sample.sequence % 10 == 1) {
+                ESP_LOGI(TAG, "QUEUE_SAVED_LOCAL pending=%u; remote receipt pending",
+                         (unsigned)uxQueueMessagesWaiting(samples));
+            }
             xEventGroupSetBits(status_bits, SENSOR_READY);
             if (sequence % 5 == 1) {
                 const float *g = sample.acceleration.g;
@@ -276,8 +313,8 @@ static void wifi_event(void *arg, esp_event_base_t base, int32_t id, void *data)
 static void uploader_task(void *unused)
 {
     int64_t last_connect = -5000000, last_sync_attempt = -10000000, last_sync_success = -3600000000LL;
-    int64_t last_upload = 0;
-    unsigned last_sequence = 0;
+    int64_t next_upload = 0, next_report = 0;
+    unsigned backoff_ms = 1000;
     while (true) {
         int64_t now = esp_timer_get_time();
         EventBits_t bits = xEventGroupGetBits(status_bits);
@@ -296,35 +333,73 @@ static void uploader_task(void *unused)
             }
         }
         now = esp_timer_get_time();
-        if ((bits & WIFI_READY) && !(bits & UPLOAD_PAUSED) && (bits & SENSOR_READY) && now - last_upload >= UPLOAD_INTERVAL_MS * 1000) {
+        if ((bits & WIFI_READY) && !(bits & UPLOAD_PAUSED) && now >= next_upload) {
             measurement_t sample;
-            if (xQueuePeek(samples, &sample, 0) == pdTRUE && sample.sequence != last_sequence &&
-                    now - sample.monotonic_us < 1000000 && sample.sampled_at >= 1700000000LL) {
-                last_sequence = sample.sequence;
-                last_upload = now;
+            if (xQueuePeek(samples, &sample, 0) == pdTRUE) {
                 struct tm wall_time;
                 localtime_r(&sample.sampled_at, &wall_time);
-                char timestamp[20], payload[256];
+                char timestamp[20], payload[320], identity[26];
+                snprintf(identity, sizeof(identity), "%s-%08x", delivery_boot_id, sample.sequence);
+                const bool backfill = sample.buffered || atomic_load(&delivery_retrying) || now - sample.monotonic_us >= 1500000;
                 strftime(timestamp, sizeof(timestamp), "%Y-%m-%d %H:%M:%S", &wall_time);
                 const float *g = sample.acceleration.g;
                 int length = snprintf(payload, sizeof(payload),
                     "{\"device\":\"" DEVICE_NAME "\",\"sensor\":\"" SENSOR_NAME "\","
-                    "\"acc_x\":%.5f,\"acc_y\":%.5f,\"acc_z\":%.5f,\"timestamp\":\"%s\",\"request_id\":null}",
-                    g[0], g[1], g[2], timestamp);
+                    "\"acc_x\":%.5f,\"acc_y\":%.5f,\"acc_z\":%.5f,\"timestamp\":\"%s\","
+                    "\"observation_id\":\"%s\",\"delivery_mode\":\"%s\"}",
+                    g[0], g[1], g[2], timestamp, identity, backfill ? "backfill" : "live");
                 if (length > 0 && length < sizeof(payload) && isfinite(g[0]) && isfinite(g[1]) && isfinite(g[2])) {
                     http_response_t response = {0};
                     int status = 0;
                     esp_err_t err = http_request("/api/upload", payload, &response, &status);
                     cJSON *reply = err == ESP_OK ? cJSON_Parse(response.body) : NULL;
                     cJSON *row_id = cJSON_GetObjectItemCaseSensitive(reply, "id");
-                    if (status == 201 && cJSON_IsTrue(cJSON_GetObjectItemCaseSensitive(reply, "ok")) && cJSON_IsNumber(row_id)) {
-                        ESP_LOGI(TAG, "HTTP_OK status=201 id=%.0f seq=%u payload=%s", row_id->valuedouble, sample.sequence, payload);
+                    const char *receipt_id = cJSON_GetStringValue(cJSON_GetObjectItemCaseSensitive(reply, "observation_id"));
+                    if (status == 201 && cJSON_IsTrue(cJSON_GetObjectItemCaseSensitive(reply, "ok")) &&
+                            cJSON_IsNumber(row_id) && receipt_id && strcmp(receipt_id, identity) == 0) {
+                        xQueueReceive(samples, &sample, 0);
+                        atomic_store(&delivery_retrying, false);
+                        backoff_ms = 1000;
+                        next_upload = esp_timer_get_time() + UPLOAD_SPACING_US;
+                        ESP_LOGI(TAG, "HTTP_OK status=201 id=%.0f seq=%u delivery=%s pending=%u", row_id->valuedouble,
+                                 sample.sequence, backfill ? "backfill" : "live", (unsigned)uxQueueMessagesWaiting(samples));
                     } else {
-                        ESP_LOGW(TAG, "HTTP_FAILED status=%d error=%s; next cycle uses a new real sample", status, esp_err_to_name(err));
+                        atomic_fetch_add(&delivery_failures, 1);
+                        atomic_store(&delivery_retrying, true);
+                        if (err == ESP_OK && status >= 400 && status < 500 &&
+                                status != 401 && status != 403 && status != 408 && status != 429) {
+                            xQueueReceive(samples, &sample, 0);
+                            atomic_fetch_add(&delivery_rejected, 1);
+                            atomic_store(&delivery_retrying, false);
+                            ESP_LOGW(TAG, "QUEUE_REJECTED observation=%s HTTP=%d", identity, status);
+                        } else {
+                            ESP_LOGW(TAG, "HTTP_FAILED status=%d error=%s; observation=%s retained for retry", status, esp_err_to_name(err), identity);
+                        }
+                        next_upload = esp_timer_get_time() + (int64_t)backoff_ms * 1000;
+                        if (backoff_ms < UPLOAD_BACKOFF_LIMIT_MS) backoff_ms *= 2;
                     }
                     cJSON_Delete(reply);
+                } else {
+                    /* A malformed local payload must never block the head forever. */
+                    xQueueReceive(samples, &sample, 0);
+                    atomic_fetch_add(&delivery_rejected, 1);
                 }
             }
+        }
+        now = esp_timer_get_time();
+        if ((bits & WIFI_READY) && now >= next_report) {
+            char payload[300];
+            snprintf(payload, sizeof(payload), "{\"device\":\"" DEVICE_NAME "\",\"boot_id\":\"%s\","
+                     "\"capacity\":%u,\"pending\":%u,\"overflow\":%u,\"clock_skipped\":%u,"
+                     "\"rejected\":%u,\"attempt_failures\":%u,\"retrying\":%s}", delivery_boot_id,
+                     OBSERVATION_QUEUE_CAPACITY, (unsigned)uxQueueMessagesWaiting(samples),
+                     atomic_load(&delivery_overflow), atomic_load(&delivery_clock_skipped),
+                     atomic_load(&delivery_rejected), atomic_load(&delivery_failures),
+                     atomic_load(&delivery_retrying) ? "true" : "false");
+            http_response_t report = {0};
+            int status = 0;
+            esp_err_t err = http_request("/api/device/delivery", payload, &report, &status);
+            next_report = esp_timer_get_time() + (err == ESP_OK && status == 200 ? DELIVERY_REPORT_INTERVAL_US : 8000000);
         }
         vTaskDelay(pdMS_TO_TICKS(10));
     }
@@ -379,7 +454,7 @@ static bool command_post(const char *path, const char *payload, const char *requ
             .url = url, .method = HTTP_METHOD_POST, .timeout_ms = 1500, .disable_auto_redirect = true,
             .event_handler = http_event, .user_data = &response,
         };
-        esp_http_client_handle_t client = esp_http_client_init(&config);
+        esp_http_client_handle_t client = init_server_client(config);
         esp_err_t err = client ? esp_http_client_set_header(client, "Content-Type", "application/json") : ESP_ERR_NO_MEM;
         if (err == ESP_OK) err = esp_http_client_set_post_field(client, payload, strlen(payload));
         if (err == ESP_OK) err = esp_http_client_perform(client);
@@ -492,7 +567,7 @@ static void execute_image_capture(const char *task_id)
             .url = url, .method = HTTP_METHOD_POST, .timeout_ms = 3000, .disable_auto_redirect = true,
             .event_handler = http_event, .user_data = &response,
         };
-        esp_http_client_handle_t client = esp_http_client_init(&config);
+        esp_http_client_handle_t client = init_server_client(config);
         err = client ? esp_http_client_set_header(client, "Content-Type", "image/jpeg") : ESP_ERR_NO_MEM;
         if (err == ESP_OK) err = esp_http_client_set_header(client, "X-Device-ID", DEVICE_NAME);
         if (err == ESP_OK) err = esp_http_client_set_header(client, "X-Capture-Time-Ms", captured);
@@ -532,7 +607,7 @@ static void command_task(void *unused)
                 .method = HTTP_METHOD_GET, .timeout_ms = 1500, .disable_auto_redirect = true,
                 .event_handler = http_event,
             };
-            command_client = esp_http_client_init(&config);
+            command_client = init_server_client(config);
         }
         esp_err_t err = command_client ? esp_http_client_set_user_data(command_client, &response) : ESP_ERR_NO_MEM;
         if (err == ESP_OK) err = esp_http_client_perform(command_client);
@@ -566,7 +641,7 @@ static void command_task(void *unused)
 static void console_task(void *unused)
 {
     char command[32];
-    ESP_LOGI(TAG, "USB commands: pause / resume / wifi-reconnect / camera-off / camera-on");
+    ESP_LOGI(TAG, "USB commands: pause / resume / queue-status / wifi-reconnect / camera-off / camera-on");
 #ifdef IMU_TARGET_INFERENCE
     ESP_LOGI(TAG, "USB inference: sin <8 lowercase hex digits> <0-360 degrees>");
 #endif
@@ -585,7 +660,14 @@ static void console_task(void *unused)
                 ESP_LOGI(TAG, "UPLOAD_PAUSED; any in-flight request may finish; sensor still reads real data");
             } else if (strcmp(command, "resume") == 0) {
                 xEventGroupClearBits(status_bits, UPLOAD_PAUSED);
-                ESP_LOGI(TAG, "UPLOAD_RESUMED; only fresh samples will be sent");
+                ESP_LOGI(TAG, "UPLOAD_RESUMED; queued observations retain their original timestamps");
+            } else if (strcmp(command, "queue-status") == 0) {
+                const EventBits_t bits = xEventGroupGetBits(status_bits);
+                ESP_LOGI(TAG, "QUEUE_STATUS pending=%u/%u overflow=%u clock_skipped=%u rejected=%u failures=%u retrying=%d wifi=%s paused=%d",
+                         (unsigned)uxQueueMessagesWaiting(samples), OBSERVATION_QUEUE_CAPACITY,
+                         atomic_load(&delivery_overflow), atomic_load(&delivery_clock_skipped), atomic_load(&delivery_rejected),
+                         atomic_load(&delivery_failures), atomic_load(&delivery_retrying),
+                         bits & WIFI_READY ? "up" : "down", !!(bits & UPLOAD_PAUSED));
             } else if (strcmp(command, "wifi-reconnect") == 0) {
                 esp_wifi_disconnect();
                 ESP_LOGI(TAG, "WIFI_DISCONNECT_REQUESTED; automatic reconnection remains enabled");
@@ -594,7 +676,7 @@ static void console_task(void *unused)
             } else if (strcmp(command, "camera-on") == 0) {
                 camera_monitor_set_enabled(true);
             } else if (command[0]) {
-                ESP_LOGW(TAG, "Unknown command; use pause / resume / wifi-reconnect / camera-off / camera-on");
+                ESP_LOGW(TAG, "Unknown command; use pause / resume / queue-status / wifi-reconnect / camera-off / camera-on");
             }
         } else {
             clearerr(stdin);
@@ -614,7 +696,7 @@ void app_main(void)
     setenv("TZ", "CST-8", 1);
     tzset();
     status_bits = xEventGroupCreate();
-    samples = xQueueCreate(1, sizeof(measurement_t));
+    samples = xQueueCreate(OBSERVATION_QUEUE_CAPACITY, sizeof(measurement_t));
     capture_requests = xQueueCreate(1, sizeof(capture_request_t));
     capture_results = xQueueCreate(1, sizeof(capture_result_t));
     i2c_mutex = xSemaphoreCreateMutex();
@@ -643,6 +725,8 @@ void app_main(void)
     ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_STA, &wifi));
     ESP_ERROR_CHECK(esp_wifi_start());
     ESP_ERROR_CHECK(esp_wifi_set_ps(WIFI_PS_NONE));
+    const uint32_t boot_a = esp_random(), boot_b = esp_random();
+    snprintf(delivery_boot_id, sizeof(delivery_boot_id), "%08" PRIx32 "%08" PRIx32, boot_a, boot_b);
     if (xTaskCreate(sensor_task, "qma_sensor", 4096, NULL, 5, NULL) != pdPASS ||
         xTaskCreate(uploader_task, "imu_upload", 8192, NULL, 4, NULL) != pdPASS ||
         xTaskCreate(console_task, "imu_console", USB_CONSOLE_STACK, NULL, 3, NULL) != pdPASS) {

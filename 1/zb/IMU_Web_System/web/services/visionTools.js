@@ -43,6 +43,7 @@ export async function analyze_image(api, image, requestId, onUpdate = () => {}) 
     return { ...base, image: verified, inference, status: inference.status === "failed" ? "error" : "success",
       message: `${inference.message}\n${inference.score_semantics}` };
   } catch (error) {
+    if (error.code === "model_unavailable") return { ...base, status: "error", message: "教学服务器未启用主机画质推理。可在本机项目中分析图片。" };
     if (error.code === "image_invalid") return { ...base, status: "error", code: "image_invalid", imageStatus: "invalid",
       message: "指定图片已损坏或不可解码，未取得有效推理结果。不会使用其他图片代替。" };
     return { ...base, status: "error", message: `视觉分析未取得可确认结果${error.status ? `（HTTP ${error.status}）` : "，可能超时、图片不可用或结果关联异常"}。不会使用其他图片或旧预测代替。` };

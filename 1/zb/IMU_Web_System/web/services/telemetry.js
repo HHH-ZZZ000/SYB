@@ -1,4 +1,5 @@
 import { DEFAULT_DEVICE, toDevice, validSample, mergeSamples } from "../models/Device.js";
+import { appPath } from "../lib/appPath.js";
 
 // One shared transport for all routes. Page changes never create extra sockets.
 export class TelemetryStore {
@@ -192,7 +193,7 @@ export class TelemetryStore {
   }
   connect() {
     const env = this.env;
-    if (!this.running || env.document.hidden || this.socket || typeof env.WebSocket !== "function")
+    if (!this.running || env.document.hidden || this.socket || this.api.webSocketEnabled === false || typeof env.WebSocket !== "function")
       return;
     const retry = () => {
       this.schedule("retry", () => this.connect(), this.retryDelay);
@@ -201,7 +202,7 @@ export class TelemetryStore {
     let socket;
     try {
       socket = new env.WebSocket(
-        `${env.location.protocol === "https:" ? "wss:" : "ws:"}//${env.location.host}/ws/telemetry?device=${encodeURIComponent(this.selected)}`,
+        `${env.location.protocol === "https:" ? "wss:" : "ws:"}//${env.location.host}${appPath("/ws/telemetry")}?device=${encodeURIComponent(this.selected)}`,
       );
     } catch {
       retry();

@@ -538,6 +538,13 @@ button:disabled,
 .task-panel h2 {
   font-size: 15px;
 }
+.delivery-panel { padding: 18px 20px; }
+.delivery-panel h2 { margin: 0; font-size: 15px; }
+.delivery-panel dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; }
+.delivery-panel dt { color: var(--muted); }
+.delivery-panel dd { margin: 0; overflow-wrap: anywhere; }
+.delivery-panel p { margin: 6px 0 0; }
+.delivery-panel .delivery-warning { color: var(--warning); }
 #task-status {
   font-size: 12px;
 }

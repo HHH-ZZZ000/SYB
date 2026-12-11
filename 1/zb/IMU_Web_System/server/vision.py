@@ -103,6 +103,8 @@ def register_vision(app):
 
     @app.post("/api/vision/infer")
     def infer_image():
+        if not app.config.get("VISION_ENABLED", True):
+            return jsonify(error="model_unavailable", message="教学服务器未启用主机画质推理。"), 503
         body = body_fields({"request_id", "image_record_id", "image_task_id", "device", "capture_time"})
         row, data = source_image(body)
         db = get_db()

@@ -47,7 +47,8 @@ class PlatformRecordsTests(unittest.TestCase):
         self.assertTrue(response.data.startswith(b'\xef\xbb\xbf'))
         rows = list(csv.reader(io.StringIO(response.data.decode('utf-8-sig'))))
         self.assertEqual(len(rows), 46)
-        self.assertEqual(rows[1][5:], ['0.1', '-0.2', '0.95'])
+        self.assertEqual(rows[1][5:8], ['0.1', '-0.2', '0.95'])
+        self.assertEqual(rows[1][8:], ['', ''])  # Legacy uploads have no delivery metadata.
         self.assertEqual(rows[-1][0], '45')
 
     def test_devices_and_queries_are_isolated(self):

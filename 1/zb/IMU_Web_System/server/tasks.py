@@ -6,7 +6,7 @@ import time
 from datetime import datetime, timezone
 from uuid import UUID, uuid4
 
-from flask import current_app
+from flask import current_app, url_for
 
 if __package__:
     from .database import get_db, TaskConflict
@@ -89,7 +89,8 @@ def get_task(request_id):
                 else:
                     from images import stored_image_state
                 task["image_status"] = stored_image_state(result)
-                task["result"]["url"] = f"/api/images/{result['id']}" if task["image_status"] == "success" else None
+                task["result"]["url"] = (url_for("get_image", record_id=result["id"])
+                                         if task["image_status"] == "success" else None)
                 task["result"]["source"] = "ESP32-S3-EYE/OV2640"
                 task["result"].pop("path")
         return task
@@ -115,6 +116,9 @@ def device_status(request_id, payload):
                            device=device, allow_repeat=True)
 
 
+PENDING_COMMAND_SECONDS = 30
+
+
 def claim_command(device):
     """Atomically claim the newest pending task; SENT tasks are never resent.
 
@@ -128,6 +132,10 @@ def claim_command(device):
         db.execute("BEGIN IMMEDIATE")
         # Increasing IDs define creation order even if the wall clock changes.
         record_poll(db, device)  # Independent evidence of HTTP contact even without an IMU sample.
+        now = time.time()
+        # History has no deadline, but a stale, unclaimed action cannot execute after reconnect.
+        db.execute("""UPDATE tasks SET status='TIMEOUT', finished_at=?, error='command_expired_before_dispatch'
+            WHERE device=? AND status='PENDING' AND created_at <= ?""", (now, device, now - PENDING_COMMAND_SECONDS))
         task = db.execute("""
             SELECT request_id, action, created_at FROM tasks
             WHERE device = ? AND status = 'PENDING' ORDER BY id DESC LIMIT 1
@@ -137,7 +145,7 @@ def claim_command(device):
         db.execute("""
             UPDATE tasks SET status = 'SENT', sent_at = ?
             WHERE request_id = ? AND status = 'PENDING'
-        """, (max(time.time(), task["created_at"]), task["request_id"]))
+        """, (max(now, task["created_at"]), task["request_id"]))
         command = {"request_id": task["request_id"], "command": task["action"]}
     # Do not return a command until its SENT update has committed successfully.
     return command

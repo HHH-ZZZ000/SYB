@@ -10,7 +10,7 @@ import socket
 import ipaddress
 import sqlite3
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -20,7 +20,7 @@ from simple_websocket import ConnectionClosed
 from werkzeug.exceptions import HTTPException
 
 if __package__:
-    from . import database, tasks, records, assistant, images, vision, observations
+    from . import database, tasks, records, assistant, images, vision, observations, delivery
     from .camera import BOUNDARY, CameraStream
     from .telemetry import TelemetryHub
 else:
@@ -31,6 +31,7 @@ else:
     import images
     import vision
     import observations
+    import delivery
     from camera import BOUNDARY, CameraStream
     from telemetry import TelemetryHub
 
@@ -51,7 +52,7 @@ def validate_upload(payload):
     missing = [field for field in required if field not in payload]
     if missing:
         raise ValueError("Missing fields: " + ", ".join(missing))
-    extra = set(payload) - set(required) - set(GYRO_AXES) - {"request_id"}
+    extra = set(payload) - set(required) - set(GYRO_AXES) - {"request_id", "observation_id", "delivery_mode"}
     if extra:
         raise ValueError("Unsupported fields: " + ", ".join(sorted(extra)))
     if payload["sensor"] != SENSOR:
@@ -62,6 +63,14 @@ def validate_upload(payload):
     sample = {"device": device, "sensor": SENSOR}
     if payload.get("request_id") is not None:
         sample["request_id"] = tasks.validate_request_id(payload["request_id"])
+    if "observation_id" in payload or "delivery_mode" in payload:
+        identity = payload.get("observation_id")
+        mode = payload.get("delivery_mode")
+        if ("request_id" in sample or not isinstance(identity, str)
+                or not re.fullmatch(r"[0-9a-f]{16}-[0-9a-f]{8}", identity)
+                or mode not in ("live", "backfill")):
+            raise ValueError("Invalid delivery metadata. Only periodic observations can be buffered.")
+        sample.update(observation_id=identity, delivery_mode=mode)
     for axis in AXES:
         value = payload[axis]
         # bool is a Python int subclass, but not a valid sensor measurement.
@@ -98,6 +107,11 @@ def validate_upload(payload):
 
 def serialize_sample(row):
     sample = dict(row)
+    if sample.get("observation_id") is None:
+        sample.pop("observation_id", None)
+        sample.pop("delivery_mode", None)
+    elif sample["delivery_mode"] == "backfill":
+        sample["backfilled_at_ms"] = round(sample["received_at"] * 1000)
     sample["received_at_ms"] = round(sample["received_at"] * 1000)
     sample["received_at"] = datetime.fromtimestamp(
         sample["received_at"], timezone.utc
@@ -118,6 +132,8 @@ def create_app(test_config=None):
         CAMERA_ENABLED=None,
         CAMERA_URL=None,
         CAMERA_ALLOW_TEST_UPSTREAM=False,
+        CLASSROOM_MODE=False,
+        TELEMETRY_WEBSOCKET=True,
         TASK_TIMEOUT_WORKER_ENABLED=None,
         TASK_TIMEOUT_CHECK_INTERVAL=5.0,
         SOCK_SERVER_OPTIONS={"ping_interval": 10, "max_message_size": 2048},
@@ -136,7 +152,7 @@ def create_app(test_config=None):
         camera_enabled = not isolated and os.environ.get("IMU_CAMERA_PREVIEW") == "1"
     # Test factories never inherit the real camera URL from the environment.
     camera_url = app.config["CAMERA_URL"]
-    if not isolated and not camera_url:
+    if not isolated and not camera_url and not app.config["CLASSROOM_MODE"]:
         camera_url = os.environ.get("IMU_CAMERA_URL")
     camera = CameraStream(enabled=camera_enabled, url=camera_url,
                           allow_loopback=isolated and app.config["CAMERA_ALLOW_TEST_UPSTREAM"])
@@ -156,6 +172,13 @@ def create_app(test_config=None):
 
     @app.get("/")
     def index():
+        if app.config["CLASSROOM_MODE"]:
+            base = request.script_root
+            page = (Path(app.static_folder) / "index.html").read_text(encoding="utf-8")
+            page = page.replace('"/static/', f'"{base}/static/')
+            page = page.replace("<!-- deployment-config -->",
+                f'<meta name="app-base" content="{base}"><meta name="app-profile" content="classroom">')
+            return Response(page, mimetype="text/html")
         # Only a direct browser on this server may use its loopback entry.
         # Never redirect device APIs or remote/proxied clients to their localhost.
         host = urlsplit(request.url).hostname
@@ -231,31 +254,46 @@ def create_app(test_config=None):
             raise ValueError("Exactly one device parameter is required.")
         return jsonify(tasks.claim_command(devices[0]))
 
-    @app.post("/api/upload")
-    def upload():
+    def test_upload_error():
         # The isolated test tool marks requests; production refuses them before any write.
         test_header = request.headers.get("X-IMU-Test-Run")
         test_token = app.config.get("TEST_RUN_TOKEN")
         if test_header is not None or test_token is not None:
             if not (test_token and test_header and secrets.compare_digest(test_token, test_header)):
                 return jsonify(error="Synthetic test requests are restricted to their isolated test instance."), 403
+
+    delivery.register(app, database.get_db, selected_device, serialize_sample, test_upload_error)
+
+    @app.post("/api/upload")
+    def upload():
+        error = test_upload_error()
+        if error:
+            return error
         if not request.is_json:
             return jsonify(error="Content-Type must be application/json."), 415
         sample = validate_upload(request.get_json())
         # Receipt time belongs to the server, never to the untrusted device clock.
         received_at = time.time()
+        if "observation_id" in sample:
+            observed = datetime.strptime(sample["timestamp"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone(timedelta(hours=8))).timestamp()
+            if not 1700000000 <= observed <= received_at + 2:
+                raise ValueError("Observation clock unavailable or ahead of the server.")
+            if received_at - observed > 3:
+                sample["delivery_mode"] = "backfill"
         with app.extensions["sample_lock"]:
             row_id, created = database.insert_sample(sample, received_at, return_created=True)
-            if created:
+            if created and sample.get("delivery_mode") != "backfill":
                 total = app.extensions["sample_counts"][sample["device"]][1]
                 # Keep the existing telemetry sample format unchanged.
                 telemetry_sample = {key: value for key, value in sample.items() if key != "request_id"}
                 hub.publish({"type": "sample", "sample": serialize_sample({
                     **telemetry_sample, "id": row_id, "received_at": received_at,
                 }), "server_time_ms": round(time.time() * 1000), "total_samples": total})
-        if sample["device"] == DEFAULT_DEVICE:
+        if sample["device"] == DEFAULT_DEVICE and not app.config["CLASSROOM_MODE"]:
             camera.discover(request.remote_addr)
         result = dict(ok=True, id=row_id, device=sample["device"])
+        if "observation_id" in sample:
+            result["observation_id"] = sample["observation_id"]
         if sample.get("request_id"):
             result.update(request_id=sample["request_id"], status="SUCCESS")
         return jsonify(result), 201
@@ -296,7 +334,10 @@ def create_app(test_config=None):
             if not re.fullmatch(r"[0-9]{1,19}", after_text) or int(after_text) > 2**63 - 1:
                 raise ValueError("after_id must be a non-negative 64-bit integer.")
             after_id = int(after_text)
-        rows, has_more = database.get_history(device, int(limit_text), after_id)
+        live = request.args.get("live", "0")
+        if live not in ("0", "1"):
+            raise ValueError("live must be 0 or 1.")
+        rows, has_more = database.get_history(device, int(limit_text), after_id, live_only=live == "1")
         return jsonify(samples=[serialize_sample(row) for row in rows], has_more=has_more)
 
     @app.get("/api/time")
@@ -336,6 +377,8 @@ def create_app(test_config=None):
 
     @app.post("/api/camera/preview")
     def camera_preview():
+        if app.config["CLASSROOM_MODE"]:
+            return jsonify(error="preview_unavailable", message="教学服务器仅支持设备主动上传单张照片。"), 503
         body = request.get_json(silent=True)
         if not isinstance(body, dict) or set(body) != {"enabled"} or type(body["enabled"]) is not bool:
             raise ValueError("Preview body must contain only enabled: true/false.")
@@ -371,7 +414,6 @@ def create_app(test_config=None):
         response.call_on_close(viewer.close)
         return response
 
-    @sock.route("/ws/telemetry")
     def telemetry(ws):
         origin = request.headers.get("Origin")
         if origin and urlsplit(origin).netloc.lower() != request.host.lower():
@@ -416,6 +458,9 @@ def create_app(test_config=None):
             if subscriber is not None:
                 hub.unsubscribe(subscriber)
 
+    if app.config["TELEMETRY_WEBSOCKET"]:
+        sock.route("/ws/telemetry")(telemetry)
+
     @app.errorhandler(database.TaskConflict)
     def task_conflict(error):
         return jsonify(error=str(error)), 409
@@ -430,6 +475,8 @@ def create_app(test_config=None):
 
     @app.errorhandler(sqlite3.Error)
     def database_error(error):
+        if getattr(error, "sqlite_errorcode", None) == sqlite3.SQLITE_FULL:
+            return jsonify(error="storage_full"), 507
         app.logger.exception("Database operation failed")
         return jsonify(error="Database unavailable. Please retry."), 503
 

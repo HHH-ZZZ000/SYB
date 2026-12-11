@@ -111,6 +111,9 @@ def register_images(app):
         data = request.stream.read(MAX_IMAGE_BYTES + 1)
         digest = hashlib.sha256(data).hexdigest()
         db = get_db()
+        max_total = current_app.config.get("IMAGE_MAX_TOTAL_BYTES")
+        if max_total:
+            cleanup_images()
         written = None
         try:
             with db:
@@ -140,6 +143,10 @@ def register_images(app):
                                (max(received, task["sent_at"]), task_id))
                     return jsonify(error="image_invalid", request_id=task_id, status="FAILED"), 422
                 path = image_path(task_id + ".jpg")
+                # The ingest transaction serializes files as well as rows.
+                if max_total and len(data) + sum(entry.stat().st_size for entry in path.parent.iterdir()
+                                                  if entry.is_file()) > max_total:
+                    return jsonify(error="image_storage_full"), 507
                 with NamedTemporaryFile(dir=path.parent, suffix=".tmp", delete=False) as file:
                     temporary = Path(file.name)
                     try:
