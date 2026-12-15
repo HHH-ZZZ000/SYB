@@ -4,8 +4,8 @@
 
 ## 当前运行状态
 
-- **本地**已有真实采集、远程命令和 JPEG 取证。最新 COM3 记录证明板卡仍能采到三轴读数。第 14 周缓存与补传已通过软件、浏览器状态注入及编译，真实板卡断网恢复待验。[局域网实机记录](docs/course-progress/HARDWARE_HISTORY.md) · [第 14 周报告](docs/course-progress/week-14/WEEK14_REPORT.md)
-- **教学部署**在 2026-12-10 的平台记录中为 `running`，Gunicorn 监听 8000。12-11 复核显示入口要求 Basic 登录。使用者报告登录后设备离线、累计采样 0 条。远端数据读写、真实 ESP32 上传和远端单拍仍待验。[教学版部署与证据](deploy/classroom/README.md)
+- **本地**本轮真板从 Wi-Fi 发送三轴到隔离教学版，已核对 SQLite 和网页。按需单拍、Wi-Fi 重连、满载 256 条回补、溢出告警和回执去重通过。[实物证据](docs/course-progress/week-14/REMOTE_01_EVIDENCE.md) · [第 14 周报告](docs/course-progress/week-14/WEEK14_REPORT.md)
+- **教学部署**只读 SFTP 复核为 `running`，Gunicorn 监听 8000，远端数据库副本为 0 样本、0 图片。HTTP 要求 Basic，未取得可信 HTTPS 入口。公网认证后读写、真实 ESP32 上传和远端单拍仍待验。[教学版部署与证据](deploy/classroom/README.md)
 - **软件回归**在 2026-12-11 复跑，前端 138/138，后端 167/172。5 次失败涉及 3 个用例，分别为旧 schema 断言和摄像头测试隔离。[验收清单](docs/course-progress/VERIFICATION_CHECKLIST.md)
 
 ## 启动本地版

@@ -23,6 +23,7 @@
 #include "freertos/queue.h"
 #include "freertos/semphr.h"
 #include "freertos/task.h"
+#include "lwip/sockets.h"
 #include "nvs_flash.h"
 #include "config.local.h"
 #ifdef IMU_TARGET_INFERENCE
@@ -102,6 +103,20 @@ static esp_err_t http_event(esp_http_client_event_t *event)
     return ESP_OK;
 }
 
+static esp_err_t upload_http_event(esp_http_client_event_t *event)
+{
+    /* IDF sends the headers and short JSON body separately. Waiting for a
+     * delayed TCP ACK here can make uploads slower than the 10 Hz sampler. */
+    if (event->event_id == HTTP_EVENT_ON_CONNECTED) {
+        int fd = esp_http_client_get_socket(event->client);
+        const int enabled = 1;
+        if (fd < 0 || setsockopt(fd, IPPROTO_TCP, TCP_NODELAY, &enabled, sizeof(enabled)) != 0) {
+            ESP_LOGW(TAG, "Upload socket could not enable TCP_NODELAY");
+        }
+    }
+    return http_event(event);
+}
+
 static esp_http_client_handle_t init_server_client(esp_http_client_config_t config)
 {
 #ifdef IMU_DEVICE_TOKEN
@@ -125,7 +140,7 @@ static esp_err_t http_request(const char *path, const char *payload, http_respon
     if (length < 0 || length >= sizeof(url)) return ESP_ERR_INVALID_SIZE;
     const esp_http_client_config_t config = {
         .url = url, .timeout_ms = 1500, .disable_auto_redirect = true,
-        .event_handler = http_event, .user_data = response,
+        .event_handler = upload_http_event, .user_data = response,
     };
     if (http_client == NULL) http_client = init_server_client(config);
     if (http_client == NULL) return ESP_ERR_NO_MEM;
@@ -143,7 +158,8 @@ static esp_err_t http_request(const char *path, const char *payload, http_respon
         if (err == ESP_OK) err = esp_http_client_set_header(client, "Content-Type", "application/json");
     }
     if (err == ESP_OK) err = esp_http_client_perform(client);
-    *status = esp_http_client_get_status_code(client);
+    /* A failed reconnect can leave the previous HTTP 201 on a reused handle. */
+    *status = err == ESP_OK ? esp_http_client_get_status_code(client) : 0;
     if (response->overflow && err == ESP_OK) err = ESP_ERR_INVALID_SIZE;
     /* A failed request must not leave a stale socket or response buffer behind. */
     if (err != ESP_OK) {

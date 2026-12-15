@@ -2,12 +2,16 @@
 
 ## 当前状态
 
+SYB-REMOTE-01 仅复核本组运行环境，未停服、重发或更改服务器文件。当前公网验收停在网关前。断网补传、图片和网页的成功记录来自[局域网真板补验](../../docs/course-progress/week-14/REMOTE_01_EVIDENCE.md)。
+
 | 层级 | 最近证据 |
 |---|---|
-| 平台运行 | 2026-12-10 22:19（北京时间）SFTP 下载的 `status.json` 为 `running`，日志显示 Gunicorn 27.0.1 在 `0.0.0.0:8000` 启动。首次发布因原示例 `server.py` 被误导入而失败，加入包标识后重启成功。 [包标识](../../server/__init__.py) |
-| 网关与页面 | 2026-12-11 无凭据请求返回 HTTP 401 和组 Basic 挑战。使用者报告登录后能打开首页，设备离线、累计采样 0 条。本次未重新登录。 [教学入口](http://123.58.43.162/groups/huchuning/) |
-| 数据和设备 | 网页显示的计数尚未用认证 API 与远端 SQLite 独立复核。合成数据上传查询、真实 ESP32 上传、远端 JPEG 单拍均待验。COM3 曾被动读到真实三轴串口输出。 |
-| TLS 与资源 | 12-11 从本机探测该 IP 的 443 端口连接失败。SFTP 上次显示工作区使用约 24.1 MB、可用约 202 MB，远端进程实际 CPU 与内存尚未测得。 |
+| 平台运行 | 通过固定 ED25519 指纹的只读 SFTP 复核。`status.json` 的 `checked_at=1797329740`，状态 `running`。日志显示 Gunicorn 27.0.1 在 `0.0.0.0:8000` 启动，一个 gthread worker，日志只有启动信息。部署入口与本地 `launch.py`、`classroom.py`、`app.py`、`database.py`、`delivery.py`、`images.py` 逐文件比较一致（统一换行）。 |
+| 网关与页面 | [个人入口](http://123.58.43.162/groups/huchuning/)、同前缀的 `api/time` 和 `api/delivery` 不带凭据均返回 401 Basic。此前用户报告登录后离线、累计 0。本轮未在明文 HTTP 登录，401 只证明网关要求认证。 |
+| 数据库 | 两次读取本组 `/workspace/data/sensor.db`，均为 135,168 字节，SHA-256 相同。用 SQLite 只读打开本地副本，`quick_check=ok`、schema 9。样本、回执、队列报告、图片各 0 行，有 1 条既存 `capture_once / PENDING`，未领取或修改。未通过认证 API 验证写入。 |
+| TLS 与资源 | 原 IP 的 HTTPS 连接失败，curl 退出码 7，未取得证书。SFTP `df -h` 显示 230 MB、已用 24.2 MB、可用 202 MB、容量占比 10%。平台 `/status` 仅有状态 JSON 与运行日志，均无 CPU 或内存实测值。 |
+
+本机复核材料为 `.qa/remote-01/` 下的 `inspection.log`、`status.json`、`runtime.log`、`gateway.txt`、`snapshot.log`、`db-check.json`。数据库副本仅在受限目录中核查，非平台在线一致性快照。历史首次启动曾因示例 `server.py` 被误导入失败，加入[包标识](../../server/__init__.py)后已解决。
 
 原始日志保存在本机忽略提交的 `.qa/deploy-02/`，主要文件为 `status06-after.json`、`runtime06-after.log`、`after06.log`。DEPLOY-06 的旧 HTTP 测试未取得可复核结果。旧版本本地受限环境压测曾完成 270 个请求和 200 条合成入库，峰值约 59.5 MiB，平均 0.058 核，P95 15.83 ms，约 20.32 秒。该记录用于容量参考，实机教学运行占用待测。
 
@@ -22,7 +26,14 @@
 | 环境参数 | `IMU_DATA_DIR` 和 `IMU_PUBLIC_ORIGIN` 为可选覆盖项。默认 Origin 是当前 HTTP 教学入口的源，配置值不带路径。平台为应用提供端口 8000，无应用级私有凭据注入要求。 |
 | 功能边界 | 实时数据通过 HTTP 轮询，教学版停用 WebSocket、连续视频和服务端 BRISQUE。单拍 API 保留。语音、USB 和麦克风受客户端安全上下文及权限约束。 |
 
-ESP32 真机验收沿用已约定的凭据边界，只有 HTTPS 或明确获准的临时独立凭据可用于设备认证。平台说明当前网页网关使用 Basic，固件中的可选教学配置实现 HTTPS Bearer，实际设备认证入口和兼容方式仍需确认。教学 HTTP 只用于合成数据或经授权的联调；SFTP 连接须使用已核对的 SSH 指纹。
+### 公网联调恢复条件
+
+教师材料只列出 HTTP 和组 Basic，可另行申请设备凭据。尚无可信 HTTPS 地址或获批的独立安全认证方案。现有可选教学固件使用 HTTPS Bearer，与已观察到的 Basic 挑战不匹配。当前板上为无远端凭据的局域网版本。不要向明文 HTTP 发送密码、令牌、实物数据或图片，也不要把主账号写进固件。
+
+1. 取得管理员确认的安全入口、受信证书、设备认证方式与权限，验证主机名、证书链、时钟和网关转发。HTTPS 上线时同时确认 `IMU_PUBLIC_ORIGIN` 与实际浏览器源一致。保持 Origin 和设备 ID 校验。
+2. 先经认证核对网页和静态资源。以 `/groups/huchuning/` 为前缀，通过 `api/upload` 写入获准的合成样本，核对返回 ID、`api/history` 和只读库记录，不与实物混计。不要用设备领取命令接口探活。
+3. 按网关实际支持的安全方案适配设备。核对 `GET api/time`、`POST api/upload`（JSON 含 device、sensor、acc_x/y/z、timestamp、observation_id、delivery_mode）、`POST api/device/delivery` 以及 `GET api/delivery`。用同一观测 ID 对照串口、201、库行与网页。先核对已有任务年龄，避免误执行旧命令。
+4. 在获准的无隐私场景另行验证 `image_capture`。核对设备领取、RUNNING、`POST api/device/task/<id>/image`（JPEG 和设备、拍摄时刻请求头）、图像记录、持久文件与网页哈希。最后向平台获取同一时段 CPU 和内存用量。
 
 ## 打包与发布
 
