@@ -2,6 +2,12 @@
 
 ## 当前状态
 
+2026-12-16 08:54（北京时间）本组状态为 `running`，Gunicorn 监听 `0.0.0.0:8000`。12-15 对 562 个运行文件、发布配置和数据库做备份，经 stop、更新 `server/camera.py` 与 `server/app.py`、回读、start 完成增量发布。保留示例、依赖及 /data。旧部署包不包含此次增量。
+
+[教学入口](http://123.58.43.162/groups/huchuning/)和状态、交付、任务、图片接口匿名 401，组认证后 200。实物上报 720 条，单拍 1 张。Edge 直开受阻，网页通过临时本机转发验证。板端测试会话已结束。[远端报告](../../docs/course-progress/week-14/REMOTE_02_EVIDENCE.md) · [重新上线](../../device/README.md#教学服务器会话)
+
+## SYB-REMOTE-01 历史状态
+
 SYB-REMOTE-01 仅复核本组运行环境，未停服、重发或更改服务器文件。当前公网验收停在网关前。断网补传、图片和网页的成功记录来自[局域网真板补验](../../docs/course-progress/week-14/REMOTE_01_EVIDENCE.md)。
 
 | 层级 | 最近证据 |
@@ -20,15 +26,15 @@ SYB-REMOTE-01 仅复核本组运行环境，未停服、重发或更改服务器
 | 项目 | 当前配置 |
 |---|---|
 | 入口与依赖 | Linux x86_64 / CPython 3.12。随包依赖经可复现版本锁构建。Gunicorn 一个工作进程、四线程、端口 8000。 [入口](launch.py) · [依赖锁](requirements.lock) |
-| 目录和持久化 | SFTP 程序在 `/workspace/app`，发布配置在 `/workspace/control`。容器内程序目录只读，数据库与图片默认使用 `/data/sensor.db` 和 `/data/images`。SQLite 代码 schema 9，教学版使用 DELETE 日志模式。 |
+| 目录和持久化 | SFTP 程序在 `/workspace/app`，发布配置在 `/workspace/control`。容器内程序目录只读，数据库与图片默认使用 `/data/sensor.db` 和 `/data/images`。教学版使用 DELETE 日志模式。远端上次复核为 schema 9，本地第 15 周代码启动会迁移至 10，尚未发布。[备份与迁移](../../server/TASKS.md) |
 | 容量 | 教师文档配额为 256 MiB 共享存储、384 MiB 内存、0.25 核、64 个进程或线程、32 MiB 临时内存盘。应用限制主库 96 MiB、JPEG 目录 16 MiB、最近 8 张及近期保护窗口，单次 CSV 导出最多 5,000 条。 |
 | 路径与认证 | 外部前缀为 `/groups/huchuning/`，平台代理转发时剥离前缀。网关为网页、静态资源和 API 提供本组 Basic 认证，应用依赖容器只能从该网关访问。应用校验设备接口上的 `ESP32_S3_EYE` 和网页写请求的 Origin。 [教学应用](../../server/classroom.py) |
 | 环境参数 | `IMU_DATA_DIR` 和 `IMU_PUBLIC_ORIGIN` 为可选覆盖项。默认 Origin 是当前 HTTP 教学入口的源，配置值不带路径。平台为应用提供端口 8000，无应用级私有凭据注入要求。 |
 | 功能边界 | 实时数据通过 HTTP 轮询，教学版停用 WebSocket、连续视频和服务端 BRISQUE。单拍 API 保留。语音、USB 和麦克风受客户端安全上下文及权限约束。 |
 
-### 公网联调恢复条件
+### REMOTE-01 当时的联调条件（历史）
 
-教师材料只列出 HTTP 和组 Basic，可另行申请设备凭据。尚无可信 HTTPS 地址或获批的独立安全认证方案。现有可选教学固件使用 HTTPS Bearer，与已观察到的 Basic 挑战不匹配。当前板上为无远端凭据的局域网版本。不要向明文 HTTP 发送密码、令牌、实物数据或图片，也不要把主账号写进固件。
+当时的局域网固件没有组网关凭据。下列为当时拟定的联调方案。REMOTE-02 已按用户授权在教学 HTTP 环境执行，使用 USB 临时会话，禁止将密码写进固件、URL 或日志。
 
 1. 取得管理员确认的安全入口、受信证书、设备认证方式与权限，验证主机名、证书链、时钟和网关转发。HTTPS 上线时同时确认 `IMU_PUBLIC_ORIGIN` 与实际浏览器源一致。保持 Origin 和设备 ID 校验。
 2. 先经认证核对网页和静态资源。以 `/groups/huchuning/` 为前缀，通过 `api/upload` 写入获准的合成样本，核对返回 ID、`api/history` 和只读库记录，不与实物混计。不要用设备领取命令接口探活。

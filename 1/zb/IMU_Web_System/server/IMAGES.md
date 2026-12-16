@@ -31,8 +31,8 @@ ESP32 在本次任务已确认 RUNNING 后调用现有 OV2640 驱动。丢弃 DM
 `X-Device-ID` 和 `X-Capture-Time-Ms`。照片和任务成功状态在同一事务关联。
 
 界面状态沿用现有 waiting/success/error/cancelled，另有图像状态
-waiting/capturing/success/unavailable/invalid/failed；取消后由原有请求隔离阻止迟到结果展示或播报。
-后台任务可能继续完成并保存原图，但不会重新激活取消的交互。
+waiting/capturing/success/unavailable/invalid/failed/cancelled。助手停止等待后，旧结果不会展示或播报。
+第 15 周起，[服务端取消](TASKS.md)先提交则后续图片返回 409，不写文件或记录。图片先提交则保留，未收到确认时不能断言后台已取消。
 
 设备拍摄时间来自帧的 DMA 单调时钟，映射到设备已同步的墙上时钟。原 `/api/time`
 只有整秒精度，因此校验允许 2 秒误差；时间不是服务器收到文件时重新编造的拍摄时间。
@@ -49,7 +49,7 @@ waiting/capturing/success/unavailable/invalid/failed；取消后由原有请求�
 既有任务超时工作线程会顺带执行清理。仅删除到期文件，保留原任务、时间和记录元数据，
 过期访问返回 410；不会删除正在执行的任务结果。目录已经加入 `.gitignore`。
 
-第 7 周引入 v5 到 v6 的迁移。当前代码为 schema 9，任务编号、采样记录和 RUNNING 时刻仍按原关联读取。
+第 7 周引入 v5 到 v6 的迁移。当前本地代码为 schema 10，任务编号、采样记录和 RUNNING 时刻仍按原关联读取。
 本次迁移前的本地备份在 `.qa/week7-before/sensor.db`；不要用旧备份覆盖新产生的数据。
 
 为避免后台持续采集，默认不启动旧 MJPEG 预览连接。原预览实现保留，仅在显式设置

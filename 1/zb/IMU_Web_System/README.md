@@ -1,16 +1,22 @@
 # IMU Web System · 智能传感监控平台
 
-本项目用于《AI交互原型与用户体验设计》课程。ESP32-S3-EYE 读取 QMA6100P 三轴加速度，并可按需用 OV2640 拍照。Flask 提供数据、任务和图像接口，SQLite 存储记录，浏览器展示实时和历史数据。第 1～14 周的实现与验收状态见[课程进度](docs/course-progress/COURSE_PROGRESS.md)。
+本项目用于《AI交互原型与用户体验设计》课程。ESP32-S3-EYE 读取 QMA6100P 三轴加速度，并可按需用 OV2640 拍照。Flask 提供数据、任务和图像接口，SQLite 存储记录，浏览器展示实时和历史数据。第 1～18 周的实现与验收状态见[课程进度](docs/course-progress/COURSE_PROGRESS.md)。
 
 ## 当前运行状态
 
-- **本地**本轮真板从 Wi-Fi 发送三轴到隔离教学版，已核对 SQLite 和网页。按需单拍、Wi-Fi 重连、满载 256 条回补、溢出告警和回执去重通过。[实物证据](docs/course-progress/week-14/REMOTE_01_EVIDENCE.md) · [第 14 周报告](docs/course-progress/week-14/WEEK14_REPORT.md)
-- **教学部署**只读 SFTP 复核为 `running`，Gunicorn 监听 8000，远端数据库副本为 0 样本、0 图片。HTTP 要求 Basic，未取得可信 HTTPS 入口。公网认证后读写、真实 ESP32 上传和远端单拍仍待验。[教学版部署与证据](deploy/classroom/README.md)
-- **软件回归**在 2026-12-11 复跑，前端 138/138，后端 167/172。5 次失败涉及 3 个用例，分别为旧 schema 断言和摄像头测试隔离。[验收清单](docs/course-progress/VERIFICATION_CHECKLIST.md)
+- **12-16 候选版**　支持任务取消、重送去重与到期检查。后端 161/161、前端 146/146。真实模型回放和模拟设备联调通过，同伴及同版本真板验收待补。[第 15 周异常验证](docs/course-progress/week-15/WEEK15_REPORT.md) · [第 16 周体验记录](docs/course-progress/week-16/WEEK16_REPORT.md) · [第 17 周内部参考接口](docs/course-progress/week-17/WEEK17_REPORT.md) · [第 18 周验收与版本](docs/course-progress/week-18/WEEK18_REPORT.md)
+
+- **第 14 周现场记录**　真板从 Wi-Fi 发送三轴到隔离教学版，已核对 SQLite 和网页。按需单拍、Wi-Fi 重连、满载 256 条回补、溢出告警和回执去重通过。[实物证据](docs/course-progress/week-14/REMOTE_01_EVIDENCE.md) · [第 14 周报告](docs/course-progress/week-14/WEEK14_REPORT.md)
+- **教学部署** 2026-12-15 真板直连组网关，远端库内 720 条三轴、1 张 OV2640 单拍。12-16 复核服务运行，板端已退出临时登录。要重新上线请按[USB 会话说明](device/README.md#教学服务器会话)操作。网页通过临时本机转发验证，Edge 直接登录待验。[远端实物报告](docs/course-progress/week-14/REMOTE_02_EVIDENCE.md)
+- **软件回归** 12-15 最终前端 138/138、后端 172/172。旧版迁移断言和摄像头隔离处理见[验收清单](docs/course-progress/VERIFICATION_CHECKLIST.md)。
+
+## 隔离演练
+
+在本工程根目录运行 `& .\.venv\Scripts\python.exe -B tests/course_acceptance.py`，使用临时库、模拟设备与真实本机画质模型。加 `--serve --fail-first` 打开本机网页演练，访问打印的地址，关闭自动播报，选设备，发送“看看当前画面是否可用”，失败后点重新拍摄。结束按 Ctrl+C。只使用合成图案，无需板卡或远端登录。
 
 ## 启动本地版
 
-在本工程目录运行 `run.bat`，或使用现有 Python 3.11 环境。首次安装依赖需要能访问软件包源。
+在本工程目录运行 `run.bat`，或使用现有 Python 3.11 环境。首次安装依赖需要能访问软件包源。已有数据库会在启动时自动迁移至 schema 10，首次升级前请停服备份数据库和图像目录。
 
 ```powershell
 py -3.11 -m venv .venv
@@ -42,9 +48,9 @@ py -3.11 -m venv .venv
 | 上传与时钟 | `POST /api/upload`、`GET /api/time` |
 | 状态与历史 | `GET /api/status`、`/api/latest`、`/api/devices`、`/api/history?live=1`、`/api/records`、`/api/records/export` |
 | 多源与补传 | `GET /api/observations`、`GET /api/delivery`、`POST /api/device/delivery` |
-| 任务 | `POST /api/task/create`、`GET /api/task/<request_id>`、`GET /api/device/command`、`POST /api/device/task/<request_id>/status` |
+| 任务 | `POST /api/task/create`、`GET /api/task/<request_id>`、`POST /api/task/<request_id>/cancel`、`GET /api/device/command`、`POST /api/device/task/<request_id>/status` |
 | 单拍与近端视觉 | `POST /api/device/task/<task_id>/image`、`GET /api/images/<record_id>`、`POST /api/vision/infer`、`POST /api/vision/feedback` |
 
-教学客户端的 API 在上述路径前添加 `/groups/huchuning`。SQLite 当前代码 schema 为 9。数据区分原始观测时间、服务器接收时间及补传接收时间。历史补传不进入实时曲线，同一设备同一观测 ID 的重试只入库一次。[任务协议](server/TASKS.md) · [图像接口](server/IMAGES.md) · [缓存与状态规则](docs/course-progress/week-14/QUEUE_STATUS_MAPPING.md)
+教学客户端的 API 在上述路径前添加 `/groups/huchuning`。教学服务器上次复核为 schema 9，本地代码为 schema 10。数据区分原始观测时间、服务器接收时间及补传接收时间。历史补传不进入实时曲线，同一设备同一观测 ID 的重试只入库一次。[任务协议](server/TASKS.md) · [图像接口](server/IMAGES.md) · [缓存与状态规则](docs/course-progress/week-14/QUEUE_STATUS_MAPPING.md)
 
 [测试与复验命令](docs/course-progress/VERIFICATION_CHECKLIST.md) · [交接](docs/course-progress/AI_HANDOFF.md) · [课程 V2.1 周任务卡](https://ai.openkub.com/courses/ai-interaction-ux/#weeks)

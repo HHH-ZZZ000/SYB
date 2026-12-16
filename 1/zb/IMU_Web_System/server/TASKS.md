@@ -1,4 +1,4 @@
-# 第 2 周：远程采集任务
+# 远程采集任务与取消
 
 用户在设备监控页点击“采集一次最新数据”后，服务器创建 UUID4 任务；设备领取命令并回报 RUNNING；原有 `sensor_task` 再读一次 QMA6100P；设备带 `request_id` 上传结果。服务器在同一 SQLite 事务中写入新采样并把任务置为 SUCCESS，Web 查询该任务的关联记录。普通周期采集、上传和实时显示继续运行。
 
@@ -10,22 +10,24 @@ Web POST /api/task/create → PENDING
   → ESP32 POST /api/upload (带 request_id)
   → SQLite 同一事务 INSERT sensor_data + UPDATE tasks → SUCCESS
   → Web GET /api/task/<request_id> → 显示 result_sample_id 对应的采样
+  PENDING 满 30 秒 → TIMEOUT
   SENT 超过 30 秒 → TIMEOUT
   RUNNING 超过 60 秒 → TIMEOUT
+  PENDING / SENT / RUNNING → Web 主动取消 → CANCELLED
 ```
 
 传感器读数失败、内部等待超时或确认上传失败时，设备尝试回报 FAILED。设备不直接设置 SUCCESS；服务器只在收到有效、匹配 RUNNING 任务的新采样并成功提交时设置 SUCCESS。服务器独立检查 SENT / RUNNING 期限，不依赖设备主动回报。
 
 ## 数据库与迁移
 
-当前代码 schema 9，在事务中迁移已识别的旧库，历史采样 ID 和任务关联继续保留。下表聚焦最初的远程采样字段，单拍任务的扩展见[图像协议](IMAGES.md)。旧库全量回归仍有已知版本断言失败。[验收清单](../docs/course-progress/VERIFICATION_CHECKLIST.md)
+本地代码 schema 10。启动时在事务内重建旧版任务表以扩展状态约束，保留自增序列、任务编号、历史结果、运行计时和视觉关联，提交前检查外键。迁移前先停服备份库和图像目录，若需退回旧程序请配套恢复旧备份。第 14 周远端记录仍为 schema 9。[图像协议](IMAGES.md) · [升级验证](../docs/course-progress/week-15/WEEK15_REPORT.md)
 
 | 字段 | 说明 |
 | --- | --- |
 | `id` | 自增主键 |
 | `request_id` | 服务器生成的小写标准 UUID4，唯一 |
 | `device`、`action` | 设备 ID、`capture_once` |
-| `status` | PENDING、SENT、RUNNING、SUCCESS、FAILED、TIMEOUT |
+| `status` | PENDING、SENT、RUNNING、SUCCESS、FAILED、TIMEOUT、CANCELLED |
 | `created_at`、`sent_at`、`finished_at` | Unix 秒时间戳，尚未发生时为 null |
 | `error` | 失败原因，可空 |
 | `result_sample_id` | 成功采样的唯一外键，引用 `sensor_data.id` |
@@ -38,11 +40,15 @@ Web POST /api/task/create → PENDING
 
 正式服务启动时创建守护线程 `task_timeout_worker`，启动后立即检查，此后每 5 秒检查一次。SENT 使用 `sent_at`，超过 30 秒转 TIMEOUT；RUNNING 使用辅助表中的 `started_at`，超过 60 秒转 TIMEOUT。两种转换都写入 `finished_at` 与 `error: "task timeout"`，并在事务提交后记录 UUID、原状态、TIMEOUT 和 UTC 时间。重复 RUNNING 回执不会重置计时。
 
-检查在 `BEGIN IMMEDIATE` 事务中只选择 SENT 和 RUNNING。采样提交、设备回执和超时检查的竞争由 SQLite 串行化；SUCCESS、FAILED、TIMEOUT 均不能再被改写。PENDING 的 30 秒期限在设备领取事务中另行检查。满 30 秒仍未领取时，状态置 TIMEOUT，原因为 `command_expired_before_dispatch`。隔离测试实例默认不启动线程，单独验证线程的测试显式使用正式服务启动条件。
+后台扫描也检查 PENDING，满 30 秒仍未领取时转 TIMEOUT，原因为 `command_expired_before_dispatch`。设备领取前仍检查该设备的待领命令。设备回执、取消、三轴与图片写入在 `BEGIN IMMEDIATE` 后先检查对应任务期限，已过期则只提交 TIMEOUT 并返回 409。隔离测试默认不启动后台线程。
 
 ## 接口
 
-`POST /api/task/create`，JSON `{"device":"ESP32-S3-EYE","action":"capture_once"}`。成功为 HTTP 201，返回 `{"request_id":"<UUID4>","status":"PENDING"}`。仅此接口把显示名 `ESP32-S3-EYE` 映射到固件 ID `ESP32_S3_EYE`。
+`POST /api/task/create`，JSON `{"device":"ESP32-S3-EYE","action":"capture_once"}`。成功为 HTTP 201，返回 `{"request_id":"<UUID4>","status":"PENDING"}`。助手可附加 UUID4 字段 `interaction_request_id`。三轴与图片均在写事务内按交互编号查询，设备和动作一致则重放原任务，返回 200、原编号、当前状态及 `replayed:true`。设备或动作冲突、历史编号有歧义返回 409。单拍仍需先通过在线检查。未带交互编号的旧客户端每次创建独立任务。仅此接口把显示名 `ESP32-S3-EYE` 映射到固件 ID `ESP32_S3_EYE`。
+
+`POST /api/task/<request_id>/cancel` 使用任务编号和 JSON `{"device":"ESP32_S3_EYE"}`，支持三轴和单拍。成功返回 HTTP 200，包含 `request_id`、`device`、`status:"CANCELLED"` 及布尔值 `dispatched`。重复取消保留首次结束时间。设备不匹配、已成功、已失败或已超时均返回 409。教学版沿用网页 Origin 校验。
+
+取消先提交时，未下发任务不能再领取，已下发任务的后续回执、采样和图片均返回 409。结果先提交则保留原记录。已下发只表示服务端提交了领取状态，设备可能已开始动作，取消不能保证硬件立即停止。周期上报独立运行。
 
 `GET /api/device/command?device=ESP32_S3_EYE`，原子领取该设备最新的 PENDING 任务并置为 SENT，返回 `{"request_id":"<UUID4>","command":"capture_once"}`；没有任务时返回 `{"command":"none"}`。已领取的任务不会再次下发；其他设备不能领取。
 
@@ -89,5 +95,5 @@ ESP-IDF 5.4.4 构建通过；备份旧应用后仅向 COM3 的 ESP32-S3 应用�
 ### 当前限制
 
 - SENT 表示服务器已提交领取状态。若领取响应丢失，设备收不到命令，现有一次领取规则不会重发。
-- 后台检查每 5 秒一次，TIMEOUT 最多会晚于阈值约一个检查周期；服务停机期间不会检查，重启后立即补查。
+- 只读查询可能在两次扫描间仍显示活动状态。迟到写入会触发期限检查，重启后后台线程也会补查。
 - 如果 RUNNING 已确认而设备之后失去网络，FAILED 回执也可能发不出去；超过 60 秒后服务器会将该任务置为 TIMEOUT。
