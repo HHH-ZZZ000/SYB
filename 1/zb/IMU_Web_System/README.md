@@ -4,10 +4,10 @@
 
 ## 当前运行状态
 
-- **12-16 候选版**　支持任务取消、重送去重与到期检查。后端 161/161、前端 146/146。真实模型回放和模拟设备联调通过，同伴及同版本真板验收待补。[第 15 周异常验证](docs/course-progress/week-15/WEEK15_REPORT.md) · [第 16 周体验记录](docs/course-progress/week-16/WEEK16_REPORT.md) · [第 17 周内部参考接口](docs/course-progress/week-17/WEEK17_REPORT.md) · [第 18 周验收与版本](docs/course-progress/week-18/WEEK18_REPORT.md)
+- **12-16 候选版**　支持任务取消、重送去重与到期检查。后端 161/161、前端 146/146。真实模型回放和模拟设备联调通过，同版本真板联调通过，已确认执行的动作无法中途停止。同伴测试待补。[第 15 周异常验证](docs/course-progress/week-15/WEEK15_REPORT.md) · [第 16 周体验记录](docs/course-progress/week-16/WEEK16_REPORT.md) · [第 17 周内部参考接口](docs/course-progress/week-17/WEEK17_REPORT.md) · [第 18 周验收与版本](docs/course-progress/week-18/WEEK18_REPORT.md)
 
 - **第 14 周现场记录**　真板从 Wi-Fi 发送三轴到隔离教学版，已核对 SQLite 和网页。按需单拍、Wi-Fi 重连、满载 256 条回补、溢出告警和回执去重通过。[实物证据](docs/course-progress/week-14/REMOTE_01_EVIDENCE.md) · [第 14 周报告](docs/course-progress/week-14/WEEK14_REPORT.md)
-- **教学部署** 2026-12-15 真板直连组网关，远端库内 720 条三轴、1 张 OV2640 单拍。12-16 复核服务运行，板端已退出临时登录。要重新上线请按[USB 会话说明](device/README.md#教学服务器会话)操作。网页通过临时本机转发验证，Edge 直接登录待验。[远端实物报告](docs/course-progress/week-14/REMOTE_02_EVIDENCE.md)
+- **教学部署**　12-16 下午 [REMOTE-03](docs/course-progress/week-18/WEEK18_REPORT.md) 增量更新并保留原 720 条和旧图。现有 812 条三轴、2 张照片。MENU 实测 #808。板端已退出临时登录。要重新上线请按[USB 会话说明](device/README.md#教学服务器会话)操作。网页通过临时本机转发验证，Edge 直接登录待验。[上轮远端实物报告](docs/course-progress/week-14/REMOTE_02_EVIDENCE.md)
 - **软件回归** 12-15 最终前端 138/138、后端 172/172。旧版迁移断言和摄像头隔离处理见[验收清单](docs/course-progress/VERIFICATION_CHECKLIST.md)。
 
 ## 隔离演练
@@ -51,6 +51,6 @@ py -3.11 -m venv .venv
 | 任务 | `POST /api/task/create`、`GET /api/task/<request_id>`、`POST /api/task/<request_id>/cancel`、`GET /api/device/command`、`POST /api/device/task/<request_id>/status` |
 | 单拍与近端视觉 | `POST /api/device/task/<task_id>/image`、`GET /api/images/<record_id>`、`POST /api/vision/infer`、`POST /api/vision/feedback` |
 
-教学客户端的 API 在上述路径前添加 `/groups/huchuning`。教学服务器上次复核为 schema 9，本地代码为 schema 10。数据区分原始观测时间、服务器接收时间及补传接收时间。历史补传不进入实时曲线，同一设备同一观测 ID 的重试只入库一次。[任务协议](server/TASKS.md) · [图像接口](server/IMAGES.md) · [缓存与状态规则](docs/course-progress/week-14/QUEUE_STATUS_MAPPING.md)
+教学客户端的 API 在上述路径前添加 `/groups/huchuning`。教学服务器和本地候选代码均使用 schema 10。数据区分原始观测时间、服务器接收时间及补传接收时间。历史补传不进入实时曲线，同一设备同一观测 ID 的重试只入库一次。[任务协议](server/TASKS.md) · [图像接口](server/IMAGES.md) · [缓存与状态规则](docs/course-progress/week-14/QUEUE_STATUS_MAPPING.md)
 
 [测试与复验命令](docs/course-progress/VERIFICATION_CHECKLIST.md) · [交接](docs/course-progress/AI_HANDOFF.md) · [课程 V2.1 周任务卡](https://ai.openkub.com/courses/ai-interaction-ux/#weeks)

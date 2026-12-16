@@ -22,6 +22,8 @@
 
 ## 复现与独立修改
 
+**12-16 联合核对**　教学站点认证读取 eventDedup.js 返回 200，字节与候选版相同。取 [REMOTE-03](../week-18/WEEK18_REPORT.md) 的真实补传 #752 和同载荷重送回执，在本机 Node 用 device 与 observation_id 组成键，依次调用 EventHistory.has，首次用 remember 保存。实得 first → duplicate，仅留 1 个键，见本机 `.qa/remote-03/after/event.log`。该步骤验证共享类处理真实编号的能力。数据库去重由后端独立完成。未把 Wi-Fi 断线当作 UART 故障，未接入其他项目。
+
 ```powershell
 Set-Location D:\SYB\1\zb\IMU_Web_System
 node --test tests/test_event_dedup.mjs
