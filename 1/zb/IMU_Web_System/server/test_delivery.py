@@ -10,6 +10,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from app import DEFAULT_DEVICE, create_app
+from database import SCHEMA_VERSION
 from tasks import PENDING_COMMAND_SECONDS
 
 
@@ -151,5 +152,5 @@ class DeliveryTests(unittest.TestCase):
             self.assertEqual([s.get("delivery_mode") for s in samples], [None, "backfill"])
             self.assertEqual(samples[0]["id"], original["id"])
         with closing(sqlite3.connect(self.path)) as db:
-            self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0], 9)
+            self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0], SCHEMA_VERSION)
             self.assertEqual(db.execute("PRAGMA quick_check").fetchone()[0], "ok")

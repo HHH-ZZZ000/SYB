@@ -8,18 +8,19 @@ from pathlib import Path
 from unittest.mock import patch
 from uuid import uuid4
 
-from test_images import ImageTests, DEVICE, jpeg
+import test_images
+from test_images import DEVICE, jpeg
 from database import get_db, SCHEMA_VERSION
 from assistant import interpret
 import vision_model
 
 
 class VisionTests(unittest.TestCase):
-    setUp = ImageTests.setUp
-    online = ImageTests.online
-    create = ImageTests.create
-    upload = ImageTests.upload
-    task = ImageTests.task
+    setUp = test_images.ImageTests.setUp
+    online = test_images.ImageTests.online
+    create = test_images.ImageTests.create
+    upload = test_images.ImageTests.upload
+    task = test_images.ImageTests.task
 
     def image(self):
         task = self.create(); self.upload(task)
@@ -136,6 +137,29 @@ class VisionTests(unittest.TestCase):
         self.assertEqual(interpret("确认", {"device": DEVICE, "pending": result["context"]["pending"]}, devices)["parameters"]["mode"], "image_fresh")
         for text in ("不要分析这张图片", "不分析当前图片", "当前画面不可用", "如果当前画面不可用就拍照", "分析昨天的照片", "分析所有图片", "分析刚才和当前图片"):
             self.assertNotEqual(interpret(text, {"device": DEVICE}, devices)["status"], "ready", text)
+
+    def test_task_table_upgrade_preserves_retake_links_and_running_deadline(self):
+        from app import create_app
+        old = self.infer(self.image()).get_json()
+        interaction = str(uuid4())
+        running = self.create(interaction)
+        link = {"inference_id": old["inference_id"], "kind": "retake",
+                "request_id": interaction, "new_task_id": running}
+        self.assertEqual(self.client.post("/api/vision/feedback", json=link).status_code, 201)
+        tables = ("sensor_data", "tasks", "task_running_times", "image_records", "vision_inferences", "vision_feedback")
+        def snapshot(db):
+            return [list(db.execute(f"SELECT * FROM {table} ORDER BY rowid")) for table in tables]
+        with closing(sqlite3.connect(self.path)) as db, db:
+            before = snapshot(db)
+            db.execute("UPDATE sqlite_sequence SET seq=100 WHERE name='tasks'")
+            db.execute("PRAGMA user_version=9")
+        upgraded = create_app({"TESTING": True, "DATABASE": str(self.path)})
+        with closing(sqlite3.connect(self.path)) as db:
+            self.assertEqual(snapshot(db), before)
+            self.assertEqual(db.execute("PRAGMA foreign_key_check").fetchall(), [])
+            self.assertEqual(db.execute("SELECT seq FROM sqlite_sequence WHERE name='tasks'").fetchone()[0], 100)
+        reply = upgraded.test_client().post(f"/api/task/{running}/cancel", json={"device": DEVICE})
+        self.assertEqual(reply.get_json()["status"], "CANCELLED")
 
     def test_additive_v6_migration_preserves_image(self):
         image = self.image()

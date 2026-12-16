@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from threading import Barrier
 from unittest.mock import patch
 from uuid import uuid4
 
@@ -120,6 +121,97 @@ class CaptureTests(unittest.TestCase):
         self.assertEqual(self.receipt(rid, "FAILED", error="lost_response").status_code, 409)
         self.assertEqual(self.count(), 1)
         self.assertEqual(self.task(rid)["status"], "SUCCESS")
+
+    def test_replayed_interaction_has_one_task_even_after_cancellation(self):
+        device = self.sample["device"]
+        body = dict(device=device, action="capture_once", interaction_request_id=str(uuid4()))
+        def submit(_):
+            with self.app.test_client() as client:
+                return client.post("/api/task/create", json=body)
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            replies = list(pool.map(submit, range(4)))
+        self.assertEqual(sorted(r.status_code for r in replies), [200, 200, 200, 201])
+        ids = {r.get_json()["request_id"] for r in replies}
+        self.assertEqual(len(ids), 1)
+        rid = ids.pop()
+        self.assertEqual(self.task(rid)["interaction_request_id"], body["interaction_request_id"])
+        self.assertEqual(self.client.post(f"/api/task/{rid}/cancel", json={"device": device}).status_code, 200)
+        self.client = create_app(self.config).test_client()
+        replay = self.client.post("/api/task/create", json=body)
+        self.assertEqual(replay.get_json(), {"request_id": rid, "status": "CANCELLED", "replayed": True})
+        self.assertEqual(self.client.post("/api/task/create", json=body | {"device": "OTHER"}).status_code, 409)
+        self.client.post("/api/upload", json=self.sample)
+        self.assertEqual(self.client.post("/api/task/create", json=body | {"action": "image_capture"}).status_code, 409)
+        self.assertEqual(self.client.get("/api/device/command?device=" + device).get_json(), {"command": "none"})
+
+    def test_cancel_active_tasks_survives_restart_and_rejects_late_replies(self):
+        device = self.sample["device"]
+        for state in ("PENDING", "SENT", "RUNNING"):
+            with self.subTest(state=state):
+                rid = self.create()
+                if state != "PENDING":
+                    self.assertEqual(self.client.get("/api/device/command?device=" + device).get_json()["request_id"], rid)
+                if state == "RUNNING":
+                    self.assertEqual(self.receipt(rid).status_code, 200)
+                path = f"/api/task/{rid}/cancel"
+                self.assertEqual(self.client.post(path, json={"device": "OTHER"}).status_code, 409)
+                self.assertEqual(self.task(rid)["status"], state)
+                response = self.client.post(path, json={"device": device})
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response.get_json(), {"request_id": rid, "device": device,
+                                 "status": "CANCELLED", "dispatched": state != "PENDING"})
+                cancelled = self.task(rid)
+                self.assertIsNotNone(cancelled["finished_at"])
+                self.assertIsNone(cancelled["error"])
+                self.client = create_app(self.config).test_client()
+                # Retry after a lost cancellation ACK, including after restart.
+                self.assertEqual(self.client.post(path, json={"device": device}).get_json(), response.get_json())
+                self.assertEqual(self.client.get("/api/device/command?device=" + device).get_json(), {"command": "none"})
+                self.assertEqual(self.receipt(rid).status_code, 409)
+                self.assertEqual(self.receipt(rid, "FAILED", error="late").status_code, 409)
+                self.assertEqual(self.client.post("/api/upload", json={**self.sample, "request_id": rid}).status_code, 409)
+                self.assertEqual(self.task(rid), cancelled)
+                self.assertEqual(self.count(), 0)
+
+    def test_cancel_requires_exact_device_and_cannot_undo_success(self):
+        rid = self.running()
+        path = f"/api/task/{rid}/cancel"
+        self.assertEqual(self.client.post(path).status_code, 415)
+        for payload in ({}, {"device": None}, {"device": self.sample["device"], "status": "FAILED"}):
+            self.assertEqual(self.client.post(path, json=payload).status_code, 400)
+        self.assertEqual(self.receipt(rid, "CANCELLED").status_code, 400)
+        body = {"device": self.sample["device"]}
+        self.assertEqual(self.client.post(f"/api/task/{uuid4()}/cancel", json=body).status_code, 404)
+        payload = {**self.sample, "request_id": rid}
+        saved = self.client.post("/api/upload", json=payload).get_json()
+        self.assertEqual(self.client.post(path, json=body).status_code, 409)
+        self.assertEqual(self.client.post("/api/upload", json=payload).get_json()["id"], saved["id"])
+        self.assertEqual(self.task(rid)["status"], "SUCCESS")
+        self.assertEqual(self.count(), 1)
+
+    def test_cancel_races_claim_and_upload_across_connections(self):
+        device = self.sample["device"]
+        def race(rid, operation):
+            gate = Barrier(2, timeout=5)
+            def run(action):
+                with self.app.test_client() as client:
+                    gate.wait()
+                    return action(client)
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                return list(pool.map(run, (lambda c: c.post(f"/api/task/{rid}/cancel", json={"device": device}), operation)))
+
+        rid = self.create()
+        cancel, claim = race(rid, lambda c: c.get("/api/device/command?device=" + device))
+        self.assertEqual(cancel.status_code, 200)
+        self.assertEqual(claim.get_json(), {"request_id": rid, "command": "capture_once"}
+                         if cancel.get_json()["dispatched"] else {"command": "none"})
+        self.assertEqual(self.receipt(rid).status_code, 409)
+        self.assertEqual(self.task(rid)["status"], "CANCELLED")
+
+        rid = self.running()
+        cancel, upload = race(rid, lambda c: c.post("/api/upload", json={**self.sample, "request_id": rid}))
+        self.assertIn((cancel.status_code, upload.status_code, self.task(rid)["status"], self.count()),
+                      [(200, 409, "CANCELLED", 0), (409, 201, "SUCCESS", 1)])
 
     def test_task_update_failure_rolls_back_sample_counter_and_telemetry(self):
         self.client.post("/api/upload", json=self.sample)

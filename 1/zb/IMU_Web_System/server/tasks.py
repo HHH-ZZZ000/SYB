@@ -9,21 +9,22 @@ from uuid import UUID, uuid4
 from flask import current_app, url_for
 
 if __package__:
-    from .database import get_db, TaskConflict
+    from .database import get_db, TaskConflict, PENDING_COMMAND_SECONDS, begin_task_write, expire_tasks
     from .observations import record_poll
 else:
-    from database import get_db, TaskConflict
+    from database import get_db, TaskConflict, PENDING_COMMAND_SECONDS, begin_task_write, expire_tasks
     from observations import record_poll
 
 
 DEVICE_PATTERN = re.compile(r"[A-Za-z0-9_-]{1,64}\Z")
 TRANSITIONS = {
-    "PENDING": frozenset(("SENT",)),
-    "SENT": frozenset(("RUNNING", "FAILED", "TIMEOUT")),
-    "RUNNING": frozenset(("SUCCESS", "FAILED", "TIMEOUT")),
+    "PENDING": frozenset(("SENT", "CANCELLED")),
+    "SENT": frozenset(("RUNNING", "FAILED", "TIMEOUT", "CANCELLED")),
+    "RUNNING": frozenset(("SUCCESS", "FAILED", "TIMEOUT", "CANCELLED")),
     "SUCCESS": frozenset(),
     "FAILED": frozenset(),
     "TIMEOUT": frozenset(),
+    "CANCELLED": frozenset(),
 }
 
 
@@ -40,7 +41,7 @@ def validate_request_id(request_id):
 
 def create_task(payload):
     if not isinstance(payload, dict) or not {"device", "action"} <= set(payload) or set(payload) - {"device", "action", "interaction_request_id"}:
-        raise ValueError("Task body must contain exactly device and action.")
+        raise ValueError("Expected device, action and optional interaction_request_id.")
     device = payload["device"]
     if not isinstance(device, str) or not DEVICE_PATTERN.fullmatch(device):
         raise ValueError("device must contain 1-64 letters, digits, underscores or hyphens.")
@@ -49,19 +50,29 @@ def create_task(payload):
     interaction = payload.get("interaction_request_id")
     if interaction is not None:
         validate_request_id(interaction)
-        if payload["action"] != "image_capture":
-            raise ValueError("Interaction metadata is only accepted for image tasks.")
     # Only this known display name is an alias; preserve all other device IDs.
     if device == "ESP32-S3-EYE":
         device = "ESP32_S3_EYE"
-    request_id = str(uuid4())
     db = get_db()
     with db:
+        if interaction:
+            # Serialize lookup and insertion even across workers. Historical
+            # databases may contain ambiguous keys; never guess or dispatch again.
+            db.execute("BEGIN IMMEDIATE")
+            prior = db.execute("""SELECT request_id, device, action, status FROM tasks
+                                  WHERE interaction_request_id = ? LIMIT 2""", (interaction,)).fetchall()
+            if prior:
+                if len(prior) != 1 or prior[0]["device"] != device or prior[0]["action"] != payload["action"]:
+                    raise TaskConflict("Interaction ID already bound to another or ambiguous task.")
+                return dict(prior[0], replayed=True)
+        request_id = str(uuid4())
         db.execute("""
             INSERT INTO tasks (request_id, device, action, status, created_at, interaction_request_id)
             VALUES (?, ?, ?, 'PENDING', ?, ?)
         """, (request_id, device, payload["action"], time.time(), interaction))
-    return get_task(request_id)
+        # Capture the creation response before a concurrent poll can claim it.
+        # The context manager still commits before the caller receives it.
+        return get_task(request_id)
 
 
 def get_task(request_id):
@@ -74,7 +85,8 @@ def get_task(request_id):
         started = get_db().execute("SELECT started_at FROM task_running_times WHERE request_id = ?", (request_id,)).fetchone()
         task["started_at"] = started[0] if started else None
         task["image_status"] = {"PENDING": "waiting", "SENT": "waiting", "RUNNING": "capturing",
-                                "SUCCESS": "success", "FAILED": "failed", "TIMEOUT": "failed"}[task["status"]]
+                                "SUCCESS": "success", "FAILED": "failed", "TIMEOUT": "failed",
+                                "CANCELLED": "cancelled"}[task["status"]]
         if task["error"] in ("camera_unavailable", "camera_clock_unavailable"):
             task["image_status"] = "unavailable"
         elif task["error"] == "image_invalid":
@@ -96,7 +108,8 @@ def get_task(request_id):
         return task
     # Keep the existing IMU API response shape unchanged.
     task.pop("result_image_id")
-    task.pop("interaction_request_id")
+    if task["interaction_request_id"] is None:
+        task.pop("interaction_request_id")
     if task["status"] == "SUCCESS":
         # Read the associated record, never the newest periodic measurement.
         result = get_db().execute("SELECT * FROM sensor_data WHERE id = ?", (task["result_sample_id"],)).fetchone()
@@ -116,7 +129,11 @@ def device_status(request_id, payload):
                            device=device, allow_repeat=True)
 
 
-PENDING_COMMAND_SECONDS = 30
+def cancel_task(request_id, payload):
+    if (not isinstance(payload, dict) or set(payload) != {"device"}
+            or not isinstance(payload["device"], str) or not DEVICE_PATTERN.fullmatch(payload["device"])):
+        raise ValueError("Cancellation requires the task device identifier.")
+    return transition_task(request_id, "CANCELLED", device=payload["device"], allow_repeat=True)
 
 
 def claim_command(device):
@@ -174,7 +191,7 @@ def transition_task(request_id, status, *, error=None, result_sample_id=None, de
     with db:
         # Serialize read/check/write across connections, including other app
         # instances, so competing transitions cannot overwrite a terminal state.
-        db.execute("BEGIN IMMEDIATE")
+        begin_task_write(db, request_id)
         task = get_task(request_id)
         if task is None:
             raise LookupError("Task not found.")
@@ -182,7 +199,7 @@ def transition_task(request_id, status, *, error=None, result_sample_id=None, de
             raise TaskConflict("Task belongs to another device.")
         if allow_repeat and status == task["status"] and error == task["error"]:
             return task
-        if device is not None and task["status"] not in ("SENT", "RUNNING"):
+        if device is not None and status != "CANCELLED" and task["status"] not in ("SENT", "RUNNING"):
             raise TaskConflict("Receipt requires a dispatched active task.")
         if status not in TRANSITIONS[task["status"]]:
             raise TaskConflict(f"Cannot transition {task['status']} to {status}.")
@@ -198,7 +215,7 @@ def transition_task(request_id, status, *, error=None, result_sample_id=None, de
         # Preserve timestamp ordering even if the server wall clock is adjusted.
         now = max(time.time(), task["created_at"], task["sent_at"] or task["created_at"])
         sent_at = now if status == "SENT" else task["sent_at"]
-        finished_at = now if status in ("SUCCESS", "FAILED", "TIMEOUT") else None
+        finished_at = now if not TRANSITIONS[status] else None
         db.execute("""
             UPDATE tasks SET status = ?, sent_at = ?, finished_at = ?, error = ?, result_sample_id = ?
             WHERE request_id = ?
@@ -212,28 +229,14 @@ def transition_task(request_id, status, *, error=None, result_sample_id=None, de
 
 
 def expire_overdue_tasks(now=None):
-    """Atomically expire only dispatched tasks past their own state deadline."""
+    """Atomically expire active tasks past their own state deadline."""
     now = time.time() if now is None else now
     db = get_db()
-    expired = []
     with db:
         # Competing uploads and device receipts use BEGIN IMMEDIATE too. The
         # first committed transition wins; terminal tasks are never selected.
         db.execute("BEGIN IMMEDIATE")
-        candidates = db.execute("""
-            SELECT t.request_id, t.status, t.sent_at, r.started_at
-            FROM tasks AS t
-            LEFT JOIN task_running_times AS r ON r.request_id = t.request_id
-            WHERE (t.status = 'SENT' AND t.sent_at < ?)
-               OR (t.status = 'RUNNING' AND COALESCE(r.started_at, t.sent_at) < ?)
-        """, (now - 30, now - 60)).fetchall()
-        for task in candidates:
-            cursor = db.execute("""
-                UPDATE tasks SET status = 'TIMEOUT', finished_at = ?, error = 'task timeout'
-                WHERE request_id = ? AND status = ?
-            """, (max(now, task["sent_at"]), task["request_id"], task["status"]))
-            if cursor.rowcount:
-                expired.append((task["request_id"], task["status"]))
+        expired = expire_tasks(db, now)
     for request_id, previous in expired:
         current_app.logger.warning("Task timeout: request_id=%s %s -> TIMEOUT at=%s",
                                    request_id, previous, datetime.fromtimestamp(now, timezone.utc).isoformat())

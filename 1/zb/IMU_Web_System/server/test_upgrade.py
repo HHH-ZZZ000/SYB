@@ -17,6 +17,7 @@ from simple_websocket import Client
 
 from app import AXES, GYRO_AXES, create_app
 from camera import CameraStream, jpeg_frames, validate_camera_url
+from database import SCHEMA_VERSION
 from telemetry import TelemetryHub
 from test_client import OwnedWSGIServer, QuietRequestHandler
 
@@ -81,7 +82,8 @@ class UpgradeTests(unittest.TestCase):
         with closing(sqlite3.connect(path)) as db:
             self.assertEqual(db.execute("SELECT id, device, sensor, acc_x, acc_y, acc_z, timestamp, received_at FROM sensor_data ORDER BY id").fetchall(), rows)
             self.assertEqual(db.execute("SELECT gyro_x, gyro_y, gyro_z FROM sensor_data").fetchall(), [(None, None, None)] * 2)
-            self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0], 5)
+            self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0], SCHEMA_VERSION)
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM sample_delivery").fetchone()[0], 0)
         self.assertEqual(app.test_client().post("/api/upload", json=self.sample).get_json()["id"], 12)
 
     def test_migration_error_rolls_back_added_columns_and_version(self):

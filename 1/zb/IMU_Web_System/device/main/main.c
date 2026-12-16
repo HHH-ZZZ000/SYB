@@ -17,7 +17,7 @@
 #include "esp_random.h"
 #include "esp_timer.h"
 #include "esp_wifi.h"
-#include "esp_crt_bundle.h"
+#include "esp_system.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/event_groups.h"
 #include "freertos/queue.h"
@@ -25,7 +25,7 @@
 #include "freertos/task.h"
 #include "lwip/sockets.h"
 #include "nvs_flash.h"
-#include "config.local.h"
+#include "server_client.h"
 #ifdef IMU_TARGET_INFERENCE
 #include "target_inference.h"
 #define USB_CONSOLE_STACK 8192
@@ -48,6 +48,12 @@
 #define COMMAND_MAX_BACKOFF_MS 8000
 #define DEVICE_NAME "ESP32_S3_EYE"
 #define SENSOR_NAME "QMA6100P"
+#ifdef IMU_CLASSROOM_BASIC
+// Keep reading the IMU at 10 Hz. Publish one observation per second on the shared gateway.
+#define PUBLISH_EVERY 10u
+#else
+#define PUBLISH_EVERY 1u
+#endif
 
 static const char *TAG = "IMU";
 static EventGroupHandle_t status_bits;
@@ -115,22 +121,6 @@ static esp_err_t upload_http_event(esp_http_client_event_t *event)
         }
     }
     return http_event(event);
-}
-
-static esp_http_client_handle_t init_server_client(esp_http_client_config_t config)
-{
-#ifdef IMU_DEVICE_TOKEN
-    if (strncmp(config.url, "https://", 8) != 0) return NULL;
-    config.crt_bundle_attach = esp_crt_bundle_attach;
-#endif
-    esp_http_client_handle_t client = esp_http_client_init(&config);
-#ifdef IMU_DEVICE_TOKEN
-    if (client && esp_http_client_set_header(client, "Authorization", "Bearer " IMU_DEVICE_TOKEN) != ESP_OK) {
-        esp_http_client_cleanup(client);
-        return NULL;
-    }
-#endif
-    return client;
 }
 
 static esp_err_t http_request(const char *path, const char *payload, http_response_t *response, int *status)
@@ -289,7 +279,9 @@ static void sensor_task(void *unused)
             }
             const EventBits_t bits = xEventGroupGetBits(status_bits);
             sample.buffered = !(bits & WIFI_READY) || (bits & UPLOAD_PAUSED) || atomic_load(&delivery_retrying);
-            if (sample.sampled_at < 1700000000LL) {
+            if ((sequence - 1) % PUBLISH_EVERY != 0) {
+                // Local measurement and task results above are independent of upload cadence.
+            } else if (sample.sampled_at < 1700000000LL) {
                 unsigned lost = atomic_fetch_add(&delivery_clock_skipped, 1);
                 if (lost == 0) ESP_LOGW(TAG, "QUEUE_CLOCK_UNKNOWN; samples before clock sync cannot be dated");
             } else if (xQueueSend(samples, &sample, 0) != pdTRUE) {
@@ -684,6 +676,14 @@ static void console_task(void *unused)
                          atomic_load(&delivery_overflow), atomic_load(&delivery_clock_skipped), atomic_load(&delivery_rejected),
                          atomic_load(&delivery_failures), atomic_load(&delivery_retrying),
                          bits & WIFI_READY ? "up" : "down", !!(bits & UPLOAD_PAUSED));
+#ifdef IMU_CLASSROOM_BASIC
+            } else if (strcmp(command, "logout") == 0) {
+                if (uxQueueMessagesWaiting(samples) == 0) {
+                    ESP_LOGI(TAG, "SESSION_END; restart without saved credentials");
+                    esp_restart();
+                }
+                ESP_LOGW(TAG, "SESSION_BUSY; drain the queue before logout");
+#endif
             } else if (strcmp(command, "wifi-reconnect") == 0) {
                 esp_wifi_disconnect();
                 ESP_LOGI(TAG, "WIFI_DISCONNECT_REQUESTED; automatic reconnection remains enabled");
@@ -709,6 +709,9 @@ void app_main(void)
         return;
     }
     ESP_LOGI(TAG, "START device=" DEVICE_NAME " sensor=" SENSOR_NAME " units=g server=" IMU_SERVER_BASE_URL);
+#ifdef IMU_CLASSROOM_BASIC
+    classroom_login();
+#endif
     setenv("TZ", "CST-8", 1);
     tzset();
     status_bits = xEventGroupCreate();

@@ -63,7 +63,7 @@ class TimeoutTests(unittest.TestCase):
 
     def test_running_uses_first_running_receipt_for_60_second_deadline(self):
         start = 2_000_000_000.0
-        request_id = self.create_sent(start - 100, start - 90)
+        request_id = self.create_sent(start - 40, start - 30)
         self.running(request_id, start)
         self.running(request_id, start + 30)  # Duplicate HTTP receipt cannot extend the deadline.
         self.assertEqual(self.sweep(start + 60), [])
@@ -71,7 +71,7 @@ class TimeoutTests(unittest.TestCase):
         self.assertEqual(self.sweep(start + 60.001), [(request_id, "RUNNING")])
         result = self.task(request_id)
         self.assertEqual((result["status"], result["error"]), ("TIMEOUT", "task timeout"))
-        self.assertEqual(result["sent_at"], start - 90)
+        self.assertEqual(result["sent_at"], start - 30)
         self.assertEqual(result["finished_at"], start + 60.001)
         self.assertEqual(self.client.post(f"/api/device/task/{request_id}/status",
                                           json={"device": "ESP32_S3_EYE", "status": "FAILED", "error": "late"}).status_code, 409)
@@ -81,6 +81,36 @@ class TimeoutTests(unittest.TestCase):
         }).status_code, 409)
         with self.app.app_context():
             self.assertEqual(database.get_db().execute("SELECT COUNT(*) FROM sensor_data").fetchone()[0], 0)
+
+    def test_pending_expires_without_device_and_lost_claim_is_not_redelivered(self):
+        now = 2_000_000_000.0
+        sent = self.create_sent(now - 1, now)
+        with patch("tasks.time.time", return_value=now):
+            self.assertEqual(self.client.get("/api/device/command?device=ESP32_S3_EYE").get_json(), {"command": "none"})
+            pending = self.client.post("/api/task/create", json={
+                "device": "ESP32_S3_EYE", "action": "capture_once"}).get_json()["request_id"]
+        self.assertEqual(self.sweep(now + 30), [(pending, "PENDING")])
+        self.assertEqual(self.task(pending)["error"], "command_expired_before_dispatch")
+        self.assertEqual(self.sweep(now + 30.001), [(sent, "SENT")])
+        self.assertEqual(self.client.get("/api/device/command?device=ESP32_S3_EYE").get_json(), {"command": "none"})
+
+    def test_late_receipt_and_sample_cannot_beat_next_sweep(self):
+        now = 2_000_000_000.0
+        sent = self.create_sent(now - 1, now)
+        with patch("tasks.time.time", return_value=now + 30.001):
+            reply = self.client.post(f"/api/device/task/{sent}/status",
+                                     json={"device": "ESP32_S3_EYE", "status": "RUNNING"})
+        self.assertEqual(reply.status_code, 409)
+        self.assertEqual(self.task(sent)["status"], "TIMEOUT")
+        running = self.create_sent(now - 1, now)
+        self.running(running, now)
+        with patch("tasks.time.time", return_value=now + 60.001):
+            late = self.client.post("/api/upload", json={
+                "device": "ESP32_S3_EYE", "sensor": "QMA6100P", "acc_x": .1, "acc_y": .2, "acc_z": .9,
+                "timestamp": "2026-09-23 12:00:00", "request_id": running})
+        self.assertEqual(late.status_code, 409)
+        self.assertEqual(self.task(running)["status"], "TIMEOUT")
+        self.assertEqual(self.client.get("/api/latest").get_json()["total_samples"], 0)
 
     def test_success_and_failed_tasks_never_expire(self):
         base = 2_000_000_000.0
@@ -102,7 +132,7 @@ class TimeoutTests(unittest.TestCase):
 
     def test_worker_resumes_after_restart_and_expires_existing_running_task(self):
         now = time.time()
-        request_id = self.create_sent(now - 149, now - 120)
+        request_id = self.create_sent(now - 119, now - 90)
         self.running(request_id, now - 70)
         restarted = create_app({**self.config, "TESTING": False, "CAMERA_ENABLED": False,
                                 "TASK_TIMEOUT_CHECK_INTERVAL": .05})

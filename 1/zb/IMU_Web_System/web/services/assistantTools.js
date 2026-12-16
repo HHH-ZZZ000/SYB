@@ -5,12 +5,13 @@ import { appPath } from "../lib/appPath.js";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const DEVICE = /^[A-Za-z0-9_-]{1,64}$/;
 const AXES = ["acc_x", "acc_y", "acc_z"];
-const TERMINAL = new Set(["SUCCESS", "FAILED", "TIMEOUT"]);
+const TERMINAL = new Set(["SUCCESS", "FAILED", "TIMEOUT", "CANCELLED"]);
 const STATES = new Set(["PENDING", "SENT", "RUNNING", ...TERMINAL]);
 const LABELS = {
   PENDING: "等待设备领取任务",
   SENT: "任务已下发，等待设备回执",
   RUNNING: "设备正在采集",
+  CANCELLED: "任务已取消",
 };
 // Firmware command_task: 1 s poll delay, 1.5 s HTTP timeout. Allow three
 // normal polls plus two network timeouts for receipt. Capture itself has a
@@ -245,6 +246,16 @@ export async function query_existing_data(api, parameters, { lastTask } = {}) {
   }
 }
 
+export async function cancel_collection(api, requestId, device) {
+  requireValue(UUID.test(requestId) && DEVICE.test(device), "任务编号或设备无效。");
+  const receipt = await api.fetchJson(`/api/task/${requestId}/cancel`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ device }),
+  }, false);
+  requireValue(receipt?.request_id === requestId && receipt.device === device &&
+    receipt.status === "CANCELLED" && typeof receipt.dispatched === "boolean", "取消回执不匹配。");
+  return receipt;
+}
+
 export async function wait_for_collection(api, expected, options = {}) {
   const isImage = expected.action === "image_capture";
   const {
@@ -311,11 +322,18 @@ export async function wait_for_collection(api, expected, options = {}) {
           message: `本次新采集成功，已核验任务编号、设备、关联记录及时间。\n设备 ${expected.device}。${sampleText(sample)}`,
         };
       }
+      if (last === "CANCELLED")
+        return { kind, status: "cancelled", device: expected.device, source,
+          requestId: expected.requestId, taskStatus: last, message: "服务器已取消本次任务，不再接收该任务的结果。" };
       if (last === "FAILED" || last === "TIMEOUT")
         return fail(
           last === "FAILED" ? "device_failed" : "task_timeout",
           last === "FAILED"
-            ? (isImage ? `本次拍照失败，未取得有效图片。${({ camera_unavailable: "摄像头初始化或采集不可用", image_invalid: "图像无效或拍摄时间不符", camera_clock_unavailable: "设备时钟未就绪" })[task.error] || task.error || "设备执行失败"}。不会使用旧图片代替。` : `设备执行失败，未取得本次有效采样结果。设备返回：${task.error || "未提供原因"}。`)
+            ? (isImage ? `本次拍照失败，未取得有效图片。${({
+                camera_unavailable: "摄像头初始化或采集不可用", image_invalid: "图像无效或拍摄时间不符",
+                camera_clock_unavailable: "设备时钟未就绪", capture_timeout: "设备采集超时，请检查连接",
+                image_upload_unconfirmed: "设备未收到图片上传确认，请检查连接后再重拍",
+              })[task.error] || "请按任务编号核对设备回执"}。不会使用旧图片代替。` : `设备执行失败，未取得本次有效采样结果。设备返回：${task.error || "未提供原因"}。`)
             : "采集任务已超时，未收到本次有效执行结果。",
           {
             kind,
@@ -395,12 +413,13 @@ export async function collect_new_data(api, parameters, options = {}) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ device: parameters.device, action: isImage ? "image_capture" : "capture_once",
-          ...(isImage && options.interactionRequestId ? { interaction_request_id: options.interactionRequestId } : {}) }),
+          ...(options.interactionRequestId ? { interaction_request_id: options.interactionRequestId } : {}) }),
       },
       false,
     );
     requireValue(
-      UUID.test(created.request_id || "") && created.status === "PENDING",
+      UUID.test(created.request_id || "") &&
+        (created.status === "PENDING" || (created.replayed === true && STATES.has(created.status))),
       "创建任务的响应无效，提交结果未确认，请先检查最近采集任务。",
     );
     expected = {

@@ -102,13 +102,14 @@ test("cancelled image wait cannot show or speak late JPEG over a newer request",
   assert.equal(session.messages.some(m => m.image), false);
 });
 
-test("late image creation response after cancel is audit-only, never starts polling", async () => {
+test("late image creation after cancel targets only the returned ID and never starts polling", async () => {
   const late = deferred(), posted = deferred();
   const api = transport({ "/api/task/create": () => { posted.resolve(); return late.promise; } });
   const session = new AssistantSession(api, null);
   const operation = session.send("拍一张照片"); await posted.promise;
   session.cancel(); await operation;
   late.resolve({ request_id: taskId, status: "PENDING" }); await tick();
+  assert.equal(api.calls.filter(path => path === `/api/task/${taskId}/cancel`).length, 1);
   assert.equal(api.calls.includes(`/api/task/${taskId}`), false);
   assert.equal(session.currentRequestId, null);
   assert.ok(session.events.some(e => e.event === "task linked" && e.task_id === taskId));

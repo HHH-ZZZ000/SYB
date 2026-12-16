@@ -12,7 +12,8 @@ if __package__:
 else:
     from observations import install as install_observations
 
-SCHEMA_VERSION = 9
+SCHEMA_VERSION = 10
+PENDING_COMMAND_SECONDS = 30
 DELIVERY_FIELDS = "d.observation_id, d.mode AS delivery_mode"
 DELIVERY_JOIN = "LEFT JOIN sample_delivery d ON d.sample_id = sensor_data.id"
 LIVE_ROW = "COALESCE(d.mode, 'live') = 'live'"
@@ -60,6 +61,12 @@ def init_app(app):
         expected = legacy_columns | gyro_columns
         # Serialize schema inspection and migration with writers. Never relabel old
         # six-axis records as QMA6100P data or silently discard a nonempty legacy DB.
+        # SQLite cannot alter a CHECK in place. Disable cascades on this
+        # migration connection only, before BEGIN, and check all references
+        # before committing the replacement of the parent table.
+        upgrading = db.execute("PRAGMA user_version").fetchone()[0] < SCHEMA_VERSION
+        if upgrading:
+            db.execute("PRAGMA foreign_keys = OFF")
         db.execute("BEGIN IMMEDIATE")
         try:
             column_info = db.execute("PRAGMA table_info(sensor_data)").fetchall()
@@ -136,23 +143,23 @@ def init_app(app):
             # Extend the existing task table atomically. Preserve every old ID,
             # result and RUNNING deadline; sensor_data is not rebuilt or reset.
             task_columns = {row[1] for row in db.execute("PRAGMA table_info(tasks)")}
-            migrating_tasks = bool(task_columns and "result_image_id" not in task_columns)
-            running = []
+            migrating_tasks = bool(task_columns and version < 10)
             if migrating_tasks:
-                if db.execute("SELECT 1 FROM sqlite_master WHERE name='task_running_times'").fetchone():
-                    running = list(db.execute("SELECT request_id, started_at FROM task_running_times"))
-                    db.execute("DROP TABLE task_running_times")
-                db.execute("ALTER TABLE tasks RENAME TO tasks_v5")
-            # Add task storage in the same migration transaction. Existing v3
-            # sensor rows, columns and their autoincrement sequence stay intact.
-            db.execute("""
-            CREATE TABLE IF NOT EXISTS tasks (
+                fields = "id, request_id, device, action, status, created_at, sent_at, finished_at, error, result_sample_id"
+                if "result_image_id" in task_columns:
+                    fields += ", result_image_id, interaction_request_id"
+                if task_columns != set(fields.split(", ")):
+                    raise RuntimeError("Unrecognized task columns; migration stopped.")
+                sequence = db.execute("SELECT seq FROM sqlite_sequence WHERE name='tasks'").fetchone()
+            target = "tasks_v10" if migrating_tasks else "IF NOT EXISTS tasks"
+            db.execute(f"""
+            CREATE TABLE {target} (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 request_id TEXT NOT NULL UNIQUE,
                 device TEXT NOT NULL,
                 action TEXT NOT NULL CHECK(action IN ('capture_once', 'image_capture')),
                 status TEXT NOT NULL CHECK(status IN
-                    ('PENDING', 'SENT', 'RUNNING', 'SUCCESS', 'FAILED', 'TIMEOUT')),
+                    ('PENDING', 'SENT', 'RUNNING', 'SUCCESS', 'FAILED', 'TIMEOUT', 'CANCELLED')),
                 created_at REAL NOT NULL,
                 sent_at REAL,
                 finished_at REAL,
@@ -164,7 +171,7 @@ def init_app(app):
                 CHECK(finished_at IS NULL OR finished_at >= COALESCE(sent_at, created_at)),
                 CHECK(status NOT IN ('SENT', 'RUNNING', 'SUCCESS') OR sent_at IS NOT NULL),
                 CHECK(status <> 'PENDING' OR sent_at IS NULL),
-                CHECK((status IN ('SUCCESS', 'FAILED', 'TIMEOUT')) = (finished_at IS NOT NULL)),
+                CHECK((status IN ('SUCCESS', 'FAILED', 'TIMEOUT', 'CANCELLED')) = (finished_at IS NOT NULL)),
                 CHECK((status = 'SUCCESS') = (result_sample_id IS NOT NULL OR result_image_id IS NOT NULL)),
                 CHECK(result_sample_id IS NULL OR action = 'capture_once'),
                 CHECK(result_image_id IS NULL OR action = 'image_capture'),
@@ -172,11 +179,11 @@ def init_app(app):
             )
             """)
             if migrating_tasks:
-                db.execute("""INSERT INTO tasks
-                    (id, request_id, device, action, status, created_at, sent_at, finished_at, error, result_sample_id)
-                    SELECT id, request_id, device, action, status, created_at, sent_at, finished_at, error, result_sample_id
-                    FROM tasks_v5""")
-                db.execute("DROP TABLE tasks_v5")
+                db.execute(f"INSERT INTO tasks_v10 ({fields}) SELECT {fields} FROM tasks")
+                db.execute("DROP TABLE tasks")
+                db.execute("ALTER TABLE tasks_v10 RENAME TO tasks")
+                if sequence:
+                    db.execute("UPDATE sqlite_sequence SET seq=MAX(seq, ?) WHERE name='tasks'", (sequence[0],))
             db.execute("CREATE INDEX IF NOT EXISTS idx_tasks_device_status_id ON tasks(device, status, id)")
             # Keep tasks and its public timestamps unchanged. RUNNING needs its
             # own durable start time so the 60-second deadline survives restarts.
@@ -186,8 +193,6 @@ def init_app(app):
                 started_at REAL NOT NULL
             )
             """)
-            if running:
-                db.executemany("INSERT INTO task_running_times VALUES (?, ?)", running)
             if version < 5:
                 # Older databases never recorded entry into RUNNING. Give those
                 # in-flight tasks a full grace period from this migration.
@@ -231,11 +236,45 @@ def init_app(app):
                     OR (kind = 'retake' AND corrected_label IS NULL AND new_task_id IS NOT NULL))
             )""")
             install_observations(db)
+            if upgrading and db.execute("PRAGMA foreign_key_check").fetchone():
+                raise RuntimeError("Invalid foreign key during migration; database changes rolled back.")
             db.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
             db.commit()
         except Exception:
             db.rollback()
             raise
+        finally:
+            if upgrading:
+                db.execute("PRAGMA foreign_keys = ON")
+
+
+def expire_tasks(db, now, request_id=None):
+    """Run inside a writer transaction, for one command or the periodic sweep."""
+    scope = "AND t.request_id = :id" if request_id is not None else ""
+    rows = db.execute(f"""
+        SELECT t.request_id, t.status
+        FROM tasks AS t LEFT JOIN task_running_times AS r ON r.request_id = t.request_id
+        WHERE ((t.status = 'PENDING' AND t.created_at <= :pending)
+            OR (t.status = 'SENT' AND t.sent_at < :sent)
+            OR (t.status = 'RUNNING' AND COALESCE(r.started_at, t.sent_at) < :running))
+        {scope}
+    """, {"id": request_id, "pending": now - PENDING_COMMAND_SECONDS,
+          "sent": now - 30, "running": now - 60}).fetchall()
+    for rid, status in rows:
+        reason = "command_expired_before_dispatch" if status == "PENDING" else "task timeout"
+        db.execute("""UPDATE tasks SET status='TIMEOUT', finished_at=?, error=?
+                      WHERE request_id=? AND status=?""", (now, reason, rid, status))
+    return [tuple(row) for row in rows]
+
+
+def begin_task_write(db, request_id):
+    """Close the gap between sweeps before accepting a receipt, cancel or result."""
+    db.execute("BEGIN IMMEDIATE")
+    if request_id is not None and expire_tasks(db, time.time(), request_id):
+        # This is the first write. Persist only TIMEOUT even though the late
+        # operation itself returns a conflict and its context manager rolls back.
+        db.commit()
+        raise TaskConflict("Task deadline has passed.")
 
 
 def insert_sample(sample, received_at, *, return_created=False):
@@ -243,8 +282,8 @@ def insert_sample(sample, received_at, *, return_created=False):
     # The context manager commits on success and rolls back on failure.
     with current_app.extensions["sample_lock"]:
         with db:
-            db.execute("BEGIN IMMEDIATE")
             request_id = sample.get("request_id")
+            begin_task_write(db, request_id)
             observation_id = sample.get("observation_id")
             if observation_id:
                 saved = db.execute("""SELECT sensor_data.* FROM sensor_data JOIN sample_delivery d

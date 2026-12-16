@@ -1,5 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 option(IMU_TARGET_INFERENCE "Build the Week 13 ESP-DL USB inference command" OFF)
+option(IMU_CLASSROOM_BASIC "Use the teaching HTTP gateway with a USB-provided session" OFF)
 if(IMU_TARGET_INFERENCE)
     list(APPEND EXTRA_COMPONENT_DIRS "${CMAKE_CURRENT_LIST_DIR}/target_inference")
 endif()

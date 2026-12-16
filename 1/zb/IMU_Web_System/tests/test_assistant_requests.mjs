@@ -93,20 +93,88 @@ test("cancel waiting keeps task ID as evidence, drops resume storage, and ignore
   sound.voice.dispose();
 });
 
-test("cancel during task creation records late task ID only in bounded audit, without polling", async () => {
+test("cancel during task creation cancels the late ID without polling or replaying creation", async () => {
   const creation = deferred(), sent = deferred();
-  const transport = api({ "/api/task/create": () => { sent.resolve(); return creation.promise; } });
+  let submitted;
+  const path = `/api/task/${taskId}/cancel`;
+  const transport = api({
+    "/api/task/create": ({ signal, body }) => { submitted = JSON.parse(body); sent.resolve(signal); return creation.promise; },
+    [path]: () => ({ request_id: taskId, device, status: "CANCELLED", dispatched: false }),
+  });
   const session = new AssistantSession(transport, null);
-  const operation = session.send("重新采集一次"); await sent.promise;
+  const operation = session.send("重新采集一次"); const signal = await sent.promise;
   const id = session.currentRequestId;
   session.cancel(); await operation;
+  assert.ok(!signal?.aborted);
+  assert.equal(submitted.interaction_request_id, id);
   assert.match(session.messages.at(-1).message, /仍可能执行/);
-  const cancelled = structuredClone(session.messages.at(-1));
   creation.resolve({ request_id: taskId, status: "PENDING" }); await tick();
   assert.equal(session.requests.get(id).task_id, taskId);
-  assert.deepEqual(session.messages.at(-1), cancelled);
+  assert.match(session.messages.at(-1).message, /服务器已取消.*未下发/);
+  assert.deepEqual(transport.calls.filter(p => p.startsWith("/api/task/")), ["/api/task/create", path]);
   assert.equal(transport.calls.includes(`/api/task/${taskId}`), false);
   assert.equal(session.pendingTask, null);
+});
+
+test("cancel A then query B isolates both late cancellation and result from B and speech", async () => {
+  const ack = deferred(), poll = deferred(), started = deferred();
+  const path = `/api/task/${taskId}/cancel`;
+  let posted;
+  const transport = api({
+    [`/api/task/${taskId}`]: () => { started.resolve(); return poll.promise; },
+    [path]: options => { posted = options; return ack.promise; },
+  });
+  const session = new AssistantSession(transport, null), sound = audio(session);
+  const first = session.send("重新采集一次"); await started.promise;
+  await session.send("停止播报");
+  assert.equal(posted, undefined);
+  const cancelled = session.send("取消当前任务");
+  assert.equal(session.busy, false);
+  assert.equal(posted.method, "POST");
+  assert.deepEqual(JSON.parse(posted.body), { device });
+  await session.send("查看上次数据");
+  const current = session.currentRequestId, result = structuredClone(session.messages.at(-1));
+  ack.resolve({ request_id: taskId, device, status: "CANCELLED", dispatched: true });
+  poll.resolve(taskResult()); await Promise.all([first, cancelled]); await tick();
+  assert.match(session.messages[1].message, /服务器已取消.*可能仍在执行/);
+  assert.equal(session.messages[1].taskStatus, "CANCELLED");
+  assert.deepEqual(session.messages.at(-1), result);
+  assert.equal(session.currentRequestId, current);
+  assert.equal(sound.spoken.length, 1);
+  sound.voice.dispose();
+});
+
+test("a restored pending task can be cancelled but a mismatched or conflicting receipt is not confirmation", async () => {
+  for (const conflict of [false, true]) {
+    const transport = api({ [`/api/task/${taskId}/cancel`]: () => {
+      if (conflict) throw Object.assign(new Error("conflict"), { status: 409 });
+      return { request_id: taskId, device: "other", status: "CANCELLED", dispatched: false };
+    } });
+    const session = new AssistantSession(transport, { getItem: key => key === "imu-assistant-task"
+      ? JSON.stringify({ requestId: taskId, device, baselineId: 1 }) : null });
+    await session.send("取消");
+    assert.equal(session.messages.at(-1).task_id, taskId);
+    assert.match(session.messages.at(-1).message, conflict ? /未接受取消/ : /取消未确认/);
+    assert.equal(session.pendingTask, null);
+    assert.deepEqual(transport.calls, [`/api/task/${taskId}/cancel`]);
+  }
+});
+
+test("server cancellation is terminal and a completed result cannot be cancelled by a later stop", async () => {
+  const transport = api({ [`/api/task/${taskId}`]: () => ({ request_id: taskId, device, status: "CANCELLED" }) });
+  const session = new AssistantSession(transport, null);
+  await session.send("重新采集一次");
+  assert.equal(session.messages.at(-1).taskStatus, "CANCELLED");
+  assert.equal(session.pendingTask, null);
+  const confirmed = structuredClone(session.messages.at(-1));
+  await session.send("取消");
+  assert.deepEqual(session.messages.at(-1), confirmed);
+  const done = new AssistantSession(api(), null);
+  await done.send("重新采集一次");
+  const saved = structuredClone(done.messages.at(-1));
+  await done.send("取消");
+  assert.deepEqual(done.messages.at(-1), saved);
+  assert.ok(!done.api.calls.some(p => p.endsWith("/cancel")));
 });
 
 test("new query replaces a waiting collection; late task cannot change B or its speech", async () => {
@@ -120,6 +188,7 @@ test("new query replaces a waiting collection; late task cannot change B or its 
   assert.equal(session.currentRequestId, current);
   assert.equal(session.messages.at(-1).message, text);
   assert.equal(session.messages.at(-1).kind, "existing");
+  assert.ok(!transport.calls.some(p => p.endsWith("/cancel")));
   assert.equal(sound.spoken.length, 1);
   assert.equal(session.pendingTask, null);
   sound.voice.dispose();

@@ -155,6 +155,7 @@ def create_app(test_config=None):
     if not isolated and not camera_url and not app.config["CLASSROOM_MODE"]:
         camera_url = os.environ.get("IMU_CAMERA_URL")
     camera = CameraStream(enabled=camera_enabled, url=camera_url,
+                          allow_discovery=not isolated and not app.config["CLASSROOM_MODE"],
                           allow_loopback=isolated and app.config["CAMERA_ALLOW_TEST_UPSTREAM"])
     hub = TelemetryHub()
     app.extensions["camera"] = camera
@@ -218,7 +219,17 @@ def create_app(test_config=None):
             if state["status"] != "online":
                 return jsonify(error="device_offline", message="设备当前离线，无法开始拍照。"), 409
         task = tasks.create_task(payload)
+        if task.get("replayed"):
+            return jsonify(request_id=task["request_id"], status=task["status"], replayed=True), 200
         return jsonify(request_id=task["request_id"], status=task["status"]), 201
+
+    @app.post("/api/task/<request_id>/cancel")
+    def cancel_task(request_id):
+        if not request.is_json:
+            return jsonify(error="Content-Type must be application/json."), 415
+        task = tasks.cancel_task(request_id, request.get_json())
+        return jsonify(request_id=task["request_id"], device=task["device"], status=task["status"],
+                       dispatched=task["sent_at"] is not None)
 
     @app.get("/api/task/<request_id>")
     def task_status(request_id):

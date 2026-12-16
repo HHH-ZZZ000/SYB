@@ -82,10 +82,11 @@ test("existing task panel displays TIMEOUT and stops polling", async () => {
   assert.equal(app.requests.filter(url => url === `/api/task/${taskId}`).length, reads);
 });
 
-test("all six protocol task states display Chinese without changing their task IDs", async () => {
+test("all protocol task states display Chinese without changing their task IDs", async () => {
   const cases = [
     ["PENDING", "等待设备"], ["SENT", "任务已下发"], ["RUNNING", "正在采集"],
     ["SUCCESS", "采集完成"], ["FAILED", "执行失败"], ["TIMEOUT", "任务超时"],
+    ["CANCELLED", "任务已取消"],
   ];
   for (const [status, label] of cases) {
     const task = { request_id: taskId, status };
@@ -95,6 +96,12 @@ test("all six protocol task states display Chinese without changing their task I
     assert.equal(app.element("task-status").textContent, label, status);
     assert.doesNotMatch(app.element("task-status").textContent, /[A-Za-z]/);
     assert.equal(app.element("task-request-id").textContent, taskId);
+    if (status === "CANCELLED") {
+      assert.equal(app.element("capture-button").disabled, false);
+      assert.match(app.element("task-result").textContent, /不再接收/);
+      await app.timer(3000);
+      assert.equal(app.requests.filter(url => url === `/api/task/${taskId}`).length, 1);
+    }
     assert.ok(app.requests.includes(`/api/task/${taskId}`));
     assert.equal(task.status, status, "Display translation must not alter protocol values");
   }

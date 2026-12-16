@@ -34,9 +34,11 @@ export function mountCaptureTask(panel, captureButton, api, deviceId) {
     SUCCESS: "采集完成",
     FAILED: "执行失败",
     TIMEOUT: "任务超时",
+    CANCELLED: "任务已取消",
   };
   const TASK_ERROR_TEXT = {
     "task timeout": "任务超时，未能及时收到设备执行结果。",
+    command_expired_before_dispatch: "设备未在 30 秒内领取任务，指令已过期。",
     capture_queue_busy: "设备采集队列繁忙，请稍后重试。",
     capture_timeout: "设备采集超时，请检查传感器连接。",
     sensor_or_clock_error: "传感器读取或设备时间同步异常，请检查设备。",
@@ -70,7 +72,7 @@ export function mountCaptureTask(panel, captureButton, api, deviceId) {
     try {
       const task = await fetchJson(`/api/task/${requestId}`);
       if (disposed || requestId !== captureTaskId) return;
-      taskActive = !["SUCCESS", "FAILED", "TIMEOUT"].includes(task.status);
+      taskActive = !["SUCCESS", "FAILED", "TIMEOUT", "CANCELLED"].includes(task.status);
       setText("task-status", statusText(STATUS_TEXT, task.status));
       setText("task-request-id", requestId);
       if (task.status === "SUCCESS") {
@@ -83,6 +85,8 @@ export function mountCaptureTask(panel, captureButton, api, deviceId) {
             ? `采样记录编号：${sample.id} · ${AXES.map((axis) => `${AXIS_TEXT[axis]} ${displayNumber(sample[axis])} 倍`).join(" · ")} · 采样时间 ${sample.timestamp}`
             : "任务已完成，但关联结果不可用，请检查服务器记录。",
         );
+      } else if (task.status === "CANCELLED") {
+        setText("task-result", "服务器已取消本次任务，不再接收该任务的结果。");
       } else {
         setText("task-result", taskErrorText(task.error));
       }

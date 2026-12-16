@@ -1,4 +1,4 @@
-import { query_existing_data, collect_new_data, wait_for_collection } from "./assistantTools.js";
+import { query_existing_data, collect_new_data, wait_for_collection, cancel_collection } from "./assistantTools.js";
 import { analyze_image, explicit_image, save_feedback } from "./visionTools.js";
 import { VisualEventLog, SUPPRESSION_LABELS, visualEventOf } from "./visualEvents.js";
 import { buildContext } from "../models/interactionContext.js";
@@ -20,7 +20,7 @@ function interactionId() {
 }
 
 // Stop awaiting even if a transport cannot abort. Its eventual value is never
-// allowed back into the interaction; a late POST ID is retained for audit only.
+// allowed back into the interaction. A late creation ID can still be cancelled.
 function abortable(promise, signal) {
   return new Promise((resolve, reject) => {
     const abort = () => reject(aborted());
@@ -142,14 +142,40 @@ export class AssistantSession {
     request.stale = !cancelled;
     request.status = cancelled ? "cancelled" : "stale";
     request.controller.abort();
-    if (request.answer && (cancelled || request.answer.status === "waiting")) Object.assign(request.answer, {
+    if (request.answer && (request.answer.status === "waiting" ||
+        (cancelled && (request.answer.resumable || request.answer.status === "clarify")))) Object.assign(request.answer, {
       status: request.status,
-      message: `${cancelled ? "当前助手请求已取消" : "此请求已被新请求替代"}，后续结果不会再影响当前对话。${request.taskSubmitted || request.task_id ? "后端不支持取消接口，设备任务仍可能执行并保存数据。" : ""}`,
+      message: `${cancelled ? "当前助手请求已取消" : "此请求已被新请求替代"}，后续结果不会再影响当前对话。${request.taskSubmitted || request.task_id ? "设备任务仍可能执行并保存数据。" : ""}`,
     });
     this.audit(cancelled ? "request cancelled" : "request superseded", request);
   }
+  async cancelCollection(request, device) {
+    // This write has its own deadline. It must outlive the aborted poll and
+    // must only update the cancelled card, never another turn or its voice.
+    const answer = request.answer;
+    answer.task_id = request.task_id;
+    answer.message = "助手已停止等待，正在向服务器确认取消。";
+    this.emit();
+    try {
+      const receipt = await cancel_collection(this.api, request.task_id, device);
+      answer.taskStatus = receipt.status;
+      answer.message = receipt.dispatched
+        ? "服务器已取消本次任务。指令已下发，设备可能仍在执行，迟到结果不会入库。"
+        : "服务器已取消本次任务，指令未下发。";
+      this.audit("task cancellation confirmed", request);
+    } catch (error) {
+      answer.message = error.status === 409
+        ? "助手已停止等待。服务器未接受取消，请按任务编号核对最终状态。"
+        : "助手已停止等待。服务器取消未确认，设备任务仍可能执行并保存数据。";
+      this.audit("task cancellation unconfirmed", request);
+    }
+    this.emit();
+  }
   cancel() {
-    this.invalidate(this.requests.get(this.currentRequestId), true);
+    const task = this.pendingTask;
+    const request = this.requests.get(this.currentRequestId) || (task && this.begin("取消当前任务"));
+    if (task) request.task_id = task.requestId;
+    this.invalidate(request, true);
     this.currentRequestId = null;
     this.busy = false;
     this.state = "cancelled";
@@ -157,6 +183,7 @@ export class AssistantSession {
     this.rememberTask(null); // A cancelled request must not auto-resume on reload.
     this.lastTask = null;
     this.stopSpeaking();
+    if (task) return this.cancelCollection(request, task.device);
     this.emit();
   }
   begin(text, continuationContext = null) {
@@ -198,12 +225,16 @@ export class AssistantSession {
           signal.addEventListener("abort", abort, { once: true });
           if (signal.aborted) abort();
         }
-        if (path === "/api/task/create") request.taskSubmitted = true;
+        const creating = path === "/api/task/create";
+        if (creating) request.taskSubmitted = true;
         try {
-          const pending = session.api.fetchJson(path, { ...options, signal: controller.signal }, false).then((result) => {
-            if (path === "/api/task/create" && UUID.test(result?.request_id || "")) {
+          // Keep one bounded create POST alive long enough to learn its ID.
+          // abortable() below still releases the conversation immediately.
+          const pending = session.api.fetchJson(path, creating ? options : { ...options, signal: controller.signal }, false).then((result) => {
+            if (creating && (result?.status === "PENDING" || result?.replayed === true) && UUID.test(result.request_id || "")) {
               request.task_id = result.request_id;
               session.audit("task linked", request);
+              if (request.cancelled) session.cancelCollection(request, request.taskDevice);
             }
             if (!session.isCurrent(request)) {
               if (!request.loggedStale) { request.loggedStale = true; session.audit("stale result ignored", request); }
@@ -294,8 +325,10 @@ export class AssistantSession {
         : "最近设备回执显示摄像头不可用，暂时无法重新拍摄。原图片和推理记录仍保留。" };
     else if (evidence.event_type === "capture_failed" && candidate.event_type === "visual_uncertain")
       result = { ...result, status: "error", message: "最近拍摄任务执行失败。原图片的未知结果仍保留，当前优先反馈设备拍摄问题。" };
-    if (event.status === "suppressed" && candidate.event_type === "visual_uncertain")
+    if (event.status === "suppressed" && evidence.event_type === "visual_uncertain")
       result = { ...result, message: `本次视觉结果仍为未知 / 拒识。${SUPPRESSION_LABELS[event.reason]}。\n${result.inference.score_semantics}` };
+    else if (event.status === "suppressed")
+      result = { ...result, message: `${result.message}${SUPPRESSION_LABELS[event.reason]}。` };
     return { ...result, visual_event: event };
   }
   async decideVisual(event, decision, text) {
@@ -391,7 +424,7 @@ export class AssistantSession {
     if (this.awaitingVisualEvent && VISUAL_IGNORE.test(text)) return this.decideVisual(this.awaitingVisualEvent, "ignored", text);
     if (this.awaitingVisualEvent && VISUAL_LATER.test(text)) return this.decideVisual(this.awaitingVisualEvent, "snoozed", text);
     if (this.busy && VISUAL_CONFIRM.test(text) && this.requests.get(this.currentRequestId)?.confirmedVisualEvent) return;
-    if (CANCEL.test(text)) { this.cancel(); return; }
+    if (CANCEL.test(text)) return this.cancel();
     // Keep only the prior unfinished parameter set. The existing parser decides
     // whether this turn supplements it or explicitly starts a different action.
     const prior = this.shortContext;
@@ -436,6 +469,7 @@ export class AssistantSession {
       } else if (parsed.intent === "collect_new" || parsed.intent === "image_capture" || analyzing) {
         if (parsed.intent === "image_capture" || analyzing) this.imageContext = null;
         const parameters = analyzing ? { ...parsed.parameters, intent: "image_capture", mode: "latest" } : parsed.parameters;
+        request.taskDevice = parameters.device;
         result = await collect_new_data(api, parameters, {
           interactionRequestId: request.request_id,
           sleep: (ms) => this.wait(request, ms),

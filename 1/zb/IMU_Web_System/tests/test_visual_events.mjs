@@ -184,8 +184,9 @@ test("device disconnects after the prompt: confirmation rechecks online state, n
   assert.equal(f.session.awaitingVisualEvent, null);
 });
 test("failed capture is a device event, never a model uncertainty; confirmed retry has no old-image fallback", async () => {
-  const f = fixture({ taskStatus: "FAILED" }); await f.session.send("拍一张照片");
+  const f = fixture({ taskStatus: "FAILED", taskError: "image_upload_unconfirmed" }); await f.session.send("拍一张照片");
   const answer = f.session.messages.at(-1), event = f.session.awaitingVisualEvent;
+  assert.match(answer.message, /未收到图片上传确认/);
   assert.equal(event.event_type, "capture_failed"); assert.equal(event.category, "device"); assert.equal(event.inference_id, null);
   assert.equal(event.image_task_id, answer.task_id); assert.equal(answer.image, undefined);
   assert.equal(f.calls.some(c => c.path === "/api/vision/infer"), false);
@@ -200,6 +201,20 @@ test("camera hardware failure has higher priority than failed capture", async ()
   assert.equal(f.session.messages.at(-1).visual_event.event_type, "device_unavailable");
   assert.equal(f.session.awaitingVisualEvent, null);
 });
+test("repeated device failure keeps the device explanation without prompting twice", async () => {
+  const f = fixture({ mode: "capture_failed", lastCapture: { request_id: crypto.randomUUID(), finished_at: 120 } });
+  await f.analyze();
+  await f.session.send("忽略");
+  f.advance(120001);
+  await f.analyzeNew();
+  const answer = f.session.messages.at(-1);
+  assert.equal(answer.visual_event.reason, "duplicate");
+  assert.match(answer.message, /设备拍摄问题/);
+  assert.equal(f.session.awaitingVisualEvent, null);
+  assert.equal(f.creates, 0);
+  assert.equal(f.spoken.length, 1);
+});
+
 test("latest failed task outranks analysis of an older unknown image with separate evidence ID", async () => {
   const failingTask = crypto.randomUUID(), f = fixture({ mode: "capture_failed", lastCapture: { request_id: failingTask, finished_at: 120 } });
   await f.analyze(); const answer = f.session.messages.at(-1);

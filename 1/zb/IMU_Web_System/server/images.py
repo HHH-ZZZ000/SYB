@@ -12,10 +12,10 @@ from flask import current_app, jsonify, request, send_file
 from PIL import Image, UnidentifiedImageError
 
 if __package__:
-    from .database import get_db, TaskConflict
+    from .database import get_db, TaskConflict, begin_task_write
     from .tasks import validate_request_id
 else:
-    from database import get_db, TaskConflict
+    from database import get_db, TaskConflict, begin_task_write
     from tasks import validate_request_id
 
 MAX_IMAGE_BYTES = 256 * 1024
@@ -117,7 +117,7 @@ def register_images(app):
         written = None
         try:
             with db:
-                db.execute("BEGIN IMMEDIATE")
+                begin_task_write(db, task_id)
                 task = db.execute("SELECT * FROM tasks WHERE request_id = ?", (task_id,)).fetchone()
                 if task is None:
                     raise LookupError("Task not found.")

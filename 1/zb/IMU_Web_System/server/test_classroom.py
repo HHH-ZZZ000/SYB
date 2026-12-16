@@ -63,6 +63,14 @@ class ClassroomTests(unittest.TestCase):
         self.assertEqual(self.client.post(self.url + "/task/create", headers={"Origin": "https://other.example.test"},
                                          json={"device": DEFAULT_DEVICE, "action": "capture_once"}).status_code, 403)
 
+    def test_web_cancel_requires_origin_under_group_prefix(self):
+        body = {"device": DEFAULT_DEVICE}
+        task = self.client.post(self.url + "/task/create", headers=self.web,
+                                json=body | {"action": "capture_once"}).get_json()["request_id"]
+        path = self.url + f"/task/{task}/cancel"
+        self.assertEqual(self.client.post(path, json=body).status_code, 403)
+        self.assertEqual(self.client.post(path, json=body, headers=self.web).get_json()["status"], "CANCELLED")
+
     def test_task_image_upload_receipt_and_prefixed_download(self):
         self.assertEqual(self.client.post(self.url + "/upload", headers=self.device, json=self.sample()).status_code, 201)
         created = self.client.post(self.url + "/task/create", headers=self.web,

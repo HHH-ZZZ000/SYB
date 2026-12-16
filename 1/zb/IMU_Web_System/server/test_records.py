@@ -75,8 +75,8 @@ class PlatformRecordsTests(unittest.TestCase):
         self.assertEqual(rows[1][1], "'-board")
 
     def test_modules_are_served_without_build_step(self):
-        index = self.client.get('/').text
-        self.assertIn('type="module"', index)
+        with self.client.get('/') as response:
+            self.assertIn('type="module"', response.text)
         for path in ['app.js','router.js','pages/Dashboard.js','pages/DeviceMonitor.js','pages/RealTimeData.js','pages/HistoryData.js','pages/CameraManage.js','pages/Settings.js','vendor/echarts.min.js']:
             response = self.client.get('/static/'+path)
             self.assertEqual(response.status_code, 200, path)

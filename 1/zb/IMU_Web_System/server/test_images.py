@@ -7,11 +7,12 @@ import unittest
 from io import BytesIO
 from contextlib import closing
 from pathlib import Path
+from unittest.mock import patch
 from uuid import uuid4
 
 from PIL import Image
 from app import create_app
-from database import get_db
+from database import SCHEMA_VERSION, get_db
 from images import cleanup_images, validate_jpeg
 from assistant import interpret
 
@@ -77,6 +78,20 @@ class ImageTests(unittest.TestCase):
         self.assertEqual(self.upload(task_id, captured=captured).status_code, 200)
         self.assertEqual(self.upload(task_id, jpeg("red"), captured).status_code, 409)
         self.assertEqual(len(list((Path(self.temp.name)/"images").glob("*.jpg"))), 1)
+
+    def test_cancelled_or_overdue_image_leaves_no_file_or_record(self):
+        cancelled = self.create()
+        reply = self.client.post(f"/api/task/{cancelled}/cancel", json={"device": DEVICE})
+        self.assertEqual(reply.status_code, 200)
+        self.assertEqual(self.upload(cancelled).status_code, 409)
+        self.assertEqual(self.task(cancelled)["image_status"], "cancelled")
+        overdue = self.create()
+        with patch("images.time.time", return_value=self.task(overdue)["started_at"] + 60.001):
+            self.assertEqual(self.upload(overdue).status_code, 409)
+        self.assertEqual(self.task(overdue)["status"], "TIMEOUT")
+        with self.app.app_context():
+            self.assertEqual(get_db().execute("SELECT COUNT(*) FROM image_records").fetchone()[0], 0)
+        self.assertFalse(list((Path(self.temp.name) / "images").glob("*")))
 
     def test_camera_unavailable_does_not_reuse_previous_image(self):
         previous = self.create(); self.upload(previous)
@@ -185,7 +200,8 @@ class ImageTests(unittest.TestCase):
             self.assertEqual(db.execute("SELECT count(*) FROM sensor_data").fetchone()[0], 1)
             self.assertEqual(db.execute("SELECT request_id, started_at FROM task_running_times").fetchone()[:], (old_id, 1000))
             self.assertEqual(db.execute("PRAGMA foreign_key_check").fetchall(), [])
-            self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0], 6)
+            self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0], SCHEMA_VERSION)
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM delivery_status").fetchone()[0], 0)
         self.assertEqual(migrated.test_client().get(f"/api/task/{old_id}").get_json()["status"], "RUNNING")
 
 

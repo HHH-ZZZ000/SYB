@@ -14,7 +14,7 @@
 #include "freertos/task.h"
 
 #include "button_capture.h"
-#include "config.local.h"
+#include "server_client.h"
 #include "led_feedback.h"
 
 #define BUTTON_CHANNEL ADC_CHANNEL_0  /* GPIO1, ESP32-S3-EYE MENU resistor ladder. */
@@ -65,11 +65,15 @@ static esp_err_t button_http(const char *path, const char *body, button_response
         .event_handler = response_event,
         .user_data = response,
     };
-    esp_http_client_handle_t client = esp_http_client_init(&config);
+    esp_http_client_handle_t client = init_server_client(config);
     if (!client) return ESP_ERR_NO_MEM;
     esp_err_t err = ESP_OK;
     if (body) {
-        err = esp_http_client_set_header(client, "Content-Type", "application/json");
+#ifdef IMU_CLASSROOM_BASIC
+        // Button-created tasks share the web task endpoint and its Origin check.
+        err = esp_http_client_set_header(client, "Origin", CLASSROOM_ORIGIN);
+#endif
+        if (err == ESP_OK) err = esp_http_client_set_header(client, "Content-Type", "application/json");
         if (err == ESP_OK) err = esp_http_client_set_post_field(client, body, strlen(body));
     }
     if (err == ESP_OK) err = esp_http_client_perform(client);

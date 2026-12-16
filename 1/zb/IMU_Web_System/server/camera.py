@@ -93,10 +93,11 @@ def jpeg_frames(stream, max_bytes=MAX_FRAME_BYTES):
 
 
 class CameraStream:
-    def __init__(self, *, enabled=True, url=None, allow_loopback=False,
+    def __init__(self, *, enabled=True, url=None, allow_loopback=False, allow_discovery=True,
                  timeout=2.0, retry_seconds=2.0, stale_seconds=3.0, max_clients=8):
         self.enabled = enabled
         self._configured = bool(url)
+        self._allow_discovery = allow_discovery
         self._allow_loopback = allow_loopback
         self._url = validate_camera_url(url, allow_loopback) if url else None
         self._timeout = timeout
@@ -120,7 +121,7 @@ class CameraStream:
         self._http = build_opener(ProxyHandler({}), NoRedirect())
 
     def discover(self, address):
-        if self._configured or not private_ipv4(address):
+        if not self._allow_discovery or self._configured or not private_ipv4(address):
             return
         with self._condition:
             url = f"http://{address}:81/stream"

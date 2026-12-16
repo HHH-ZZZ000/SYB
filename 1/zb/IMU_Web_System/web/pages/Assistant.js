@@ -68,7 +68,7 @@ export function mount(container, { api }) {
     select.disabled = voice.active;
     input.disabled = false;
     form.querySelector("button").disabled = false;
-    panel.querySelector(".assistant-cancel").disabled = !conversation.currentRequestId && !voice.active;
+    panel.querySelector(".assistant-cancel").disabled = !conversation.currentRequestId && !conversation.pendingTask && !voice.active;
     panel.querySelector(".assistant-resume").disabled = conversation.busy || voice.active;
   }
   let signature = "";
@@ -198,7 +198,8 @@ export function mount(container, { api }) {
           conversation.awaitingVisualEvent === visualEvent && message.request_id === state.currentRequestId;
         const text = document.createElement("p");
         text.textContent = active ? visualEvent.question : {
-          confirmed: "已确认重拍，原图片与推理记录保留。", ignored: "已忽略，本类提示进入冷却。",
+          confirmed: visualEvent.inference_id ? "已确认重拍，原图片与推理记录保留。" : "已确认重拍，将单独记录本次结果。",
+          ignored: "已忽略，本类提示进入冷却。",
           suppressed: SUPPRESSION_LABELS[visualEvent.reason], cancelled: "此询问已取消。",
           snoozed: visualEvent.reason === "request_ended" ? "本次对话的稍后提醒已结束。"
             : `已延后至 ${dateTime(visualEvent.snooze_until)}。`,

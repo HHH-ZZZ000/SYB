@@ -1,15 +1,17 @@
 """Camera UI state tests use only an isolated DB and synthetic device outcomes."""
 import time
 import unittest
-from test_images import ImageTests, DEVICE
+import test_images
+from test_images import DEVICE
 from database import get_db
+from camera import CameraStream
 
 
 class CameraUITests(unittest.TestCase):
-    setUp = ImageTests.setUp
-    online = ImageTests.online
-    create = ImageTests.create
-    upload = ImageTests.upload
+    setUp = test_images.ImageTests.setUp
+    online = test_images.ImageTests.online
+    create = test_images.ImageTests.create
+    upload = test_images.ImageTests.upload
 
     def camera(self):
         return self.client.get('/api/status').get_json()['camera']
@@ -43,7 +45,9 @@ class CameraUITests(unittest.TestCase):
     def test_preview_switch_rejects_urls_and_non_booleans(self):
         for body in ({'enabled': 'true'}, {'enabled': 1}, {'enabled': True, 'url': 'http://127.0.0.1'}, {}):
             self.assertEqual(self.client.post('/api/camera/preview', json=body).status_code, 400)
-        camera = self.app.extensions['camera']
+        # A LAN preview may remember an address, but the isolated app must not.
+        self.assertIsNone(self.app.extensions['camera']._url)
+        camera = CameraStream(enabled=False)
         camera.discover('192.168.1.15')
         self.assertIsNone(camera._thread)  # Discovery while disabled must not start a stream.
         self.assertEqual(camera._url, 'http://192.168.1.15:81/stream')
