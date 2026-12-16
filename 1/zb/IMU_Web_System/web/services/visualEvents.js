@@ -1,3 +1,5 @@
+import { EventHistory } from "./eventDedup.js";
+
 const KEY = "imu-visual-events-v1";
 export const DEFAULT_VISUAL_COOLDOWN_MS = 120000;
 export const VISUAL_EVENT_PRIORITY = ["device_unavailable", "capture_failed", "image_invalid", "visual_uncertain"];
@@ -40,7 +42,7 @@ export function visualEventOf(result) {
 export class VisualEventLog {
   constructor(storage, { now = () => Date.now(), cooldownMs } = {}) {
     this.storage = storage; this.now = now; this.records = []; this.cooldowns = new Map();
-    this.snoozes = new Map(); this.seen = new Map(); this.feedback = [];
+    this.snoozes = new Map(); this.seen = new EventHistory(); this.feedback = [];
     this.versions = [{ version: 1, at: now(), action: "initial", config: defaults() }];
     try {
       const saved = JSON.parse(storage?.getItem(KEY) || "null");
@@ -56,7 +58,7 @@ export class VisualEventLog {
         this.feedback = Array.isArray(saved.feedback) ? saved.feedback.slice(-100) : [];
         this.snoozes = new Map((Array.isArray(saved.snoozes) ? saved.snoozes : []).filter(pair =>
           Array.isArray(pair) && typeof pair[0] === "string" && Number.isFinite(pair[1]) && pair[1] > now()).slice(-100));
-        this.seen = new Map((Array.isArray(saved.seen) ? saved.seen : []).filter(pair =>
+        this.seen = new EventHistory((Array.isArray(saved.seen) ? saved.seen : []).filter(pair =>
           Array.isArray(pair) && typeof pair[0] === "string" && Number.isFinite(pair[1])).slice(-200));
         if (!Array.isArray(saved.seen)) {
           // Existing Week 9 records already show whether an actual prompt appeared.
@@ -106,7 +108,7 @@ export class VisualEventLog {
       || event.inference_id || event.event_id;
     return `${this.key(event)}|${record}`;
   }
-  shown(event) { retain(this.seen, this.identity(event), this.now(), 200); }
+  shown(event) { this.seen.remember(this.identity(event), this.now()); }
   suppression(event, previouslyShown = false) {
     if (this.config.disabled.includes(event.event_type)) return "disabled";
     if (event.event_type === "visual_uncertain" && this.config.corrections[event.device_id] === "usable")
