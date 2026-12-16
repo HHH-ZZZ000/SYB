@@ -120,7 +120,27 @@ def run(app, data):
 
 def serve(app, fail_first):
     # Synthetic reference interface for voluntary, supervised peer trials.
+    from flask import request
     from vision_model import predict
+
+    @app.after_request
+    def mark_simulation(response):
+        if response.status_code == 200 and request.path == "/":
+            response.direct_passthrough = False
+            html = response.get_data(as_text=True).replace("<title>", "<title>[模拟演练] ", 1)
+            html = html.replace("<body ", '<body data-test-mode="true" ', 1)
+            response.set_data(html.replace("<!-- test-banner -->",
+                '<div class="test-banner" role="note">模拟设备 · 合成三轴与图像 · 真实本机画质模型</div>', 1))
+            response.headers.pop("ETag", None)
+            response.headers.pop("Last-Modified", None)
+            response.headers["Cache-Control"] = "no-store"
+        elif response.status_code == 200 and response.is_json and request.path.startswith(("/api/task/", "/api/vision/images/")):
+            task = response.get_json()
+            if task.get("action") == "image_capture" and task.get("result"):
+                task["result"]["source"] = "隔离演练 · 合成图像"
+                response.set_data(app.json.dumps(task))
+        return response
+
     data = pattern()
     print("Synthetic pattern, BRISQUE:", predict(data)["score"], file=sys.stderr)
     c = app.test_client()
