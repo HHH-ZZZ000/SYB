@@ -15,6 +15,8 @@
 | 教学环境 | [组入口](http://123.58.43.162/groups/huchuning/)，浏览器加载远端资源，网关后为 Gunicorn/Flask，数据在 /data。最后认证记录为 schema 9。此次只读匿名 GET 首页及 api/status 均 401，不能据此判定后台运行或数据现状 |
 | 最终候选 | [SYB 7f54b88](https://github.com/HHH-ZZZ000/SYB/commit/7f54b88205f6cbb6402a31232cf72eb4553f9f53) 在 dd59fea 上提取事件去重并接入 IMU 提醒和参考接口。只对本工程验收。卫安哨 P0，未来接入另议 |
 
+演练脚本补丁 [2055a54](https://github.com/HHH-ZZZ000/SYB/commit/2055a54d0985c42ac766ee646926dba26cfe7642) 仅为回环演练增加模拟标记和合成图像来源。已用 Edge 核对标识及完整恢复流程，应用代码仍为 7f54b88。
+
 ## 可复现的运行记录
 
 在 IMU_Web_System 根目录执行以下命令。测试写入临时目录。命令行会打印模拟标志、任务和交互编号、时刻、图片哈希、模型版本、推理编号和完整性结果。每次生成的编号不同。
