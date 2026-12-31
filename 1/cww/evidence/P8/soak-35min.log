@@ -1,0 +1,829 @@
+# capture_start=2026-12-29T22:49:34.744+08:00 port=COM3 baud=115200
+2026-12-29T22:49:35.154+08:00 # serial_reopened_after_reset=true
+2026-12-29T22:49:35.262+08:00 ESP-ROM:esp32s3-20210327
+2026-12-29T22:49:35.262+08:00 Build:Mar 27 2021
+2026-12-29T22:49:35.262+08:00 rst:0x15 (USB_UART_CHIP_RESET),boot:0x2a (SPI_FAST_FLASH_BOOT)
+2026-12-29T22:49:35.262+08:00 Saved PC:0x40056f59
+2026-12-29T22:49:35.262+08:00 SPIWP:0xee
+2026-12-29T22:49:35.262+08:00 mode:DIO, clock div:1
+2026-12-29T22:49:35.262+08:00 load:0x3fce2820,len:0x15a0
+2026-12-29T22:49:35.262+08:00 load:0x403c8700,len:0x4
+2026-12-29T22:49:35.262+08:00 load:0x403c8704,len:0xce4
+2026-12-29T22:49:35.262+08:00 load:0x403cb700,len:0x2ee0
+2026-12-29T22:49:35.262+08:00 entry 0x403c8924
+2026-12-29T22:49:35.262+08:00 I (26) boot: ESP-IDF v5.4.4 2nd stage bootloader
+2026-12-29T22:49:35.262+08:00 I (27) boot: compile time Dec 29 2026 14:57:24
+2026-12-29T22:49:35.262+08:00 I (27) boot: Multicore bootloader
+2026-12-29T22:49:35.262+08:00 I (27) boot: chip revision: v0.2
+2026-12-29T22:49:35.262+08:00 I (27) boot: efuse block revision: v1.3
+2026-12-29T22:49:35.262+08:00 I (27) boot.esp32s3: Boot SPI Speed : 80MHz
+2026-12-29T22:49:35.262+08:00 I (27) boot.esp32s3: SPI Mode       : DIO
+2026-12-29T22:49:35.262+08:00 I (28) boot.esp32s3: SPI Flash Size : 8MB
+2026-12-29T22:49:35.262+08:00 I (28) boot: Enabling RNG early entropy source...
+2026-12-29T22:49:35.262+08:00 I (28) boot: Partition Table:
+2026-12-29T22:49:35.262+08:00 I (28) boot: ## Label            Usage          Type ST Offset   Length
+2026-12-29T22:49:35.262+08:00 I (29) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+2026-12-29T22:49:35.262+08:00 I (29) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+2026-12-29T22:49:35.262+08:00 I (29) boot:  2 factory          factory app      00 00 00010000 002d6000
+2026-12-29T22:49:35.262+08:00 I (30) boot:  3 model            Unknown data     01 82 002e6000 002d6000
+2026-12-29T22:49:35.262+08:00 I (30) boot:  4 catdog           Unknown data     01 82 005bc000 00244000
+2026-12-29T22:49:35.262+08:00 I (31) boot: End of partition table
+2026-12-29T22:49:35.262+08:00 I (31) esp_image: segment 0: paddr=00010020 vaddr=3c280020 size=2fc5ch (195676) map
+2026-12-29T22:49:35.262+08:00 I (66) esp_image: segment 1: paddr=0003fc84 vaddr=3fc98b00 size=00394h (   916) load
+2026-12-29T22:49:35.262+08:00 I (66) esp_image: segment 2: paddr=00040020 vaddr=42000020 size=27ad78h (2600312) map
+2026-12-29T22:49:35.718+08:00 I (525) esp_image: segment 3: paddr=002bada0 vaddr=3fc98e94 size=08a30h ( 35376) load
+2026-12-29T22:49:35.718+08:00 I (532) esp_image: segment 4: paddr=002c37d8 vaddr=40374000 size=14a28h ( 84520) load
+2026-12-29T22:49:35.718+08:00 I (551) esp_image: segment 5: paddr=002d8208 vaddr=50000000 size=0001ch (    28) load
+2026-12-29T22:49:35.718+08:00 I (560) boot: Loaded app from partition at offset 0x10000
+2026-12-29T22:49:35.718+08:00 I (561) boot: Disabling RNG early entropy source...
+2026-12-29T22:49:35.718+08:00 I (562) octal_psram: vendor id    : 0x0d (AP)
+2026-12-29T22:49:35.718+08:00 I (562) octal_psram: dev id       : 0x02 (generation 3)
+2026-12-29T22:49:35.719+08:00 I (562) octal_psram: density      : 0x03 (64 Mbit)
+2026-12-29T22:49:35.719+08:00 I (562) octal_psram: good-die     : 0x01 (Pass)
+2026-12-29T22:49:35.719+08:00 I (562) octal_psram: Latency      : 0x01 (Fixed)
+2026-12-29T22:49:35.719+08:00 I (563) octal_psram: VCC          : 0x01 (3V)
+2026-12-29T22:49:35.719+08:00 I (563) octal_psram: SRF          : 0x01 (Fast Refresh)
+2026-12-29T22:49:35.719+08:00 I (563) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+2026-12-29T22:49:35.821+08:00 I (563) octal_psram: BurstLen     : 0x01 (32 Byte)
+2026-12-29T22:49:35.821+08:00 I (564) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+2026-12-29T22:49:35.821+08:00 I (564) octal_psram: DriveStrength: 0x00 (1/1)
+2026-12-29T22:49:35.821+08:00 I (565) MSPI Timing: PSRAM timing tuning index: 5
+2026-12-29T22:49:35.821+08:00 I (565) esp_psram: Found 8MB PSRAM device
+2026-12-29T22:49:35.821+08:00 I (565) esp_psram: Speed: 80MHz
+2026-12-29T22:49:35.821+08:00 I (565) cpu_start: Multicore app
+2026-12-29T22:49:36.243+08:00 I (988) esp_psram: SPI SRAM memory test OK
+2026-12-29T22:49:36.243+08:00 I (997) cpu_start: Pro cpu start user code
+2026-12-29T22:49:36.243+08:00 I (997) cpu_start: cpu freq: 240000000 Hz
+2026-12-29T22:49:36.243+08:00 I (997) app_init: Application information:
+2026-12-29T22:49:36.243+08:00 I (997) app_init: Project name:     memory_pendant
+2026-12-29T22:49:36.243+08:00 I (997) app_init: App version:      ef4b3dc-dirty
+2026-12-29T22:49:36.243+08:00 I (998) app_init: Compile time:     Dec 29 2026 22:45:39
+2026-12-29T22:49:36.243+08:00 I (998) app_init: ELF file SHA256:  cb7e3ef50...
+2026-12-29T22:49:36.243+08:00 I (998) app_init: ESP-IDF:          v5.4.4
+2026-12-29T22:49:36.243+08:00 I (998) efuse_init: Min chip rev:     v0.0
+2026-12-29T22:49:36.243+08:00 I (998) efuse_init: Max chip rev:     v0.99 
+2026-12-29T22:49:36.243+08:00 I (998) efuse_init: Chip rev:         v0.2
+2026-12-29T22:49:36.243+08:00 I (998) heap_init: Initializing. RAM available for dynamic allocation:
+2026-12-29T22:49:36.243+08:00 I (999) heap_init: At 3FCB4B10 len 00034C00 (211 KiB): RAM
+2026-12-29T22:49:36.243+08:00 I (999) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+2026-12-29T22:49:36.243+08:00 I (999) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+2026-12-29T22:49:36.243+08:00 I (999) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+2026-12-29T22:49:36.243+08:00 I (999) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator
+2026-12-29T22:49:36.243+08:00 I (1000) spi_flash: detected chip: generic
+2026-12-29T22:49:36.243+08:00 I (1000) spi_flash: flash io: dio
+2026-12-29T22:49:36.243+08:00 I (1001) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+2026-12-29T22:49:36.243+08:00 I (1001) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+2026-12-29T22:49:36.243+08:00 I (1002) main_task: Started on CPU0
+2026-12-29T22:49:36.243+08:00 I (1012) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+2026-12-29T22:49:36.243+08:00 I (1012) main_task: Calling app_main()
+2026-12-29T22:49:36.243+08:00 I (1012) memory_pendant: [BOOT] project=memory_pendant stage=MP_FINAL idf=v5.4.4
+2026-12-29T22:49:36.243+08:00 I (1012) mp_observe: [MEM] stage=BOOT session=0 internal_free=250179 internal_largest=155648 internal_min_free=250179 psram_free=8386188 psram_largest=8257536 psram_min_free=8386188
+2026-12-29T22:49:36.243+08:00 I (1012) LVGL: Starting LVGL task
+2026-12-29T22:49:36.358+08:00 I (1142) ESP32-S3-EYE: Display initialized with resolution 240x240
+2026-12-29T22:49:36.358+08:00 I (1142) ESP32-S3-EYE: Setting LCD backlight: 100%
+2026-12-29T22:49:36.358+08:00 I (1142) mp_camera: [CAMERA] owner_task=ready single_driver_writer=true
+2026-12-29T22:49:36.358+08:00 I (1142) s3 ll_cam: DMA Channel=1
+2026-12-29T22:49:36.358+08:00 I (1142) cam_hal: cam init ok
+2026-12-29T22:49:36.358+08:00 I (1142) sccb-ng: pin_sda 4 pin_scl 5
+2026-12-29T22:49:36.358+08:00 I (1152) sccb-ng: sccb_i2c_port=1
+2026-12-29T22:49:36.358+08:00 I (1162) camera: Camera PID=0x26 VER=0x42 MIDL=0x7f MIDH=0xa2
+2026-12-29T22:49:36.358+08:00 I (1162) camera: Detected OV2640 camera
+2026-12-29T22:49:36.358+08:00 I (1162) camera: Detected camera at address=0x30
+2026-12-29T22:49:36.460+08:00 I (1232) cam_hal: PSRAM DMA mode disabled
+2026-12-29T22:49:36.460+08:00 I (1232) s3 ll_cam: node_size: 3840, nodes_per_line: 1, lines_per_node: 8
+2026-12-29T22:49:36.460+08:00 I (1232) s3 ll_cam: dma_half_buffer_min:  3840, dma_half_buffer: 11520, lines_per_half_buffer: 24, dma_buffer_size: 23040
+2026-12-29T22:49:36.460+08:00 I (1232) cam_hal: buffer_size: 23040, half_buffer_size: 11520, node_buffer_size: 3840, node_cnt: 6, total_cnt: 10
+2026-12-29T22:49:36.460+08:00 I (1232) cam_hal: Allocating 115200 Byte frame buffer in PSRAM
+2026-12-29T22:49:36.460+08:00 I (1232) cam_hal: Allocating 115200 Byte frame buffer in PSRAM
+2026-12-29T22:49:36.460+08:00 I (1232) cam_hal: cam config ok
+2026-12-29T22:49:36.460+08:00 I (1232) ov2640: Set PLL: clk_2x: 1, clk_div: 3, pclk_auto: 1, pclk_div: 8
+2026-12-29T22:49:36.460+08:00 I (1292) s3 ll_cam: DMA Channel=1
+2026-12-29T22:49:36.460+08:00 I (1292) cam_hal: cam init ok
+2026-12-29T22:49:36.460+08:00 I (1292) sccb-ng: pin_sda 4 pin_scl 5
+2026-12-29T22:49:36.460+08:00 I (1292) sccb-ng: sccb_i2c_port=1
+2026-12-29T22:49:36.460+08:00 I (1302) camera: Camera PID=0x26 VER=0x42 MIDL=0x7f MIDH=0xa2
+2026-12-29T22:49:36.460+08:00 I (1302) camera: Detected OV2640 camera
+2026-12-29T22:49:36.460+08:00 I (1302) camera: Detected camera at address=0x30
+2026-12-29T22:49:36.569+08:00 I (1372) cam_hal: PSRAM DMA mode enabled
+2026-12-29T22:49:36.569+08:00 I (1372) s3 ll_cam: node_size: 3840, nodes_per_line: 1, lines_per_node: 8
+2026-12-29T22:49:36.569+08:00 I (1372) s3 ll_cam: dma_half_buffer_min:  3840, dma_half_buffer: 11520, lines_per_half_buffer: 24, dma_buffer_size: 115200
+2026-12-29T22:49:36.569+08:00 I (1372) cam_hal: buffer_size: 115200, half_buffer_size: 11520, node_buffer_size: 3840, node_cnt: 30, total_cnt: 11
+2026-12-29T22:49:36.569+08:00 I (1372) cam_hal: Allocating 126736 Byte frame buffer in PSRAM
+2026-12-29T22:49:36.569+08:00 I (1372) cam_hal: Frame[0]: Offset: 16, Addr: 0x3C2E9E90
+2026-12-29T22:49:36.569+08:00 I (1372) cam_hal: Allocating 126736 Byte frame buffer in PSRAM
+2026-12-29T22:49:36.569+08:00 I (1372) cam_hal: Frame[1]: Offset: 16, Addr: 0x3C308DC0
+2026-12-29T22:49:36.569+08:00 I (1372) cam_hal: cam config ok
+2026-12-29T22:49:36.569+08:00 I (1372) ov2640: Set PLL: clk_2x: 1, clk_div: 3, pclk_auto: 1, pclk_div: 8
+2026-12-29T22:49:36.672+08:00 I (1432) mp_camera: [CAMERA] sensor_pid=0x26 vflip=1 hmirror=0
+2026-12-29T22:49:36.672+08:00 I (1432) mp_camera: [CAMERA] init=ESP_OK width=240 height=240 format=RGB565 byte_order=big-endian fb_count=2 fb_location=PSRAM grab=LATEST
+2026-12-29T22:49:36.672+08:00 I (1442) mp_observe: [MEM] stage=BEFORE_MODEL_LOAD session=0 internal_free=207475 internal_largest=110592 internal_min_free=184619 psram_free=7897968 psram_largest=7864320 psram_min_free=7897968
+2026-12-29T22:49:36.672+08:00 I (1442) mp_recorder: [REC] i2s_init=ESP_OK port=1 rate=16000 bits=16 channel=left bclk=41 ws=42 din=2 slot_bits=32 shift=14
+2026-12-29T22:49:36.672+08:00 I (1442) mp_storage: [SD] mount_begin mount_point=/sdcard format_if_mount_failed=false
+2026-12-29T22:49:36.672+08:00 I (1442) gpio: GPIO[39]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+2026-12-29T22:49:36.672+08:00 I (1442) gpio: GPIO[38]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+2026-12-29T22:49:36.672+08:00 I (1442) gpio: GPIO[40]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+2026-12-29T22:49:36.672+08:00 I (1492) mp_storage: [SD] mount=ESP_OK card=SDABC sector_bytes=512 sectors=244306944 total_bytes=125053534208 free_bytes=125022732288 info=ESP_OK root=/sdcard/memory_pendant
+2026-12-29T22:49:36.672+08:00 I (1502) mp_classifier: [INFER] source=flash_partition label=catdog
+2026-12-29T22:49:36.672+08:00 I (1502) FbsLoader: The storage free size is 21824 KB
+2026-12-29T22:49:36.672+08:00 I (1502) FbsLoader: The partition size is 2320 KB
+2026-12-29T22:49:37.207+08:00 W (1952) dl::Model: minimize() will delete unused inference variables, breaking model testing/debugging.
+2026-12-29T22:49:37.207+08:00 I (1952) mp_classifier: [MODEL_MEM] param_copy=1 total_psram=4008224 total_internal=22100 total_flash=2372208 fbs_psram=0 fbs_internal=0 fbs_flash=2372208
+2026-12-29T22:49:37.207+08:00 I (1952) mp_classifier: [MODEL_MEM] detail variable_psram=1705984 variable_internal=0 parameter_psram=0 parameter_internal=0 parameter_flash=2261776 parameter_copy_psram=2261776 parameter_copy_internal=0 others_psram=40464 others_internal=22100
+2026-12-29T22:49:37.207+08:00 I (1962) mp_classifier: [INFER] init=ESP_OK model=catdog_mobilenet_v2.espdl bytes=2372224 sha256=a6a75a1c76a976015bffff6b2fc7a1a2db825c255b29accdb6c2944e9a64f24f input_shape=[1,224,224,3] output_shape=[1,2] labels=cat,dog init_us=457361 model_us=449447 minimize_us=2697 setup_us=648
+2026-12-29T22:49:37.207+08:00 I (1962) mp_observe: [MEM] stage=AFTER_MODEL_LOAD session=0 internal_free=175727 internal_largest=31744 internal_min_free=98739 psram_free=3523652 psram_largest=3473408 psram_min_free=3523652
+2026-12-29T22:49:37.207+08:00 I (1962) mp_voice: [VOICE_MEM] stage=BEFORE_INIT internal_free=175727 internal_largest=31744 psram_free=3523652 psram_largest=3473408
+2026-12-29T22:49:37.207+08:00 I (1962) MODEL_LOADER: The storage free size is 19456 KB
+2026-12-29T22:49:37.207+08:00 I (1962) MODEL_LOADER: The partition size is 2904 KB
+2026-12-29T22:49:37.207+08:00 I (1962) MODEL_LOADER: Successfully load srmodels
+2026-12-29T22:49:37.207+08:00 I (1962) mp_voice: [VOICE] srmodel_count=3 partition=model
+2026-12-29T22:49:37.207+08:00 I (1972) mp_voice: [VOICE] srmodel[0]=fst
+2026-12-29T22:49:37.207+08:00 I (1972) mp_voice: [VOICE] srmodel[1]=mn7_cn
+2026-12-29T22:49:37.207+08:00 I (1972) mp_voice: [VOICE] srmodel[2]=wn9_hiesp
+2026-12-29T22:49:37.743+08:00 Build fst from commands.
+2026-12-29T22:49:38.267+08:00 Quantized MultiNet7:rnnt_ctc_2.0, name:mn7_cn, (Aug 19 2026 15:29:29)
+2026-12-29T22:49:38.267+08:00 Quantized MultiNet7 search method: 2, time out:8.0 s
+2026-12-29T22:49:38.267+08:00 I (3102) mp_voice: [VOICE_MEM] stage=AFTER_MULTINET_CREATE internal_free=155327 internal_largest=31744 psram_free=497308 psram_largest=294912
+2026-12-29T22:49:38.267+08:00 I (3112) mp_voice: [VOICE] command_inject id=1 text=拍照 pinyin="pai zhao" result=ESP_OK
+2026-12-29T22:49:38.267+08:00 I (3112) mp_voice: [VOICE] command_inject id=2 text=记录 pinyin="ji lu" result=ESP_OK
+2026-12-29T22:49:38.267+08:00 I (3112) mp_voice: [VOICE] command_inject id=3 text=取消 pinyin="qu xiao" result=ESP_OK
+2026-12-29T22:49:38.368+08:00 Build fst from commands.
+2026-12-29T22:49:38.368+08:00 I (3122) mp_voice: [VOICE] commands_update=ESP_OK active=3
+2026-12-29T22:49:38.368+08:00 3 active speech commands:
+2026-12-29T22:49:38.368+08:00 Command 1: pai zhao
+2026-12-29T22:49:38.368+08:00 Command 2: ji lu
+2026-12-29T22:49:38.368+08:00 Command 3: qu xiao
+2026-12-29T22:49:38.368+08:00 I (3122) AFE_CONFIG: Set WakeNet Model: wn9_hiesp
+2026-12-29T22:49:38.368+08:00 MC Quantized wakenet9: wakeNet9_v1h24_Hi,ESP_3_0.63_0.635, tigger:v4, mode:0, p:0, (Aug 19 2026 15:29:29)
+2026-12-29T22:49:38.368+08:00 I (3172) AFE: AFE Version: (1MIC_V251128)
+2026-12-29T22:49:38.368+08:00 I (3172) AFE: Input PCM Config: total 1 channels(1 microphone, 0 playback), sample rate:16000
+2026-12-29T22:49:38.368+08:00 I (3172) AFE: AFE Pipeline: [input] -> |VAD(WebRTC)| -> |WakeNet(wn9_hiesp,)| -> [output]
+2026-12-29T22:49:38.368+08:00 I (3172) mp_voice: [VOICE] afe=ESP_OK feed_chunk=512 feed_channels=1 fetch_chunk=512 mode=LOW_COST
+2026-12-29T22:49:38.368+08:00 wakeNet9_v1h24_Hi,ESP_3_0.63_0.635 set threshold for 1 word: 0.450000
+2026-12-29T22:49:38.368+08:00 I (3172) mp_voice: [VOICE] wake_threshold=0.45 threshold_result=1 mic_gain=4
+2026-12-29T22:49:38.368+08:00 I (3182) mp_voice: [VOICE_MEM] stage=AFTER_AFE_CREATE internal_free=138691 internal_largest=31744 psram_free=201048 psram_largest=108544
+2026-12-29T22:49:38.368+08:00 I (3182) mp_voice: [VOICE] feed_task=ready chunk_samples=512 channels=1
+2026-12-29T22:49:38.368+08:00 I (3182) mp_voice: [VOICE] init=ESP_OK model=mn7_cn duration_ms=8000 commands=3 (pai zhao/ji lu/qu xiao) wake_word=Hi ESP state=WAIT_WAKE_ARMED
+2026-12-29T22:49:38.368+08:00 I (3182) mp_observe: [MEM] stage=AFTER_VOICE_LOAD session=0 internal_free=120559 internal_largest=31744 internal_min_free=59359 psram_free=201048 psram_largest=108544 psram_min_free=201048
+2026-12-29T22:49:38.368+08:00 I (3182) mp_controller: [BOOT] controller=ready single_writer=true
+2026-12-29T22:49:38.368+08:00 I (3192) mp_voice: [VOICE] enabled=true flush=ESP_OK state=WAIT_WAKE wake_count=0 command_count=0
+2026-12-29T22:49:38.368+08:00 I (3192) mp_observe: [MEM] stage=IDLE session=0 internal_free=107615 internal_largest=31744 internal_min_free=59359 psram_free=201052 psram_largest=108544 psram_min_free=201048
+2026-12-29T22:49:38.368+08:00 I (3192) gpio: GPIO[0]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+2026-12-29T22:49:38.368+08:00 I (3192) button: IoT Button Version: 4.2.3
+2026-12-29T22:49:38.368+08:00 I (3202) memory_pendant: [BOOT] p6_ready=1 display=ESP_OK camera_task=ESP_OK camera_ready=1 recorder=ESP_OK storage=ESP_OK classifier=ESP_OK voice=ESP_OK button=ESP_OK export_transport=ESP_OK test_trigger=ESP_OK capture=REAL_RGB565 record=REAL_I2S_10S infer=REAL_CATDOG save=REAL_SD wake=REAL_WAKENET command=REAL_MULTINET_RUNTIME_INJECT sd_artifacts=true
+2026-12-29T22:49:38.368+08:00 I (3202) main_task: Returned from app_main()
+2026-12-29T22:49:41.627+08:00 I (6392) mp_voice: [VOICE] wait frame=100 volume=-47.4 vad=0 wake_state=0 int_free=108715 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:49:44.848+08:00 I (9592) mp_voice: [VOICE] wait frame=200 volume=-47.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:49:47.984+08:00 I (12792) mp_voice: [VOICE] wait frame=300 volume=-46.5 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:49:51.249+08:00 I (15992) mp_voice: [VOICE] wait frame=400 volume=-45.3 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:49:54.393+08:00 I (19192) mp_voice: [VOICE] wait frame=500 volume=-47.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:49:57.647+08:00 I (22392) mp_voice: [VOICE] wait frame=600 volume=-47.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:50:00.751+08:00 I (25592) mp_voice: [VOICE] wait frame=700 volume=-41.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:50:04.048+08:00 I (28792) mp_voice: [VOICE] wait frame=800 volume=-44.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:50:07.172+08:00 I (31992) mp_voice: [VOICE] wait frame=900 volume=-41.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:50:10.415+08:00 I (35192) mp_voice: [VOICE] wait frame=1000 volume=-36.4 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:50:13.595+08:00 I (38392) mp_voice: [VOICE] wait frame=1100 volume=-41.9 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:50:16.754+08:00 I (41592) mp_voice: [VOICE] wait frame=1200 volume=-46.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:50:20.001+08:00 I (44792) mp_voice: [VOICE] wait frame=1300 volume=-45.6 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:50:23.174+08:00 I (47992) mp_voice: [VOICE] wait frame=1400 volume=-42.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:50:26.365+08:00 I (51192) mp_voice: [VOICE] wait frame=1500 volume=-47.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:50:29.654+08:00 I (54392) mp_voice: [VOICE] wait frame=1600 volume=-46.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:50:32.829+08:00 I (57592) mp_voice: [VOICE] wait frame=1700 volume=-46.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:50:36.015+08:00 I (60792) mp_voice: [VOICE] wait frame=1800 volume=-43.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:50:39.226+08:00 I (63992) mp_voice: [VOICE] wait frame=1900 volume=-47.5 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:50:42.421+08:00 I (67192) mp_voice: [VOICE] wait frame=2000 volume=-46.5 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:50:45.557+08:00 I (70392) mp_voice: [VOICE] wait frame=2100 volume=-46.6 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:50:48.771+08:00 I (73592) mp_voice: [VOICE] wait frame=2200 volume=-24.6 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:50:51.949+08:00 I (76792) mp_voice: [VOICE] wait frame=2300 volume=-42.1 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:50:55.162+08:00 I (79992) mp_voice: [VOICE] wait frame=2400 volume=-46.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:50:58.422+08:00 I (83192) mp_voice: [VOICE] wait frame=2500 volume=-36.8 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:51:01.626+08:00 I (86392) mp_voice: [VOICE] wait frame=2600 volume=-48.9 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:51:04.809+08:00 I (89592) mp_voice: [VOICE] wait frame=2700 volume=-47.3 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:51:07.989+08:00 I (92792) mp_voice: [VOICE] wait frame=2800 volume=-38.4 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:51:11.153+08:00 I (95992) mp_voice: [VOICE] wait frame=2900 volume=-49.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:51:14.454+08:00 I (99192) mp_voice: [VOICE] wait frame=3000 volume=-47.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:51:17.641+08:00 I (102392) mp_voice: [VOICE] wait frame=3100 volume=-46.6 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:51:20.795+08:00 I (105592) mp_voice: [VOICE] wait frame=3200 volume=-44.5 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:51:24.028+08:00 I (108792) mp_voice: [VOICE] wait frame=3300 volume=-45.6 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:51:27.237+08:00 I (111992) mp_voice: [VOICE] wait frame=3400 volume=-47.4 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:51:30.394+08:00 I (115192) mp_voice: [VOICE] wait frame=3500 volume=-48.9 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:51:33.658+08:00 I (118392) mp_voice: [VOICE] wait frame=3600 volume=-46.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:51:36.760+08:00 I (121592) mp_voice: [VOICE] wait frame=3700 volume=-50.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:51:40.039+08:00 I (124792) mp_voice: [VOICE] wait frame=3800 volume=-49.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:51:43.183+08:00 I (127992) mp_voice: [VOICE] wait frame=3900 volume=-50.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:51:46.375+08:00 I (131192) mp_voice: [VOICE] wait frame=4000 volume=-48.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:51:49.635+08:00 I (134392) mp_voice: [VOICE] wait frame=4100 volume=-48.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:51:52.780+08:00 I (137592) mp_voice: [VOICE] wait frame=4200 volume=-49.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:51:55.983+08:00 I (140792) mp_voice: [VOICE] wait frame=4300 volume=-49.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:51:59.181+08:00 I (143992) mp_voice: [VOICE] wait frame=4400 volume=-48.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:52:02.424+08:00 I (147192) mp_voice: [VOICE] wait frame=4500 volume=-45.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:52:05.588+08:00 I (150392) mp_voice: [VOICE] wait frame=4600 volume=-47.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:52:08.753+08:00 I (153592) mp_voice: [VOICE] wait frame=4700 volume=-48.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:52:12.014+08:00 I (156792) mp_voice: [VOICE] wait frame=4800 volume=-47.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:52:15.171+08:00 I (159992) mp_voice: [VOICE] wait frame=4900 volume=-49.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:52:18.404+08:00 I (163192) mp_voice: [VOICE] wait frame=5000 volume=-48.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:52:21.605+08:00 I (166392) mp_voice: [VOICE] wait frame=5100 volume=-50.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:52:24.780+08:00 I (169592) mp_voice: [VOICE] wait frame=5200 volume=-49.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:52:28.060+08:00 I (172792) mp_voice: [VOICE] wait frame=5300 volume=-49.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:52:31.236+08:00 I (175992) mp_voice: [VOICE] wait frame=5400 volume=-49.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:52:34.387+08:00 I (179192) mp_voice: [VOICE] wait frame=5500 volume=-48.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:52:37.641+08:00 I (182392) mp_voice: [VOICE] wait frame=5600 volume=-46.3 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:52:40.819+08:00 I (185592) mp_voice: [VOICE] wait frame=5700 volume=-49.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:52:43.980+08:00 I (188792) mp_voice: [VOICE] wait frame=5800 volume=-48.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:52:47.189+08:00 I (191992) mp_voice: [VOICE] wait frame=5900 volume=-47.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:52:50.402+08:00 I (195192) mp_voice: [VOICE] wait frame=6000 volume=-48.9 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:52:53.617+08:00 I (198392) mp_voice: [VOICE] wait frame=6100 volume=-50.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:52:56.826+08:00 I (201592) mp_voice: [VOICE] wait frame=6200 volume=-45.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:53:00.044+08:00 I (204792) mp_voice: [VOICE] wait frame=6300 volume=-49.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:53:03.169+08:00 I (207992) mp_voice: [VOICE] wait frame=6400 volume=-47.9 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:53:06.398+08:00 I (211192) mp_voice: [VOICE] wait frame=6500 volume=-49.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:53:09.568+08:00 I (214392) mp_voice: [VOICE] wait frame=6600 volume=-47.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:53:12.790+08:00 I (217592) mp_voice: [VOICE] wait frame=6700 volume=-47.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:53:16.048+08:00 I (220792) mp_voice: [VOICE] wait frame=6800 volume=-43.3 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:53:19.152+08:00 I (223992) mp_voice: [VOICE] wait frame=6900 volume=-48.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:53:22.417+08:00 I (227192) mp_voice: [VOICE] wait frame=7000 volume=-47.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:53:25.588+08:00 I (230392) mp_voice: [VOICE] wait frame=7100 volume=-44.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:53:28.851+08:00 I (233592) mp_voice: [VOICE] wait frame=7200 volume=-43.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:53:31.984+08:00 I (236792) mp_voice: [VOICE] wait frame=7300 volume=-49.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:53:35.179+08:00 I (239992) mp_voice: [VOICE] wait frame=7400 volume=-50.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:53:38.457+08:00 I (243192) mp_voice: [VOICE] wait frame=7500 volume=-48.3 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:53:41.635+08:00 I (246392) mp_voice: [VOICE] wait frame=7600 volume=-44.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:53:44.810+08:00 I (249592) mp_voice: [VOICE] wait frame=7700 volume=-47.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:53:47.975+08:00 I (252792) mp_voice: [VOICE] wait frame=7800 volume=-42.9 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:53:51.161+08:00 I (255992) mp_voice: [VOICE] wait frame=7900 volume=-45.0 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:53:54.407+08:00 I (259192) mp_voice: [VOICE] wait frame=8000 volume=-43.8 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:53:57.574+08:00 I (262392) mp_voice: [VOICE] wait frame=8100 volume=-46.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:54:00.794+08:00 I (265592) mp_voice: [VOICE] wait frame=8200 volume=-48.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:54:04.056+08:00 I (268792) mp_voice: [VOICE] wait frame=8300 volume=-48.7 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:54:07.193+08:00 I (271992) mp_voice: [VOICE] wait frame=8400 volume=-44.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:54:10.355+08:00 I (275192) mp_voice: [VOICE] wait frame=8500 volume=-45.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:54:13.560+08:00 I (278392) mp_voice: [VOICE] wait frame=8600 volume=-47.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:54:16.776+08:00 I (281592) mp_voice: [VOICE] wait frame=8700 volume=-49.5 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:54:19.961+08:00 I (284792) mp_voice: [VOICE] wait frame=8800 volume=-48.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:54:23.227+08:00 I (287992) mp_voice: [VOICE] wait frame=8900 volume=-45.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:54:26.390+08:00 I (291192) mp_voice: [VOICE] wait frame=9000 volume=-44.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:54:29.550+08:00 I (294392) mp_voice: [VOICE] wait frame=9100 volume=-51.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:54:32.833+08:00 I (297592) mp_voice: [VOICE] wait frame=9200 volume=-48.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:54:35.994+08:00 I (300792) mp_voice: [VOICE] wait frame=9300 volume=-45.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:54:39.167+08:00 I (303992) mp_voice: [VOICE] wait frame=9400 volume=-45.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:54:42.450+08:00 I (307192) mp_voice: [VOICE] wait frame=9500 volume=-48.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:54:45.601+08:00 I (310392) mp_voice: [VOICE] wait frame=9600 volume=-47.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:54:48.759+08:00 I (313592) mp_voice: [VOICE] wait frame=9700 volume=-43.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:54:52.040+08:00 I (316792) mp_voice: [VOICE] wait frame=9800 volume=-43.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:54:55.211+08:00 I (319992) mp_voice: [VOICE] wait frame=9900 volume=-45.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:54:58.401+08:00 I (323192) mp_voice: [VOICE] wait frame=10000 volume=-44.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:55:01.567+08:00 I (326392) mp_voice: [VOICE] wait frame=10100 volume=-46.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:55:04.811+08:00 I (329592) mp_voice: [VOICE] wait frame=10200 volume=-43.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:55:07.973+08:00 I (332792) mp_voice: [VOICE] wait frame=10300 volume=-44.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:55:11.256+08:00 I (335992) mp_voice: [VOICE] wait frame=10400 volume=-45.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:55:14.432+08:00 I (339192) mp_voice: [VOICE] wait frame=10500 volume=-38.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:55:17.595+08:00 I (342392) mp_voice: [VOICE] wait frame=10600 volume=-45.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:55:20.754+08:00 I (345592) mp_voice: [VOICE] wait frame=10700 volume=-43.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:55:24.017+08:00 I (348792) mp_voice: [VOICE] wait frame=10800 volume=-43.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:55:27.226+08:00 I (351992) mp_voice: [VOICE] wait frame=10900 volume=-45.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:55:30.427+08:00 I (355192) mp_voice: [VOICE] wait frame=11000 volume=-47.0 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:55:33.572+08:00 I (358392) mp_voice: [VOICE] wait frame=11100 volume=-44.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:55:36.767+08:00 I (361592) mp_voice: [VOICE] wait frame=11200 volume=-46.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:55:40.031+08:00 I (364792) mp_voice: [VOICE] wait frame=11300 volume=-37.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:55:43.200+08:00 I (367992) mp_voice: [VOICE] wait frame=11400 volume=-43.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:55:46.391+08:00 I (371192) mp_voice: [VOICE] wait frame=11500 volume=-44.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:55:49.626+08:00 I (374392) mp_voice: [VOICE] wait frame=11600 volume=-43.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:55:52.822+08:00 I (377592) mp_voice: [VOICE] wait frame=11700 volume=-44.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:55:56.026+08:00 I (380792) mp_voice: [VOICE] wait frame=11800 volume=-44.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:55:59.208+08:00 I (383992) mp_voice: [VOICE] wait frame=11900 volume=-43.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:56:02.377+08:00 I (387192) mp_voice: [VOICE] wait frame=12000 volume=-45.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:56:05.628+08:00 I (390392) mp_voice: [VOICE] wait frame=12100 volume=-49.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:56:08.816+08:00 I (393592) mp_voice: [VOICE] wait frame=12200 volume=-48.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:56:12.030+08:00 I (396792) mp_voice: [VOICE] wait frame=12300 volume=-42.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:56:15.249+08:00 I (399992) mp_voice: [VOICE] wait frame=12400 volume=-47.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:56:18.411+08:00 I (403192) mp_voice: [VOICE] wait frame=12500 volume=-47.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:56:21.592+08:00 I (406392) mp_voice: [VOICE] wait frame=12600 volume=-47.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:56:24.760+08:00 I (409592) mp_voice: [VOICE] wait frame=12700 volume=-47.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:56:28.008+08:00 I (412792) mp_voice: [VOICE] wait frame=12800 volume=-38.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:56:31.193+08:00 I (415992) mp_voice: [VOICE] wait frame=12900 volume=-47.8 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:56:34.453+08:00 I (419192) mp_voice: [VOICE] wait frame=13000 volume=-47.2 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:56:37.599+08:00 I (422392) mp_voice: [VOICE] wait frame=13100 volume=-49.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:56:40.764+08:00 I (425592) mp_voice: [VOICE] wait frame=13200 volume=-48.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:56:44.051+08:00 I (428792) mp_voice: [VOICE] wait frame=13300 volume=-45.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:56:47.237+08:00 I (431992) mp_voice: [VOICE] wait frame=13400 volume=-49.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:56:50.383+08:00 I (435192) mp_voice: [VOICE] wait frame=13500 volume=-50.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:56:53.586+08:00 I (438392) mp_voice: [VOICE] wait frame=13600 volume=-46.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:56:56.827+08:00 I (441592) mp_voice: [VOICE] wait frame=13700 volume=-44.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:56:59.955+08:00 I (444792) mp_voice: [VOICE] wait frame=13800 volume=-50.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:57:03.258+08:00 I (447992) mp_voice: [VOICE] wait frame=13900 volume=-48.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:57:06.410+08:00 I (451192) mp_voice: [VOICE] wait frame=14000 volume=-47.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:57:09.576+08:00 I (454392) mp_voice: [VOICE] wait frame=14100 volume=-46.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:57:12.832+08:00 I (457592) mp_voice: [VOICE] wait frame=14200 volume=-47.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:57:15.982+08:00 I (460792) mp_voice: [VOICE] wait frame=14300 volume=-49.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:57:19.165+08:00 I (463992) mp_voice: [VOICE] wait frame=14400 volume=-47.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:57:22.421+08:00 I (467192) mp_voice: [VOICE] wait frame=14500 volume=-44.0 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:57:25.598+08:00 I (470392) mp_voice: [VOICE] wait frame=14600 volume=-48.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:57:28.791+08:00 I (473592) mp_voice: [VOICE] wait frame=14700 volume=-49.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:57:31.993+08:00 I (476792) mp_voice: [VOICE] wait frame=14800 volume=-49.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:57:35.171+08:00 I (479992) mp_voice: [VOICE] wait frame=14900 volume=-48.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:57:38.443+08:00 I (483192) mp_voice: [VOICE] wait frame=15000 volume=-48.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:57:41.591+08:00 I (486392) mp_voice: [VOICE] wait frame=15100 volume=-47.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:57:44.792+08:00 I (489592) mp_voice: [VOICE] wait frame=15200 volume=-48.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:57:48.007+08:00 I (492792) mp_voice: [VOICE] wait frame=15300 volume=-49.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:57:51.224+08:00 I (495992) mp_voice: [VOICE] wait frame=15400 volume=-47.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:57:54.413+08:00 I (499192) mp_voice: [VOICE] wait frame=15500 volume=-48.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:57:57.581+08:00 I (502392) mp_voice: [VOICE] wait frame=15600 volume=-48.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:58:00.826+08:00 I (505592) mp_voice: [VOICE] wait frame=15700 volume=-48.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:58:04.010+08:00 I (508792) mp_voice: [VOICE] wait frame=15800 volume=-42.2 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:58:07.170+08:00 I (511992) mp_voice: [VOICE] wait frame=15900 volume=-48.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:58:10.437+08:00 I (515192) mp_voice: [VOICE] wait frame=16000 volume=-48.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:58:13.609+08:00 I (518392) mp_voice: [VOICE] wait frame=16100 volume=-47.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:58:16.797+08:00 I (521592) mp_voice: [VOICE] wait frame=16200 volume=-46.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:58:20.057+08:00 I (524792) mp_voice: [VOICE] wait frame=16300 volume=-49.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:58:23.148+08:00 I (527992) mp_voice: [VOICE] wait frame=16400 volume=-47.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:58:26.397+08:00 I (531192) mp_voice: [VOICE] wait frame=16500 volume=-47.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:58:29.624+08:00 I (534392) mp_voice: [VOICE] wait frame=16600 volume=-48.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:58:32.808+08:00 I (537592) mp_voice: [VOICE] wait frame=16700 volume=-49.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:58:35.962+08:00 I (540792) mp_voice: [VOICE] wait frame=16800 volume=-48.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:58:39.195+08:00 I (543992) mp_voice: [VOICE] wait frame=16900 volume=-47.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:58:42.446+08:00 I (547192) mp_voice: [VOICE] wait frame=17000 volume=-46.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:58:45.586+08:00 I (550392) mp_voice: [VOICE] wait frame=17100 volume=-45.3 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:58:48.781+08:00 I (553592) mp_voice: [VOICE] wait frame=17200 volume=-45.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:58:52.053+08:00 I (556792) mp_voice: [VOICE] wait frame=17300 volume=-46.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:58:55.203+08:00 I (559992) mp_voice: [VOICE] wait frame=17400 volume=-46.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:58:58.380+08:00 I (563192) mp_voice: [VOICE] wait frame=17500 volume=-46.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:59:01.558+08:00 I (566392) mp_voice: [VOICE] wait frame=17600 volume=-46.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:59:04.836+08:00 I (569592) mp_voice: [VOICE] wait frame=17700 volume=-45.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:59:07.991+08:00 I (572792) mp_voice: [VOICE] wait frame=17800 volume=-45.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:59:11.158+08:00 I (575992) mp_voice: [VOICE] wait frame=17900 volume=-47.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:59:14.369+08:00 I (579192) mp_voice: [VOICE] wait frame=18000 volume=-45.5 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:59:17.546+08:00 I (582392) mp_voice: [VOICE] wait frame=18100 volume=-45.5 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:59:20.810+08:00 I (585592) mp_voice: [VOICE] wait frame=18200 volume=-47.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:59:24.036+08:00 I (588792) mp_voice: [VOICE] wait frame=18300 volume=-44.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:59:27.202+08:00 I (591992) mp_voice: [VOICE] wait frame=18400 volume=-44.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:59:30.357+08:00 I (595192) mp_voice: [VOICE] wait frame=18500 volume=-43.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:59:33.572+08:00 I (598392) mp_voice: [VOICE] wait frame=18600 volume=-44.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:59:36.827+08:00 I (601592) mp_voice: [VOICE] wait frame=18700 volume=-46.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:59:39.997+08:00 I (604792) mp_voice: [VOICE] wait frame=18800 volume=-46.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:59:43.179+08:00 I (607992) mp_voice: [VOICE] wait frame=18900 volume=-48.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:59:46.384+08:00 I (611192) mp_voice: [VOICE] wait frame=19000 volume=-48.5 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:59:49.646+08:00 I (614392) mp_voice: [VOICE] wait frame=19100 volume=-49.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:59:52.819+08:00 I (617592) mp_voice: [VOICE] wait frame=19200 volume=-41.7 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:59:56.003+08:00 I (620792) mp_voice: [VOICE] wait frame=19300 volume=-48.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T22:59:59.223+08:00 I (623992) mp_voice: [VOICE] wait frame=19400 volume=-48.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:00:02.374+08:00 I (627192) mp_voice: [VOICE] wait frame=19500 volume=-44.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:00:05.630+08:00 I (630392) mp_voice: [VOICE] wait frame=19600 volume=-48.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:00:08.827+08:00 I (633592) mp_voice: [VOICE] wait frame=19700 volume=-46.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:00:11.996+08:00 I (636792) mp_voice: [VOICE] wait frame=19800 volume=-47.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:00:15.161+08:00 I (639992) mp_voice: [VOICE] wait frame=19900 volume=-45.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:00:18.401+08:00 I (643192) mp_voice: [VOICE] wait frame=20000 volume=-46.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:00:21.561+08:00 I (646392) mp_voice: [VOICE] wait frame=20100 volume=-44.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:00:24.835+08:00 I (649592) mp_voice: [VOICE] wait frame=20200 volume=-44.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:00:28.002+08:00 I (652792) mp_voice: [VOICE] wait frame=20300 volume=-47.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:00:31.185+08:00 I (655992) mp_voice: [VOICE] wait frame=20400 volume=-47.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:00:34.429+08:00 I (659192) mp_voice: [VOICE] wait frame=20500 volume=-47.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:00:37.596+08:00 I (662392) mp_voice: [VOICE] wait frame=20600 volume=-47.6 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:00:40.757+08:00 I (665592) mp_voice: [VOICE] wait frame=20700 volume=-47.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:00:43.960+08:00 I (668792) mp_voice: [VOICE] wait frame=20800 volume=-45.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:00:47.217+08:00 I (671992) mp_voice: [VOICE] wait frame=20900 volume=-46.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:00:50.393+08:00 I (675192) mp_voice: [VOICE] wait frame=21000 volume=-48.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:00:53.639+08:00 I (678392) mp_voice: [VOICE] wait frame=21100 volume=-44.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:00:56.829+08:00 I (681592) mp_voice: [VOICE] wait frame=21200 volume=-46.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:00:59.979+08:00 I (684792) mp_voice: [VOICE] wait frame=21300 volume=-48.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:01:03.206+08:00 I (687992) mp_voice: [VOICE] wait frame=21400 volume=-44.6 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:01:06.414+08:00 I (691192) mp_voice: [VOICE] wait frame=21500 volume=-47.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:01:09.556+08:00 I (694392) mp_voice: [VOICE] wait frame=21600 volume=-46.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:01:12.832+08:00 I (697592) mp_voice: [VOICE] wait frame=21700 volume=-47.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:01:15.945+08:00 I (700792) mp_voice: [VOICE] wait frame=21800 volume=-48.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:01:19.255+08:00 I (703992) mp_voice: [VOICE] wait frame=21900 volume=-48.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:01:22.408+08:00 I (707192) mp_voice: [VOICE] wait frame=22000 volume=-49.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:01:25.623+08:00 I (710392) mp_voice: [VOICE] wait frame=22100 volume=-47.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:01:28.837+08:00 I (713592) mp_voice: [VOICE] wait frame=22200 volume=-46.9 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:01:31.979+08:00 I (716792) mp_voice: [VOICE] wait frame=22300 volume=-47.2 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:01:35.206+08:00 I (719992) mp_voice: [VOICE] wait frame=22400 volume=-48.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:01:38.450+08:00 I (723192) mp_voice: [VOICE] wait frame=22500 volume=-43.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:01:41.639+08:00 I (726392) mp_voice: [VOICE] wait frame=22600 volume=-46.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:01:44.756+08:00 I (729592) mp_voice: [VOICE] wait frame=22700 volume=-49.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:01:48.005+08:00 I (732792) mp_voice: [VOICE] wait frame=22800 volume=-47.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:01:51.188+08:00 I (735992) mp_voice: [VOICE] wait frame=22900 volume=-47.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:01:54.408+08:00 I (739192) mp_voice: [VOICE] wait frame=23000 volume=-47.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:01:57.584+08:00 I (742392) mp_voice: [VOICE] wait frame=23100 volume=-50.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:02:00.761+08:00 I (745592) mp_voice: [VOICE] wait frame=23200 volume=-46.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:02:03.983+08:00 I (748792) mp_voice: [VOICE] wait frame=23300 volume=-48.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:02:07.185+08:00 I (751992) mp_voice: [VOICE] wait frame=23400 volume=-46.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:02:10.451+08:00 I (755192) mp_voice: [VOICE] wait frame=23500 volume=-47.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:02:13.609+08:00 I (758392) mp_voice: [VOICE] wait frame=23600 volume=-49.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:02:16.759+08:00 I (761592) mp_voice: [VOICE] wait frame=23700 volume=-48.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:02:20.042+08:00 I (764792) mp_voice: [VOICE] wait frame=23800 volume=-48.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:02:23.212+08:00 I (767992) mp_voice: [VOICE] wait frame=23900 volume=-49.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:02:26.377+08:00 I (771192) mp_voice: [VOICE] wait frame=24000 volume=-47.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:02:29.648+08:00 I (774392) mp_voice: [VOICE] wait frame=24100 volume=-48.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:02:32.820+08:00 I (777592) mp_voice: [VOICE] wait frame=24200 volume=-48.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:02:35.999+08:00 I (780792) mp_voice: [VOICE] wait frame=24300 volume=-47.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:02:39.241+08:00 I (783992) mp_voice: [VOICE] wait frame=24400 volume=-47.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:02:42.405+08:00 I (787192) mp_voice: [VOICE] wait frame=24500 volume=-47.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:02:45.605+08:00 I (790392) mp_voice: [VOICE] wait frame=24600 volume=-44.1 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:02:48.760+08:00 I (793592) mp_voice: [VOICE] wait frame=24700 volume=-47.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:02:52.038+08:00 I (796792) mp_voice: [VOICE] wait frame=24800 volume=-48.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:02:55.210+08:00 I (799992) mp_voice: [VOICE] wait frame=24900 volume=-48.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:02:58.371+08:00 I (803192) mp_voice: [VOICE] wait frame=25000 volume=-49.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:03:01.641+08:00 I (806392) mp_voice: [VOICE] wait frame=25100 volume=-45.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:03:04.799+08:00 I (809592) mp_voice: [VOICE] wait frame=25200 volume=-46.4 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:03:07.955+08:00 I (812792) mp_voice: [VOICE] wait frame=25300 volume=-46.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:03:11.242+08:00 I (815992) mp_voice: [VOICE] wait frame=25400 volume=-45.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:03:14.422+08:00 I (819192) mp_voice: [VOICE] wait frame=25500 volume=-48.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:03:17.645+08:00 I (822392) mp_voice: [VOICE] wait frame=25600 volume=-48.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:03:20.771+08:00 I (825592) mp_voice: [VOICE] wait frame=25700 volume=-47.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:03:23.954+08:00 I (828792) mp_voice: [VOICE] wait frame=25800 volume=-40.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:03:27.153+08:00 I (831992) mp_voice: [VOICE] wait frame=25900 volume=-32.9 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:03:30.434+08:00 I (835192) mp_voice: [VOICE] wait frame=26000 volume=-41.8 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:03:33.570+08:00 I (838392) mp_voice: [VOICE] wait frame=26100 volume=-45.3 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:03:36.822+08:00 I (841592) mp_voice: [VOICE] wait frame=26200 volume=-48.3 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:03:39.977+08:00 I (844792) mp_voice: [VOICE] wait frame=26300 volume=-46.5 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:03:43.152+08:00 I (847992) mp_voice: [VOICE] wait frame=26400 volume=-47.5 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:03:46.422+08:00 I (851192) mp_voice: [VOICE] wait frame=26500 volume=-45.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:03:49.577+08:00 I (854392) mp_voice: [VOICE] wait frame=26600 volume=-34.9 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:03:52.800+08:00 I (857592) mp_voice: [VOICE] wait frame=26700 volume=-46.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:03:56.025+08:00 I (860792) mp_voice: [VOICE] wait frame=26800 volume=-43.8 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:03:59.166+08:00 I (863992) mp_voice: [VOICE] wait frame=26900 volume=-48.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:04:02.343+08:00 I (867192) mp_voice: [VOICE] wait frame=27000 volume=-47.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:04:05.561+08:00 I (870392) mp_voice: [VOICE] wait frame=27100 volume=-44.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:04:08.747+08:00 I (873592) mp_voice: [VOICE] wait frame=27200 volume=-45.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:04:12.031+08:00 I (876792) mp_voice: [VOICE] wait frame=27300 volume=-47.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:04:15.216+08:00 I (879992) mp_voice: [VOICE] wait frame=27400 volume=-46.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:04:18.353+08:00 I (883192) mp_voice: [VOICE] wait frame=27500 volume=-45.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:04:21.564+08:00 I (886392) mp_voice: [VOICE] wait frame=27600 volume=-46.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:04:24.847+08:00 I (889592) mp_voice: [VOICE] wait frame=27700 volume=-49.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:04:28.011+08:00 I (892792) mp_voice: [VOICE] wait frame=27800 volume=-43.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:04:31.246+08:00 I (895992) mp_voice: [VOICE] wait frame=27900 volume=-43.7 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:04:34.358+08:00 I (899192) mp_voice: [VOICE] wait frame=28000 volume=-44.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:04:37.584+08:00 I (902392) mp_voice: [VOICE] wait frame=28100 volume=-48.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:04:40.780+08:00 I (905592) mp_voice: [VOICE] wait frame=28200 volume=-48.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:04:43.983+08:00 I (908792) mp_voice: [VOICE] wait frame=28300 volume=-48.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:04:47.167+08:00 I (911992) mp_voice: [VOICE] wait frame=28400 volume=-44.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:04:50.366+08:00 I (915192) mp_voice: [VOICE] wait frame=28500 volume=-45.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:04:53.594+08:00 I (918392) mp_voice: [VOICE] wait frame=28600 volume=-47.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:04:56.806+08:00 I (921592) mp_voice: [VOICE] wait frame=28700 volume=-47.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:05:00.008+08:00 I (924792) mp_voice: [VOICE] wait frame=28800 volume=-44.3 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:05:03.220+08:00 I (927992) mp_voice: [VOICE] wait frame=28900 volume=-45.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:05:06.394+08:00 I (931192) mp_voice: [VOICE] wait frame=29000 volume=-48.7 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:05:09.554+08:00 I (934392) mp_voice: [VOICE] wait frame=29100 volume=-48.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:05:12.844+08:00 I (937592) mp_voice: [VOICE] wait frame=29200 volume=-48.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:05:15.970+08:00 I (940792) mp_voice: [VOICE] wait frame=29300 volume=-44.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:05:19.240+08:00 I (943992) mp_voice: [VOICE] wait frame=29400 volume=-44.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:05:22.453+08:00 I (947192) mp_voice: [VOICE] wait frame=29500 volume=-44.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:05:25.590+08:00 I (950392) mp_voice: [VOICE] wait frame=29600 volume=-48.7 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:05:28.841+08:00 I (953592) mp_voice: [VOICE] wait frame=29700 volume=-44.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:05:31.960+08:00 I (956792) mp_voice: [VOICE] wait frame=29800 volume=-45.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:05:35.239+08:00 I (959992) mp_voice: [VOICE] wait frame=29900 volume=-48.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:05:38.368+08:00 I (963192) mp_voice: [VOICE] wait frame=30000 volume=-47.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:05:41.624+08:00 I (966392) mp_voice: [VOICE] wait frame=30100 volume=-46.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:05:44.754+08:00 I (969592) mp_voice: [VOICE] wait frame=30200 volume=-44.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:05:47.996+08:00 I (972792) mp_voice: [VOICE] wait frame=30300 volume=-44.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:05:51.193+08:00 I (975992) mp_voice: [VOICE] wait frame=30400 volume=-45.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:05:54.355+08:00 I (979192) mp_voice: [VOICE] wait frame=30500 volume=-45.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:05:57.543+08:00 I (982392) mp_voice: [VOICE] wait frame=30600 volume=-46.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:06:00.780+08:00 I (985592) mp_voice: [VOICE] wait frame=30700 volume=-46.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:06:03.967+08:00 I (988792) mp_voice: [VOICE] wait frame=30800 volume=-45.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:06:07.143+08:00 I (991992) mp_voice: [VOICE] wait frame=30900 volume=-44.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:06:10.420+08:00 I (995192) mp_voice: [VOICE] wait frame=31000 volume=-44.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:06:13.619+08:00 I (998392) mp_voice: [VOICE] wait frame=31100 volume=-46.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:06:16.747+08:00 I (1001592) mp_voice: [VOICE] wait frame=31200 volume=-46.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:06:20.030+08:00 I (1004792) mp_voice: [VOICE] wait frame=31300 volume=-46.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:06:23.225+08:00 I (1007992) mp_voice: [VOICE] wait frame=31400 volume=-46.0 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:06:26.430+08:00 I (1011192) mp_voice: [VOICE] wait frame=31500 volume=-46.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:06:29.623+08:00 I (1014392) mp_voice: [VOICE] wait frame=31600 volume=-46.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:06:32.749+08:00 I (1017592) mp_voice: [VOICE] wait frame=31700 volume=-45.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:06:36.038+08:00 I (1020792) mp_voice: [VOICE] wait frame=31800 volume=-45.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:06:39.163+08:00 I (1023992) mp_voice: [VOICE] wait frame=31900 volume=-45.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:06:42.357+08:00 I (1027192) mp_voice: [VOICE] wait frame=32000 volume=-43.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:06:45.630+08:00 I (1030392) mp_voice: [VOICE] wait frame=32100 volume=-44.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:06:48.807+08:00 I (1033592) mp_voice: [VOICE] wait frame=32200 volume=-44.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:06:51.974+08:00 I (1036792) mp_voice: [VOICE] wait frame=32300 volume=-44.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:06:55.246+08:00 I (1039992) mp_voice: [VOICE] wait frame=32400 volume=-45.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:06:58.379+08:00 I (1043192) mp_voice: [VOICE] wait frame=32500 volume=-44.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:07:01.600+08:00 I (1046392) mp_voice: [VOICE] wait frame=32600 volume=-45.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:07:04.840+08:00 I (1049592) mp_voice: [VOICE] wait frame=32700 volume=-44.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:07:08.001+08:00 I (1052792) mp_voice: [VOICE] wait frame=32800 volume=-45.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:07:11.246+08:00 I (1055992) mp_voice: [VOICE] wait frame=32900 volume=-44.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:07:14.379+08:00 I (1059192) mp_voice: [VOICE] wait frame=33000 volume=-43.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:07:17.635+08:00 I (1062392) mp_voice: [VOICE] wait frame=33100 volume=-43.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:07:20.770+08:00 I (1065592) mp_voice: [VOICE] wait frame=33200 volume=-43.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:07:23.963+08:00 I (1068792) mp_voice: [VOICE] wait frame=33300 volume=-43.6 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:07:27.205+08:00 I (1071992) mp_voice: [VOICE] wait frame=33400 volume=-41.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:07:30.417+08:00 I (1075192) mp_voice: [VOICE] wait frame=33500 volume=-41.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:07:33.618+08:00 I (1078392) mp_voice: [VOICE] wait frame=33600 volume=-43.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:07:36.788+08:00 I (1081592) mp_voice: [VOICE] wait frame=33700 volume=-44.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:07:39.974+08:00 I (1084792) mp_voice: [VOICE] wait frame=33800 volume=-43.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:07:43.159+08:00 I (1087992) mp_voice: [VOICE] wait frame=33900 volume=-44.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:07:46.401+08:00 I (1091192) mp_voice: [VOICE] wait frame=34000 volume=-42.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:07:49.587+08:00 I (1094392) mp_voice: [VOICE] wait frame=34100 volume=-42.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:07:52.839+08:00 I (1097592) mp_voice: [VOICE] wait frame=34200 volume=-43.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:07:56.040+08:00 I (1100792) mp_voice: [VOICE] wait frame=34300 volume=-44.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:07:59.189+08:00 I (1103992) mp_voice: [VOICE] wait frame=34400 volume=-42.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:08:02.349+08:00 I (1107192) mp_voice: [VOICE] wait frame=34500 volume=-43.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:08:05.630+08:00 I (1110392) mp_voice: [VOICE] wait frame=34600 volume=-43.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:08:08.802+08:00 I (1113592) mp_voice: [VOICE] wait frame=34700 volume=-44.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:08:11.983+08:00 I (1116792) mp_voice: [VOICE] wait frame=34800 volume=-44.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:08:15.173+08:00 I (1119992) mp_voice: [VOICE] wait frame=34900 volume=-44.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:08:18.390+08:00 I (1123192) mp_voice: [VOICE] wait frame=35000 volume=-42.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:08:21.567+08:00 I (1126392) mp_voice: [VOICE] wait frame=35100 volume=-44.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:08:24.756+08:00 I (1129592) mp_voice: [VOICE] wait frame=35200 volume=-43.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:08:28.011+08:00 I (1132792) mp_voice: [VOICE] wait frame=35300 volume=-44.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:08:31.197+08:00 I (1135992) mp_voice: [VOICE] wait frame=35400 volume=-43.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:08:34.372+08:00 I (1139192) mp_voice: [VOICE] wait frame=35500 volume=-43.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:08:37.549+08:00 I (1142392) mp_voice: [VOICE] wait frame=35600 volume=-44.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:08:40.762+08:00 I (1145592) mp_voice: [VOICE] wait frame=35700 volume=-44.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:08:43.962+08:00 I (1148792) mp_voice: [VOICE] wait frame=35800 volume=-41.9 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:08:47.223+08:00 I (1151992) mp_voice: [VOICE] wait frame=35900 volume=-43.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:08:50.395+08:00 I (1155192) mp_voice: [VOICE] wait frame=36000 volume=-44.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:08:53.579+08:00 I (1158392) mp_voice: [VOICE] wait frame=36100 volume=-44.1 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:08:56.834+08:00 I (1161592) mp_voice: [VOICE] wait frame=36200 volume=-38.4 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:08:59.983+08:00 I (1164792) mp_voice: [VOICE] wait frame=36300 volume=-43.3 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:09:03.164+08:00 I (1167992) mp_voice: [VOICE] wait frame=36400 volume=-41.5 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:09:06.360+08:00 I (1171192) mp_voice: [VOICE] wait frame=36500 volume=-43.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:09:09.560+08:00 I (1174392) mp_voice: [VOICE] wait frame=36600 volume=-43.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:09:12.838+08:00 I (1177592) mp_voice: [VOICE] wait frame=36700 volume=-42.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:09:16.027+08:00 I (1180792) mp_voice: [VOICE] wait frame=36800 volume=-43.8 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:09:19.233+08:00 I (1183992) mp_voice: [VOICE] wait frame=36900 volume=-40.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:09:22.427+08:00 I (1187192) mp_voice: [VOICE] wait frame=37000 volume=-44.4 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:09:25.600+08:00 I (1190392) mp_voice: [VOICE] wait frame=37100 volume=-43.4 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:09:28.784+08:00 I (1193592) mp_voice: [VOICE] wait frame=37200 volume=-43.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:09:32.006+08:00 I (1196792) mp_voice: [VOICE] wait frame=37300 volume=-43.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:09:35.186+08:00 I (1199992) mp_voice: [VOICE] wait frame=37400 volume=-41.1 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:09:38.390+08:00 I (1203192) mp_voice: [VOICE] wait frame=37500 volume=-44.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:09:41.605+08:00 I (1206392) mp_voice: [VOICE] wait frame=37600 volume=-47.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:09:44.782+08:00 I (1209592) mp_voice: [VOICE] wait frame=37700 volume=-48.9 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:09:48.007+08:00 I (1212792) mp_voice: [VOICE] wait frame=37800 volume=-45.7 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:09:51.159+08:00 I (1215992) mp_voice: [VOICE] wait frame=37900 volume=-47.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:09:54.376+08:00 I (1219192) mp_voice: [VOICE] wait frame=38000 volume=-47.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:09:57.591+08:00 I (1222392) mp_voice: [VOICE] wait frame=38100 volume=-48.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:10:00.825+08:00 I (1225592) mp_voice: [VOICE] wait frame=38200 volume=-46.7 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:10:03.991+08:00 I (1228792) mp_voice: [VOICE] wait frame=38300 volume=-42.8 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:10:07.143+08:00 I (1231992) mp_voice: [VOICE] wait frame=38400 volume=-44.2 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:10:10.349+08:00 I (1235192) mp_voice: [VOICE] wait frame=38500 volume=-45.4 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:10:13.604+08:00 I (1238392) mp_voice: [VOICE] wait frame=38600 volume=-48.2 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:10:16.799+08:00 I (1241592) mp_voice: [VOICE] wait frame=38700 volume=-47.6 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:10:19.989+08:00 I (1244792) mp_voice: [VOICE] wait frame=38800 volume=-47.7 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:10:23.159+08:00 I (1247992) mp_voice: [VOICE] wait frame=38900 volume=-46.8 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:10:26.405+08:00 I (1251192) mp_voice: [VOICE] wait frame=39000 volume=-47.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:10:29.592+08:00 I (1254392) mp_voice: [VOICE] wait frame=39100 volume=-47.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:10:32.777+08:00 I (1257592) mp_voice: [VOICE] wait frame=39200 volume=-47.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:10:35.966+08:00 I (1260792) mp_voice: [VOICE] wait frame=39300 volume=-48.4 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:10:39.155+08:00 I (1263992) mp_voice: [VOICE] wait frame=39400 volume=-47.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:10:42.349+08:00 I (1267192) mp_voice: [VOICE] wait frame=39500 volume=-49.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:10:45.564+08:00 I (1270392) mp_voice: [VOICE] wait frame=39600 volume=-49.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:10:48.838+08:00 I (1273592) mp_voice: [VOICE] wait frame=39700 volume=-48.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:10:51.988+08:00 I (1276792) mp_voice: [VOICE] wait frame=39800 volume=-46.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:10:55.168+08:00 I (1279992) mp_voice: [VOICE] wait frame=39900 volume=-49.0 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:10:58.359+08:00 I (1283192) mp_voice: [VOICE] wait frame=40000 volume=-44.0 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:11:01.643+08:00 I (1286392) mp_voice: [VOICE] wait frame=40100 volume=-49.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:11:04.810+08:00 I (1289592) mp_voice: [VOICE] wait frame=40200 volume=-49.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:11:07.992+08:00 I (1292792) mp_voice: [VOICE] wait frame=40300 volume=-46.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:11:11.165+08:00 I (1295992) mp_voice: [VOICE] wait frame=40400 volume=-49.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:11:14.441+08:00 I (1299192) mp_voice: [VOICE] wait frame=40500 volume=-49.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:11:17.632+08:00 I (1302392) mp_voice: [VOICE] wait frame=40600 volume=-47.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:11:20.757+08:00 I (1305592) mp_voice: [VOICE] wait frame=40700 volume=-49.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:11:24.026+08:00 I (1308792) mp_voice: [VOICE] wait frame=40800 volume=-46.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:11:27.192+08:00 I (1311992) mp_voice: [VOICE] wait frame=40900 volume=-48.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:11:30.350+08:00 I (1315192) mp_voice: [VOICE] wait frame=41000 volume=-48.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:11:33.625+08:00 I (1318392) mp_voice: [VOICE] wait frame=41100 volume=-49.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:11:36.792+08:00 I (1321592) mp_voice: [VOICE] wait frame=41200 volume=-47.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:11:40.004+08:00 I (1324792) mp_voice: [VOICE] wait frame=41300 volume=-48.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:11:43.204+08:00 I (1327992) mp_voice: [VOICE] wait frame=41400 volume=-48.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:11:46.422+08:00 I (1331192) mp_voice: [VOICE] wait frame=41500 volume=-46.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:11:49.570+08:00 I (1334392) mp_voice: [VOICE] wait frame=41600 volume=-47.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:11:52.759+08:00 I (1337592) mp_voice: [VOICE] wait frame=41700 volume=-49.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:11:56.037+08:00 I (1340792) mp_voice: [VOICE] wait frame=41800 volume=-47.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:11:59.240+08:00 I (1343992) mp_voice: [VOICE] wait frame=41900 volume=-47.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:12:02.424+08:00 I (1347192) mp_voice: [VOICE] wait frame=42000 volume=-47.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:12:05.624+08:00 I (1350392) mp_voice: [VOICE] wait frame=42100 volume=-47.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:12:08.806+08:00 I (1353592) mp_voice: [VOICE] wait frame=42200 volume=-47.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:12:11.976+08:00 I (1356792) mp_voice: [VOICE] wait frame=42300 volume=-50.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:12:15.147+08:00 I (1359992) mp_voice: [VOICE] wait frame=42400 volume=-48.7 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:12:18.413+08:00 I (1363192) mp_voice: [VOICE] wait frame=42500 volume=-49.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:12:21.603+08:00 I (1366392) mp_voice: [VOICE] wait frame=42600 volume=-48.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:12:24.764+08:00 I (1369592) mp_voice: [VOICE] wait frame=42700 volume=-49.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:12:27.947+08:00 I (1372792) mp_voice: [VOICE] wait frame=42800 volume=-48.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:12:31.223+08:00 I (1375992) mp_voice: [VOICE] wait frame=42900 volume=-46.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:12:34.358+08:00 I (1379192) mp_voice: [VOICE] wait frame=43000 volume=-47.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:12:37.624+08:00 I (1382392) mp_voice: [VOICE] wait frame=43100 volume=-46.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:12:40.762+08:00 I (1385592) mp_voice: [VOICE] wait frame=43200 volume=-47.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:12:43.969+08:00 I (1388792) mp_voice: [VOICE] wait frame=43300 volume=-43.5 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:12:47.198+08:00 I (1391992) mp_voice: [VOICE] wait frame=43400 volume=-49.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:12:50.357+08:00 I (1395192) mp_voice: [VOICE] wait frame=43500 volume=-49.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:12:53.598+08:00 I (1398392) mp_voice: [VOICE] wait frame=43600 volume=-46.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:12:56.790+08:00 I (1401592) mp_voice: [VOICE] wait frame=43700 volume=-46.7 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:12:59.985+08:00 I (1404792) mp_voice: [VOICE] wait frame=43800 volume=-48.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:13:03.236+08:00 I (1407992) mp_voice: [VOICE] wait frame=43900 volume=-48.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:13:06.408+08:00 I (1411192) mp_voice: [VOICE] wait frame=44000 volume=-46.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:13:09.603+08:00 I (1414392) mp_voice: [VOICE] wait frame=44100 volume=-48.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:13:12.790+08:00 I (1417592) mp_voice: [VOICE] wait frame=44200 volume=-47.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:13:15.990+08:00 I (1420792) mp_voice: [VOICE] wait frame=44300 volume=-41.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:13:19.186+08:00 I (1423992) mp_voice: [VOICE] wait frame=44400 volume=-47.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:13:22.357+08:00 I (1427192) mp_voice: [VOICE] wait frame=44500 volume=-48.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:13:25.557+08:00 I (1430392) mp_voice: [VOICE] wait frame=44600 volume=-48.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:13:28.822+08:00 I (1433592) mp_voice: [VOICE] wait frame=44700 volume=-48.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:13:31.985+08:00 I (1436792) mp_voice: [VOICE] wait frame=44800 volume=-47.9 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:13:35.169+08:00 I (1439992) mp_voice: [VOICE] wait frame=44900 volume=-48.1 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:13:38.374+08:00 I (1443192) mp_voice: [VOICE] wait frame=45000 volume=-40.3 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:13:41.562+08:00 I (1446392) mp_voice: [VOICE] wait frame=45100 volume=-45.2 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:13:44.801+08:00 I (1449592) mp_voice: [VOICE] wait frame=45200 volume=-48.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:13:47.951+08:00 I (1452792) mp_voice: [VOICE] wait frame=45300 volume=-48.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:13:51.179+08:00 I (1455992) mp_voice: [VOICE] wait frame=45400 volume=-47.5 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:13:54.346+08:00 I (1459192) mp_voice: [VOICE] wait frame=45500 volume=-48.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:13:57.552+08:00 I (1462392) mp_voice: [VOICE] wait frame=45600 volume=-46.5 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:14:00.755+08:00 I (1465592) mp_voice: [VOICE] wait frame=45700 volume=-46.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:14:03.987+08:00 I (1468792) mp_voice: [VOICE] wait frame=45800 volume=-47.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:14:07.196+08:00 I (1471992) mp_voice: [VOICE] wait frame=45900 volume=-49.3 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:14:10.374+08:00 I (1475192) mp_voice: [VOICE] wait frame=46000 volume=-49.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:14:13.547+08:00 I (1478392) mp_voice: [VOICE] wait frame=46100 volume=-49.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:14:16.827+08:00 I (1481592) mp_voice: [VOICE] wait frame=46200 volume=-49.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:14:19.989+08:00 I (1484792) mp_voice: [VOICE] wait frame=46300 volume=-50.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:14:23.214+08:00 I (1487992) mp_voice: [VOICE] wait frame=46400 volume=-45.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:14:26.346+08:00 I (1491192) mp_voice: [VOICE] wait frame=46500 volume=-49.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:14:29.579+08:00 I (1494392) mp_voice: [VOICE] wait frame=46600 volume=-48.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:14:32.793+08:00 I (1497592) mp_voice: [VOICE] wait frame=46700 volume=-45.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:14:35.960+08:00 I (1500792) mp_voice: [VOICE] wait frame=46800 volume=-46.9 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:14:39.228+08:00 I (1503992) mp_voice: [VOICE] wait frame=46900 volume=-43.6 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:14:42.394+08:00 I (1507192) mp_voice: [VOICE] wait frame=47000 volume=-46.2 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:14:45.579+08:00 I (1510392) mp_voice: [VOICE] wait frame=47100 volume=-43.6 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:14:48.745+08:00 I (1513592) mp_voice: [VOICE] wait frame=47200 volume=-42.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:14:51.951+08:00 I (1516792) mp_voice: [VOICE] wait frame=47300 volume=-47.8 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:14:55.234+08:00 I (1519992) mp_voice: [VOICE] wait frame=47400 volume=-45.4 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:14:58.394+08:00 I (1523192) mp_voice: [VOICE] wait frame=47500 volume=-48.0 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:15:01.554+08:00 I (1526392) mp_voice: [VOICE] wait frame=47600 volume=-47.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:15:04.806+08:00 I (1529592) mp_voice: [VOICE] wait frame=47700 volume=-49.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:15:08.034+08:00 I (1532792) mp_voice: [VOICE] wait frame=47800 volume=-49.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:15:11.194+08:00 I (1535992) mp_voice: [VOICE] wait frame=47900 volume=-47.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:15:14.439+08:00 I (1539192) mp_voice: [VOICE] wait frame=48000 volume=-47.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:15:17.622+08:00 I (1542392) mp_voice: [VOICE] wait frame=48100 volume=-46.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:15:20.816+08:00 I (1545592) mp_voice: [VOICE] wait frame=48200 volume=-47.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:15:24.024+08:00 I (1548792) mp_voice: [VOICE] wait frame=48300 volume=-49.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:15:27.241+08:00 I (1551992) mp_voice: [VOICE] wait frame=48400 volume=-47.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:15:30.341+08:00 I (1555192) mp_voice: [VOICE] wait frame=48500 volume=-46.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:15:33.555+08:00 I (1558392) mp_voice: [VOICE] wait frame=48600 volume=-42.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:15:36.848+08:00 I (1561592) mp_voice: [VOICE] wait frame=48700 volume=-48.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:15:40.033+08:00 I (1564792) mp_voice: [VOICE] wait frame=48800 volume=-46.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:15:43.222+08:00 I (1567992) mp_voice: [VOICE] wait frame=48900 volume=-47.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:15:46.378+08:00 I (1571192) mp_voice: [VOICE] wait frame=49000 volume=-46.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:15:49.633+08:00 I (1574392) mp_voice: [VOICE] wait frame=49100 volume=-43.0 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:15:52.795+08:00 I (1577592) mp_voice: [VOICE] wait frame=49200 volume=-45.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:15:56.030+08:00 I (1580792) mp_voice: [VOICE] wait frame=49300 volume=-48.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:15:59.184+08:00 I (1583992) mp_voice: [VOICE] wait frame=49400 volume=-46.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:16:02.378+08:00 I (1587192) mp_voice: [VOICE] wait frame=49500 volume=-43.4 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:16:05.550+08:00 I (1590392) mp_voice: [VOICE] wait frame=49600 volume=-48.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:16:08.802+08:00 I (1593592) mp_voice: [VOICE] wait frame=49700 volume=-45.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:16:12.044+08:00 I (1596792) mp_voice: [VOICE] wait frame=49800 volume=-39.2 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:16:15.219+08:00 I (1599992) mp_voice: [VOICE] wait frame=49900 volume=-44.7 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:16:18.440+08:00 I (1603192) mp_voice: [VOICE] wait frame=50000 volume=-44.8 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:16:21.622+08:00 I (1606392) mp_voice: [VOICE] wait frame=50100 volume=-44.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:16:24.822+08:00 I (1609592) mp_voice: [VOICE] wait frame=50200 volume=-38.0 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:16:27.965+08:00 I (1612792) mp_voice: [VOICE] wait frame=50300 volume=-45.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:16:31.188+08:00 I (1615992) mp_voice: [VOICE] wait frame=50400 volume=-28.0 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:16:34.444+08:00 I (1619192) mp_voice: [VOICE] wait frame=50500 volume=-41.4 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:16:37.582+08:00 I (1622392) mp_voice: [VOICE] wait frame=50600 volume=-41.4 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:16:40.786+08:00 I (1625592) mp_voice: [VOICE] wait frame=50700 volume=-37.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:16:44.022+08:00 I (1628792) mp_voice: [VOICE] wait frame=50800 volume=-45.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:16:47.154+08:00 I (1631992) mp_voice: [VOICE] wait frame=50900 volume=-43.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:16:50.387+08:00 I (1635192) mp_voice: [VOICE] wait frame=51000 volume=-44.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:16:53.544+08:00 I (1638392) mp_voice: [VOICE] wait frame=51100 volume=-42.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:16:56.778+08:00 I (1641592) mp_voice: [VOICE] wait frame=51200 volume=-46.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:17:00.052+08:00 I (1644792) mp_voice: [VOICE] wait frame=51300 volume=-44.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:17:03.217+08:00 I (1647992) mp_voice: [VOICE] wait frame=51400 volume=-46.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:17:06.367+08:00 I (1651192) mp_voice: [VOICE] wait frame=51500 volume=-45.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:17:09.644+08:00 I (1654392) mp_voice: [VOICE] wait frame=51600 volume=-45.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:17:12.775+08:00 I (1657592) mp_voice: [VOICE] wait frame=51700 volume=-46.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:17:16.043+08:00 I (1660792) mp_voice: [VOICE] wait frame=51800 volume=-48.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:17:19.160+08:00 I (1663992) mp_voice: [VOICE] wait frame=51900 volume=-47.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:17:22.393+08:00 I (1667192) mp_voice: [VOICE] wait frame=52000 volume=-47.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:17:25.554+08:00 I (1670392) mp_voice: [VOICE] wait frame=52100 volume=-47.1 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:17:28.837+08:00 I (1673592) mp_voice: [VOICE] wait frame=52200 volume=-46.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:17:31.963+08:00 I (1676792) mp_voice: [VOICE] wait frame=52300 volume=-48.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:17:35.243+08:00 I (1679992) mp_voice: [VOICE] wait frame=52400 volume=-49.0 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:17:38.430+08:00 I (1683192) mp_voice: [VOICE] wait frame=52500 volume=-49.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:17:41.648+08:00 I (1686392) mp_voice: [VOICE] wait frame=52600 volume=-49.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:17:44.763+08:00 I (1689592) mp_voice: [VOICE] wait frame=52700 volume=-46.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:17:47.971+08:00 I (1692792) mp_voice: [VOICE] wait frame=52800 volume=-44.4 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:17:51.152+08:00 I (1695992) mp_voice: [VOICE] wait frame=52900 volume=-46.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:17:54.366+08:00 I (1699192) mp_voice: [VOICE] wait frame=53000 volume=-48.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:17:57.575+08:00 I (1702392) mp_voice: [VOICE] wait frame=53100 volume=-47.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:18:00.836+08:00 I (1705592) mp_voice: [VOICE] wait frame=53200 volume=-49.5 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:18:03.999+08:00 I (1708792) mp_voice: [VOICE] wait frame=53300 volume=-47.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:18:07.157+08:00 I (1711992) mp_voice: [VOICE] wait frame=53400 volume=-44.0 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:18:10.348+08:00 I (1715192) mp_voice: [VOICE] wait frame=53500 volume=-45.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:18:13.592+08:00 I (1718392) mp_voice: [VOICE] wait frame=53600 volume=-48.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:18:16.780+08:00 I (1721592) mp_voice: [VOICE] wait frame=53700 volume=-47.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:18:20.034+08:00 I (1724792) mp_voice: [VOICE] wait frame=53800 volume=-47.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:18:23.149+08:00 I (1727992) mp_voice: [VOICE] wait frame=53900 volume=-45.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:18:26.364+08:00 I (1731192) mp_voice: [VOICE] wait frame=54000 volume=-45.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:18:29.575+08:00 I (1734392) mp_voice: [VOICE] wait frame=54100 volume=-49.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:18:32.842+08:00 I (1737592) mp_voice: [VOICE] wait frame=54200 volume=-49.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:18:36.036+08:00 I (1740792) mp_voice: [VOICE] wait frame=54300 volume=-48.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:18:39.147+08:00 I (1743992) mp_voice: [VOICE] wait frame=54400 volume=-47.6 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:18:42.431+08:00 I (1747192) mp_voice: [VOICE] wait frame=54500 volume=-48.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:18:45.548+08:00 I (1750392) mp_voice: [VOICE] wait frame=54600 volume=-45.5 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:18:48.793+08:00 I (1753592) mp_voice: [VOICE] wait frame=54700 volume=-43.9 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:18:52.029+08:00 I (1756792) mp_voice: [VOICE] wait frame=54800 volume=-46.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:18:55.176+08:00 I (1759992) mp_voice: [VOICE] wait frame=54900 volume=-47.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:18:58.351+08:00 I (1763192) mp_voice: [VOICE] wait frame=55000 volume=-46.0 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:19:01.631+08:00 I (1766392) mp_voice: [VOICE] wait frame=55100 volume=-45.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:19:04.764+08:00 I (1769592) mp_voice: [VOICE] wait frame=55200 volume=-44.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:19:08.042+08:00 I (1772792) mp_voice: [VOICE] wait frame=55300 volume=-38.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:19:11.223+08:00 I (1775992) mp_voice: [VOICE] wait frame=55400 volume=-45.2 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:19:14.411+08:00 I (1779192) mp_voice: [VOICE] wait frame=55500 volume=-44.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:19:17.556+08:00 I (1782392) mp_voice: [VOICE] wait frame=55600 volume=-45.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:19:20.761+08:00 I (1785592) mp_voice: [VOICE] wait frame=55700 volume=-43.2 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:19:24.028+08:00 I (1788792) mp_voice: [VOICE] wait frame=55800 volume=-45.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:19:27.190+08:00 I (1791992) mp_voice: [VOICE] wait frame=55900 volume=-44.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:19:30.390+08:00 I (1795192) mp_voice: [VOICE] wait frame=56000 volume=-45.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:19:33.641+08:00 I (1798392) mp_voice: [VOICE] wait frame=56100 volume=-46.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:19:36.794+08:00 I (1801592) mp_voice: [VOICE] wait frame=56200 volume=-46.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:19:39.945+08:00 I (1804792) mp_voice: [VOICE] wait frame=56300 volume=-45.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:19:43.218+08:00 I (1807992) mp_voice: [VOICE] wait frame=56400 volume=-45.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:19:46.388+08:00 I (1811192) mp_voice: [VOICE] wait frame=56500 volume=-44.1 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:19:49.597+08:00 I (1814392) mp_voice: [VOICE] wait frame=56600 volume=-46.1 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:19:52.769+08:00 I (1817592) mp_voice: [VOICE] wait frame=56700 volume=-49.0 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:19:55.946+08:00 I (1820792) mp_voice: [VOICE] wait frame=56800 volume=-36.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:19:59.230+08:00 I (1823992) mp_voice: [VOICE] wait frame=56900 volume=-47.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:20:02.397+08:00 I (1827192) mp_voice: [VOICE] wait frame=57000 volume=-42.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:20:05.612+08:00 I (1830392) mp_voice: [VOICE] wait frame=57100 volume=-49.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:20:08.746+08:00 I (1833592) mp_voice: [VOICE] wait frame=57200 volume=-48.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:20:12.001+08:00 I (1836792) mp_voice: [VOICE] wait frame=57300 volume=-43.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:20:15.150+08:00 I (1839992) mp_voice: [VOICE] wait frame=57400 volume=-48.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:20:18.352+08:00 I (1843192) mp_voice: [VOICE] wait frame=57500 volume=-47.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:20:21.555+08:00 I (1846392) mp_voice: [VOICE] wait frame=57600 volume=-49.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:20:24.747+08:00 I (1849592) mp_voice: [VOICE] wait frame=57700 volume=-48.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:20:27.941+08:00 I (1852792) mp_voice: [VOICE] wait frame=57800 volume=-49.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:20:31.230+08:00 I (1855992) mp_voice: [VOICE] wait frame=57900 volume=-46.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:20:34.426+08:00 I (1859192) mp_voice: [VOICE] wait frame=58000 volume=-46.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:20:37.582+08:00 I (1862392) mp_voice: [VOICE] wait frame=58100 volume=-48.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:20:40.775+08:00 I (1865592) mp_voice: [VOICE] wait frame=58200 volume=-45.2 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:20:44.025+08:00 I (1868792) mp_voice: [VOICE] wait frame=58300 volume=-46.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:20:47.165+08:00 I (1871992) mp_voice: [VOICE] wait frame=58400 volume=-32.3 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:20:50.428+08:00 I (1875192) mp_voice: [VOICE] wait frame=58500 volume=-50.3 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:20:53.579+08:00 I (1878392) mp_voice: [VOICE] wait frame=58600 volume=-48.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:20:56.790+08:00 I (1881592) mp_voice: [VOICE] wait frame=58700 volume=-47.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:20:59.968+08:00 I (1884792) mp_voice: [VOICE] wait frame=58800 volume=-49.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:21:03.147+08:00 I (1887992) mp_voice: [VOICE] wait frame=58900 volume=-48.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:21:06.389+08:00 I (1891192) mp_voice: [VOICE] wait frame=59000 volume=-49.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:21:09.572+08:00 I (1894392) mp_voice: [VOICE] wait frame=59100 volume=-47.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:21:12.824+08:00 I (1897592) mp_voice: [VOICE] wait frame=59200 volume=-46.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:21:16.019+08:00 I (1900792) mp_voice: [VOICE] wait frame=59300 volume=-47.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:21:19.169+08:00 I (1903992) mp_voice: [VOICE] wait frame=59400 volume=-47.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:21:22.412+08:00 I (1907192) mp_voice: [VOICE] wait frame=59500 volume=-46.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:21:25.599+08:00 I (1910392) mp_voice: [VOICE] wait frame=59600 volume=-46.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:21:28.767+08:00 I (1913592) mp_voice: [VOICE] wait frame=59700 volume=-48.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:21:31.998+08:00 I (1916792) mp_voice: [VOICE] wait frame=59800 volume=-48.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:21:35.179+08:00 I (1919992) mp_voice: [VOICE] wait frame=59900 volume=-47.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:21:38.431+08:00 I (1923192) mp_voice: [VOICE] wait frame=60000 volume=-47.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:21:41.611+08:00 I (1926392) mp_voice: [VOICE] wait frame=60100 volume=-47.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:21:44.821+08:00 I (1929592) mp_voice: [VOICE] wait frame=60200 volume=-43.0 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:21:47.969+08:00 I (1932792) mp_voice: [VOICE] wait frame=60300 volume=-47.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:21:51.223+08:00 I (1935992) mp_voice: [VOICE] wait frame=60400 volume=-46.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:21:54.389+08:00 I (1939192) mp_voice: [VOICE] wait frame=60500 volume=-46.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:21:57.566+08:00 I (1942392) mp_voice: [VOICE] wait frame=60600 volume=-47.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:22:00.785+08:00 I (1945592) mp_voice: [VOICE] wait frame=60700 volume=-45.3 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:22:03.975+08:00 I (1948792) mp_voice: [VOICE] wait frame=60800 volume=-47.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:22:07.153+08:00 I (1951992) mp_voice: [VOICE] wait frame=60900 volume=-46.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:22:10.362+08:00 I (1955192) mp_voice: [VOICE] wait frame=61000 volume=-48.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:22:13.590+08:00 I (1958392) mp_voice: [VOICE] wait frame=61100 volume=-46.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:22:16.749+08:00 I (1961592) mp_voice: [VOICE] wait frame=61200 volume=-46.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:22:19.965+08:00 I (1964792) mp_voice: [VOICE] wait frame=61300 volume=-43.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:22:23.189+08:00 I (1967992) mp_voice: [VOICE] wait frame=61400 volume=-48.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:22:26.436+08:00 I (1971192) mp_voice: [VOICE] wait frame=61500 volume=-49.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:22:29.555+08:00 I (1974392) mp_voice: [VOICE] wait frame=61600 volume=-46.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:22:32.761+08:00 I (1977592) mp_voice: [VOICE] wait frame=61700 volume=-46.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:22:35.955+08:00 I (1980792) mp_voice: [VOICE] wait frame=61800 volume=-48.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:22:39.228+08:00 I (1983992) mp_voice: [VOICE] wait frame=61900 volume=-48.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:22:42.442+08:00 I (1987192) mp_voice: [VOICE] wait frame=62000 volume=-47.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:22:45.609+08:00 I (1990392) mp_voice: [VOICE] wait frame=62100 volume=-49.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:22:48.833+08:00 I (1993592) mp_voice: [VOICE] wait frame=62200 volume=-47.8 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:22:51.972+08:00 I (1996792) mp_voice: [VOICE] wait frame=62300 volume=-49.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:22:55.218+08:00 I (1999992) mp_voice: [VOICE] wait frame=62400 volume=-46.7 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:22:58.352+08:00 I (2003192) mp_voice: [VOICE] wait frame=62500 volume=-47.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:23:01.605+08:00 I (2006392) mp_voice: [VOICE] wait frame=62600 volume=-47.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:23:04.793+08:00 I (2009592) mp_voice: [VOICE] wait frame=62700 volume=-47.9 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:23:07.959+08:00 I (2012792) mp_voice: [VOICE] wait frame=62800 volume=-47.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:23:11.205+08:00 I (2015992) mp_voice: [VOICE] wait frame=62900 volume=-45.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:23:14.416+08:00 I (2019192) mp_voice: [VOICE] wait frame=63000 volume=-47.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:23:17.606+08:00 I (2022392) mp_voice: [VOICE] wait frame=63100 volume=-46.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:23:20.836+08:00 I (2025592) mp_voice: [VOICE] wait frame=63200 volume=-47.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:23:23.952+08:00 I (2028792) mp_voice: [VOICE] wait frame=63300 volume=-47.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:23:27.229+08:00 I (2031992) mp_voice: [VOICE] wait frame=63400 volume=-48.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:23:30.343+08:00 I (2035192) mp_voice: [VOICE] wait frame=63500 volume=-47.7 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:23:33.603+08:00 I (2038392) mp_voice: [VOICE] wait frame=63600 volume=-41.3 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:23:36.826+08:00 I (2041592) mp_voice: [VOICE] wait frame=63700 volume=-49.2 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:23:40.042+08:00 I (2044792) mp_voice: [VOICE] wait frame=63800 volume=-47.4 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:23:43.155+08:00 I (2047992) mp_voice: [VOICE] wait frame=63900 volume=-45.9 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:23:46.379+08:00 I (2051192) mp_voice: [VOICE] wait frame=64000 volume=-49.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:23:49.604+08:00 I (2054392) mp_voice: [VOICE] wait frame=64100 volume=-47.1 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:23:52.808+08:00 I (2057592) mp_voice: [VOICE] wait frame=64200 volume=-47.6 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:23:56.041+08:00 I (2060792) mp_voice: [VOICE] wait frame=64300 volume=-48.5 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:23:59.156+08:00 I (2063992) mp_voice: [VOICE] wait frame=64400 volume=-49.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:24:02.367+08:00 I (2067192) mp_voice: [VOICE] wait frame=64500 volume=-50.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:24:05.594+08:00 I (2070392) mp_voice: [VOICE] wait frame=64600 volume=-47.2 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:24:08.750+08:00 I (2073592) mp_voice: [VOICE] wait frame=64700 volume=-48.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:24:11.999+08:00 I (2076792) mp_voice: [VOICE] wait frame=64800 volume=-44.4 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:24:15.196+08:00 I (2079992) mp_voice: [VOICE] wait frame=64900 volume=-46.3 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:24:18.424+08:00 I (2083192) mp_voice: [VOICE] wait frame=65000 volume=-47.2 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:24:21.572+08:00 I (2086392) mp_voice: [VOICE] wait frame=65100 volume=-46.7 vad=1 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:24:24.782+08:00 I (2089592) mp_voice: [VOICE] wait frame=65200 volume=-49.8 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:24:27.981+08:00 I (2092792) mp_voice: [VOICE] wait frame=65300 volume=-47.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:24:31.196+08:00 I (2095992) mp_voice: [VOICE] wait frame=65400 volume=-47.3 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+2026-12-29T23:24:34.367+08:00 I (2099192) mp_voice: [VOICE] wait frame=65500 volume=-46.0 vad=0 wake_state=0 int_free=108495 int_largest=31744 psram_free=201052 psram_largest=108544
+# capture_end=2026-12-29T23:24:34.804+08:00 found_stop=false

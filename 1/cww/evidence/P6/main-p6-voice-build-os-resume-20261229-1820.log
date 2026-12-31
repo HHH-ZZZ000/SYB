@@ -1,0 +1,61 @@
+﻿python.exe : Activating ESP-IDF 5.4
+所在位置 D:\SYB\1\cww\memory_pendant\tools\idf-local.ps1:34 字符: 15
++ ... dfExports = & "$projectRoot\.venv\Scripts\python.exe" "$env:IDF_PATH\ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Activating ESP-IDF 5.4:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Setting IDF_PATH to 'D:\AI\espressif\esp-idf-v5.4.4'.
+* Checking python version ... 3.12.15
+* Checking python dependencies ... OK
+* Deactivating the current ESP-IDF environment (if any) ... OK
+* Establishing a new ESP-IDF environment ... OK
+* Identifying shell ... powershell.exe
+* Detecting outdated tools in system ... OK - no outdated tools found
+
+Done! You can now compile ESP-IDF projects.
+Go to the project directory and run:
+
+  idf.py build
+
+ninja: Entering directory `D:\SYB\1\cww\memory_pendant\build'
+[1/4] C:\WINDOWS\system32\cmd.exe /C "cd /D D:\SYB\1\cww\memory_pendant\build\esp-idf\esptool_py && D:\SYB\1\cww\memory_pendant\.venv\Scripts\python.exe D:/AI/espressif/esp-idf-v5.4.4/components/partition_table/check_sizes.py --offset 0x8000 partition --type app D:/SYB/1/cww/memory_pendant/build/partition_table/partition-table.bin D:/SYB/1/cww/memory_pendant/build/memory_pendant.bin"
+memory_pendant.bin binary size 0x2c7130 bytes. Smallest app partition is 0x2d6000 bytes. 0xeed0 bytes (2%) free.
+
+Warning: The smallest app partition is nearly full (2% free space left)!
+
+[2/4] Performing build step for 'bootloader'
+[1/18] Building C object esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_wdt.c.obj
+[2/18] Building C object esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32s3/chip_info.c.obj
+[3/18] Building C object esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/secure_boot.c.obj
+[4/18] Linking C static library esp-idf\esp_rom\libesp_rom.a
+[5/18] Linking C static library esp-idf\esp_common\libesp_common.a
+[6/18] Linking C static library esp-idf\esp_hw_support\libesp_hw_support.a
+[7/18] Linking C static library esp-idf\esp_system\libesp_system.a
+[8/18] Linking C static library esp-idf\efuse\libefuse.a
+[9/18] Linking C static library esp-idf\bootloader_support\libbootloader_support.a
+[10/18] Linking C static library esp-idf\esp_bootloader_format\libesp_bootloader_format.a
+[11/18] Linking C static library esp-idf\spi_flash\libspi_flash.a
+[12/18] Linking C static library esp-idf\hal\libhal.a
+[13/18] Linking C static library esp-idf\soc\libsoc.a
+[14/18] Linking C static library esp-idf\xtensa\libxtensa.a
+[15/18] Linking C static library esp-idf\main\libmain.a
+[16/18] Linking C executable bootloader.elf
+[17/18] Generating binary image from built executable
+esptool.py v4.14.0
+
+Creating esp32s3 image...
+
+Merged 2 ELF sections
+
+Successfully created esp32s3 image.
+
+Generated D:/SYB/1/cww/memory_pendant/build/bootloader/bootloader.bin
+[18/18] C:\WINDOWS\system32\cmd.exe /C "cd /D D:\SYB\1\cww\memory_pendant\build\bootloader\esp-idf\esptool_py && D:\SYB\1\cww\memory_pendant\.venv\Scripts\python.exe D:/AI/espressif/esp-idf-v5.4.4/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 D:/SYB/1/cww/memory_pendant/build/bootloader/bootloader.bin"
+
+Bootloader binary size 0x51d0 bytes. 0x2e30 bytes (36%) free.
+
+
+[3/4] No install step for 'bootloader'
+[4/4] Completed 'bootloader'
+exit=0

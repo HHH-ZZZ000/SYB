@@ -1,0 +1,81 @@
+{
+  "result": "PASS",
+  "trigger": "serial test key 't' (source=test); all stages executed on real hardware",
+  "flows_requested": 1,
+  "flows_completed": 1,
+  "flows_passed": 1,
+  "flows_failed": 0,
+  "head_memory_idle": [
+    107615,
+    31744,
+    59359,
+    201052,
+    108544,
+    201048
+  ],
+  "tail_memory_idle": null,
+  "log": "D:\\SYB\\1\\cww\\evidence\\P8\\final-formal-flow.log",
+  "flows": [
+    {
+      "flow": 1,
+      "started": "2026-12-29T22:48:39.097+08:00",
+      "capture": {
+        "result": "ESP_OK",
+        "session": 1,
+        "capture_id": 1,
+        "elapsed_us": 71239
+      },
+      "record": {
+        "result": "ESP_OK",
+        "session": 1,
+        "samples": 160000,
+        "bytes": 320000,
+        "wall_us": 9900948,
+        "read_errors": 0
+      },
+      "infer": {
+        "result": "ESP_OK",
+        "label": "cat",
+        "confidence": 0.946597,
+        "elapsed_us": 3147160
+      },
+      "save": {
+        "result": "ESP_OK",
+        "session": 1,
+        "record_index": 25,
+        "elapsed_us": 1687053
+      },
+      "stages": {
+        "COMMAND": {
+          "elapsed_us": 1388,
+          "result": "ESP_OK"
+        },
+        "CAPTURE": {
+          "elapsed_us": 348010,
+          "result": "ESP_OK"
+        },
+        "RECORD": {
+          "elapsed_us": 10650878,
+          "result": "ESP_OK"
+        },
+        "INFER": {
+          "elapsed_us": 3150401,
+          "result": "ESP_OK"
+        },
+        "SAVE": {
+          "elapsed_us": 1694363,
+          "result": "ESP_OK"
+        },
+        "FEEDBACK": {
+          "elapsed_us": 862,
+          "result": "ESP_OK"
+        }
+      },
+      "errors": [],
+      "completed": true,
+      "result": "PASS",
+      "finished": "2026-12-29T22:48:56.141+08:00",
+      "tail_memory": null
+    }
+  ]
+}

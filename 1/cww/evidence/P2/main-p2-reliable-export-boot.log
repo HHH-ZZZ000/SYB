@@ -1,0 +1,124 @@
+# capture_start=2026-12-29T00:06:04.740+08:00 port=COM3 baud=115200
+2026-12-29T00:06:05.146+08:00 # serial_reopened_after_reset=true
+2026-12-29T00:06:05.148+08:00 ESP-ROM:esp32s3-20210327
+2026-12-29T00:06:05.148+08:00 Build:Mar 27 2021
+2026-12-29T00:06:05.149+08:00 rst:0x15 (USB_UART_CHIP_RESET),boot:0x2a (SPI_FAST_FLASH_BOOT)
+2026-12-29T00:06:05.149+08:00 Saved PC:0x42009fdb
+2026-12-29T00:06:05.151+08:00 SPIWP:0xee
+2026-12-29T00:06:05.151+08:00 mode:DIO, clock div:1
+2026-12-29T00:06:05.153+08:00 load:0x3fce2820,len:0x15a0
+2026-12-29T00:06:05.156+08:00 load:0x403c8700,len:0x4
+2026-12-29T00:06:05.157+08:00 load:0x403c8704,len:0xce4
+2026-12-29T00:06:05.157+08:00 load:0x403cb700,len:0x2ee0
+2026-12-29T00:06:05.167+08:00 entry 0x403c8924
+2026-12-29T00:06:05.174+08:00 I (26) boot: ESP-IDF v5.4.4 2nd stage bootloader
+2026-12-29T00:06:05.174+08:00 I (27) boot: compile time Dec 28 2026 23:29:31
+2026-12-29T00:06:05.174+08:00 I (27) boot: Multicore bootloader
+2026-12-29T00:06:05.174+08:00 I (27) boot: chip revision: v0.2
+2026-12-29T00:06:05.174+08:00 I (27) boot: efuse block revision: v1.3
+2026-12-29T00:06:05.174+08:00 I (27) boot.esp32s3: Boot SPI Speed : 80MHz
+2026-12-29T00:06:05.174+08:00 I (28) boot.esp32s3: SPI Mode       : DIO
+2026-12-29T00:06:05.174+08:00 I (28) boot.esp32s3: SPI Flash Size : 8MB
+2026-12-29T00:06:05.174+08:00 I (28) boot: Enabling RNG early entropy source...
+2026-12-29T00:06:05.174+08:00 I (28) boot: Partition Table:
+2026-12-29T00:06:05.174+08:00 I (28) boot: ## Label            Usage          Type ST Offset   Length
+2026-12-29T00:06:05.177+08:00 I (29) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+2026-12-29T00:06:05.177+08:00 I (29) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+2026-12-29T00:06:05.178+08:00 I (29) boot:  2 factory          factory app      00 00 00010000 00271000
+2026-12-29T00:06:05.178+08:00 I (30) boot:  3 model            Unknown data     01 82 00281000 0050c000
+2026-12-29T00:06:05.179+08:00 I (30) boot: End of partition table
+2026-12-29T00:06:05.179+08:00 I (30) esp_image: segment 0: paddr=00010020 vaddr=3c080020 size=19a54h (105044) map
+2026-12-29T00:06:05.198+08:00 I (49) esp_image: segment 1: paddr=00029a7c vaddr=3fc98c00 size=05de0h ( 24032) load
+2026-12-29T00:06:05.201+08:00 I (55) esp_image: segment 2: paddr=0002f864 vaddr=40374000 size=007b4h (  1972) load
+2026-12-29T00:06:05.203+08:00 I (56) esp_image: segment 3: paddr=00030020 vaddr=42000020 size=7ac48h (502856) map
+2026-12-29T00:06:05.290+08:00 I (145) esp_image: segment 4: paddr=000aac70 vaddr=403747b4 size=14394h ( 82836) load
+2026-12-29T00:06:05.310+08:00 I (163) esp_image: segment 5: paddr=000bf00c vaddr=50000000 size=0001ch (    28) load
+2026-12-29T00:06:05.318+08:00 I (172) boot: Loaded app from partition at offset 0x10000
+2026-12-29T00:06:05.318+08:00 I (172) boot: Disabling RNG early entropy source...
+2026-12-29T00:06:05.320+08:00 I (173) octal_psram: vendor id    : 0x0d (AP)
+2026-12-29T00:06:05.320+08:00 I (173) octal_psram: dev id       : 0x02 (generation 3)
+2026-12-29T00:06:05.320+08:00 I (173) octal_psram: density      : 0x03 (64 Mbit)
+2026-12-29T00:06:05.321+08:00 I (173) octal_psram: good-die     : 0x01 (Pass)
+2026-12-29T00:06:05.321+08:00 I (174) octal_psram: Latency      : 0x01 (Fixed)
+2026-12-29T00:06:05.321+08:00 I (174) octal_psram: VCC          : 0x01 (3V)
+2026-12-29T00:06:05.322+08:00 I (174) octal_psram: SRF          : 0x01 (Fast Refresh)
+2026-12-29T00:06:05.322+08:00 I (174) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+2026-12-29T00:06:05.323+08:00 I (175) octal_psram: BurstLen     : 0x01 (32 Byte)
+2026-12-29T00:06:05.323+08:00 I (175) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+2026-12-29T00:06:05.323+08:00 I (175) octal_psram: DriveStrength: 0x00 (1/1)
+2026-12-29T00:06:05.323+08:00 I (176) MSPI Timing: PSRAM timing tuning index: 4
+2026-12-29T00:06:05.323+08:00 I (176) esp_psram: Found 8MB PSRAM device
+2026-12-29T00:06:05.323+08:00 I (176) esp_psram: Speed: 80MHz
+2026-12-29T00:06:05.323+08:00 I (177) cpu_start: Multicore app
+2026-12-29T00:06:05.750+08:00 I (603) esp_psram: SPI SRAM memory test OK
+2026-12-29T00:06:05.759+08:00 I (612) cpu_start: Pro cpu start user code
+2026-12-29T00:06:05.759+08:00 I (612) cpu_start: cpu freq: 240000000 Hz
+2026-12-29T00:06:05.759+08:00 I (612) app_init: Application information:
+2026-12-29T00:06:05.760+08:00 I (612) app_init: Project name:     memory_pendant
+2026-12-29T00:06:05.760+08:00 I (612) app_init: App version:      aae4073-dirty
+2026-12-29T00:06:05.760+08:00 I (612) app_init: Compile time:     Dec 28 2026 23:56:53
+2026-12-29T00:06:05.760+08:00 I (612) app_init: ELF file SHA256:  48df4e851...
+2026-12-29T00:06:05.762+08:00 I (613) app_init: ESP-IDF:          v5.4.4
+2026-12-29T00:06:05.762+08:00 I (613) efuse_init: Min chip rev:     v0.0
+2026-12-29T00:06:05.762+08:00 I (613) efuse_init: Max chip rev:     v0.99 
+2026-12-29T00:06:05.762+08:00 I (613) efuse_init: Chip rev:         v0.2
+2026-12-29T00:06:05.762+08:00 I (613) heap_init: Initializing. RAM available for dynamic allocation:
+2026-12-29T00:06:05.764+08:00 I (613) heap_init: At 3FCB0058 len 000396B8 (229 KiB): RAM
+2026-12-29T00:06:05.764+08:00 I (614) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+2026-12-29T00:06:05.764+08:00 I (614) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+2026-12-29T00:06:05.765+08:00 I (614) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+2026-12-29T00:06:05.765+08:00 I (614) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator
+2026-12-29T00:06:05.765+08:00 I (615) spi_flash: detected chip: generic
+2026-12-29T00:06:05.766+08:00 I (615) spi_flash: flash io: dio
+2026-12-29T00:06:05.766+08:00 I (616) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+2026-12-29T00:06:05.766+08:00 I (616) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+2026-12-29T00:06:05.767+08:00 I (617) main_task: Started on CPU0
+2026-12-29T00:06:05.773+08:00 I (627) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+2026-12-29T00:06:05.773+08:00 I (627) main_task: Calling app_main()
+2026-12-29T00:06:05.775+08:00 I (627) memory_pendant: [BOOT] project=memory_pendant stage=P2 idf=v5.4.4
+2026-12-29T00:06:05.777+08:00 I (627) mp_observe: [MEM] stage=BOOT session=0 internal_free=269499 internal_largest=172032 internal_min_free=269499 psram_free=8386188 psram_largest=8257536 psram_min_free=8386188
+2026-12-29T00:06:05.778+08:00 I (627) LVGL: Starting LVGL task
+2026-12-29T00:06:05.900+08:00 I (757) ESP32-S3-EYE: Display initialized with resolution 240x240
+2026-12-29T00:06:05.904+08:00 I (757) ESP32-S3-EYE: Setting LCD backlight: 100%
+2026-12-29T00:06:05.910+08:00 I (757) mp_camera: [CAMERA] owner_task=ready single_driver_writer=true
+2026-12-29T00:06:05.936+08:00 I (787) s3 ll_cam: DMA Channel=1
+2026-12-29T00:06:05.936+08:00 I (787) cam_hal: cam init ok
+2026-12-29T00:06:05.936+08:00 I (787) sccb-ng: pin_sda 4 pin_scl 5
+2026-12-29T00:06:05.938+08:00 I (787) sccb-ng: sccb_i2c_port=1
+2026-12-29T00:06:05.942+08:00 I (797) camera: Camera PID=0x26 VER=0x42 MIDL=0x7f MIDH=0xa2
+2026-12-29T00:06:05.942+08:00 I (797) camera: Detected OV2640 camera
+2026-12-29T00:06:05.944+08:00 I (797) camera: Detected camera at address=0x30
+2026-12-29T00:06:06.012+08:00 I (867) cam_hal: PSRAM DMA mode disabled
+2026-12-29T00:06:06.013+08:00 I (867) s3 ll_cam: node_size: 3840, nodes_per_line: 1, lines_per_node: 8
+2026-12-29T00:06:06.014+08:00 I (867) s3 ll_cam: dma_half_buffer_min:  3840, dma_half_buffer: 11520, lines_per_half_buffer: 24, dma_buffer_size: 23040
+2026-12-29T00:06:06.014+08:00 I (867) cam_hal: buffer_size: 23040, half_buffer_size: 11520, node_buffer_size: 3840, node_cnt: 6, total_cnt: 10
+2026-12-29T00:06:06.014+08:00 I (867) cam_hal: Allocating 115200 Byte frame buffer in PSRAM
+2026-12-29T00:06:06.016+08:00 I (867) cam_hal: Allocating 115200 Byte frame buffer in PSRAM
+2026-12-29T00:06:06.016+08:00 I (867) cam_hal: cam config ok
+2026-12-29T00:06:06.016+08:00 I (867) ov2640: Set PLL: clk_2x: 1, clk_div: 3, pclk_auto: 1, pclk_div: 8
+2026-12-29T00:06:06.077+08:00 I (927) s3 ll_cam: DMA Channel=1
+2026-12-29T00:06:06.077+08:00 I (927) cam_hal: cam init ok
+2026-12-29T00:06:06.077+08:00 I (927) sccb-ng: pin_sda 4 pin_scl 5
+2026-12-29T00:06:06.078+08:00 I (927) sccb-ng: sccb_i2c_port=1
+2026-12-29T00:06:06.082+08:00 I (937) camera: Camera PID=0x26 VER=0x42 MIDL=0x7f MIDH=0xa2
+2026-12-29T00:06:06.082+08:00 I (937) camera: Detected OV2640 camera
+2026-12-29T00:06:06.083+08:00 I (937) camera: Detected camera at address=0x30
+2026-12-29T00:06:06.151+08:00 I (1007) cam_hal: PSRAM DMA mode enabled
+2026-12-29T00:06:06.151+08:00 I (1007) s3 ll_cam: node_size: 3840, nodes_per_line: 1, lines_per_node: 8
+2026-12-29T00:06:06.153+08:00 I (1007) s3 ll_cam: dma_half_buffer_min:  3840, dma_half_buffer: 11520, lines_per_half_buffer: 24, dma_buffer_size: 115200
+2026-12-29T00:06:06.153+08:00 I (1007) cam_hal: buffer_size: 115200, half_buffer_size: 11520, node_buffer_size: 3840, node_cnt: 30, total_cnt: 11
+2026-12-29T00:06:06.155+08:00 I (1007) cam_hal: Allocating 126736 Byte frame buffer in PSRAM
+2026-12-29T00:06:06.155+08:00 I (1007) cam_hal: Frame[0]: Offset: 16, Addr: 0x3C0D9E90
+2026-12-29T00:06:06.155+08:00 I (1007) cam_hal: Allocating 126736 Byte frame buffer in PSRAM
+2026-12-29T00:06:06.156+08:00 I (1007) cam_hal: Frame[1]: Offset: 16, Addr: 0x3C0F8DC0
+2026-12-29T00:06:06.156+08:00 I (1007) cam_hal: cam config ok
+2026-12-29T00:06:06.156+08:00 I (1007) ov2640: Set PLL: clk_2x: 1, clk_div: 3, pclk_auto: 1, pclk_div: 8
+2026-12-29T00:06:06.218+08:00 I (1067) mp_camera: [CAMERA] sensor_pid=0x26 vflip=1 hmirror=0
+2026-12-29T00:06:06.218+08:00 I (1067) mp_camera: [CAMERA] init=ESP_OK width=240 height=240 format=RGB565 byte_order=big-endian fb_count=2 fb_location=PSRAM grab=LATEST
+2026-12-29T00:06:06.220+08:00 I (1077) mp_controller: [BOOT] controller=ready single_writer=true
+2026-12-29T00:06:06.223+08:00 I (1077) mp_observe: [MEM] stage=IDLE session=0 internal_free=219979 internal_largest=122880 internal_min_free=203939 psram_free=7897968 psram_largest=7864320 psram_min_free=7897968
+2026-12-29T00:06:06.225+08:00 I (1077) gpio: GPIO[0]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+2026-12-29T00:06:06.227+08:00 I (1077) button: IoT Button Version: 4.2.3
+2026-12-29T00:06:06.229+08:00 I (1077) memory_pendant: [BOOT] p2_ready=true display=ESP_OK camera_task=ESP_OK camera_ready=1 button=ESP_OK export_transport=ESP_OK capture=REAL_RGB565 record_infer_save=TEST_STUB sd_artifacts=false
+2026-12-29T00:06:06.229+08:00 I (1087) main_task: Returned from app_main()
+# capture_end=2026-12-29T00:06:06.753+08:00 found_stop=true

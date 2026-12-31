@@ -1,0 +1,6 @@
+D:\SYB\1\cww\memory_pendant\build\memory_pendant.bin size=199120 sha256=7832fc6529907cf233b90486cb2371e7bd50be5b337f0252db3063fbc496dcfa
+D:\SYB\1\cww\memory_pendant\build\memory_pendant.elf size=3839540 sha256=2851a812f1dbe10de3bdda71675229deb4012713c337a2feac3b305677da14c1
+D:\SYB\1\cww\memory_pendant\build\bootloader\bootloader.bin size=20928 sha256=7f209cade24ffbb71415d07cb6c9cfdfcce3bc899e5263c50dbffd4734b86893
+D:\SYB\1\cww\memory_pendant\build\partition_table\partition-table.bin size=3072 sha256=4aadc3756e3f2631930c26af47a57c467db1ee89c25530a4c3743498d6c7cfd2
+D:\SYB\1\cww\memory_pendant\build\srmodels\srmodels.bin size=3260554 sha256=d22a1e06114f9115c2355e9835603bcda59ab46231de39f0f900062187a59e73
+D:\SYB\1\cww\memory_pendant\main\models\s3\catdog_mobilenet_v2.espdl size=2372224 sha256=a6a75a1c76a976015bffff6b2fc7a1a2db825c255b29accdb6c2944e9a64f24f

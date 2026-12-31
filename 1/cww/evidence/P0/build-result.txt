@@ -1,0 +1,13 @@
+stage=P0
+result=success
+build_command=idf-local.ps1 -NinjaJobs 2 -NinjaBuildDir D:\SYB\1\cww\memory_pendant\build
+exit_code=0
+app_main_stage=P0
+app_bin_bytes=199120
+app_bin_hex=0x309d0
+app_partition_hex=0x271000
+app_free_hex=0x240630
+app_free_percent_reported_by_check_sizes=92
+bootloader_bin_bytes=20928
+srmodels_bin_bytes=3260554
+note=Initial ccache/default-Ninja and no-ccache/default-Ninja attempts stalled; original logs retained separately. Direct two-job Ninja completed successfully. No hardware flash or run has occurred.

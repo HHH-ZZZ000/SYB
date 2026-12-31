@@ -1,0 +1,700 @@
+{
+  "result": "PASS",
+  "trigger": "serial test key 't' (source=test); all stages executed on real hardware",
+  "flows_requested": 10,
+  "flows_completed": 10,
+  "flows_passed": 10,
+  "flows_failed": 0,
+  "head_memory_idle": [
+    107655,
+    31744,
+    59419,
+    201052,
+    108544,
+    201048
+  ],
+  "tail_memory_idle": [
+    107679,
+    31744,
+    59419,
+    198120,
+    108544,
+    192996
+  ],
+  "log": "D:\\SYB\\1\\cww\\evidence\\P7\\stress-10flows-20261229-2100.log",
+  "flows": [
+    {
+      "flow": 1,
+      "started": "2026-12-29T15:59:32.354+08:00",
+      "capture": {
+        "result": "ESP_OK",
+        "session": 1,
+        "capture_id": 1,
+        "elapsed_us": 81042
+      },
+      "record": {
+        "result": "ESP_OK",
+        "session": 1,
+        "samples": 160000,
+        "bytes": 320000,
+        "wall_us": 9896773,
+        "read_errors": 0
+      },
+      "infer": {
+        "result": "ESP_OK",
+        "label": "cat",
+        "confidence": 0.949669,
+        "elapsed_us": 3146831
+      },
+      "save": {
+        "result": "ESP_OK",
+        "session": 1,
+        "record_index": 10,
+        "elapsed_us": 1547147
+      },
+      "stages": {
+        "COMMAND": {
+          "elapsed_us": 1288,
+          "result": "ESP_OK"
+        },
+        "CAPTURE": {
+          "elapsed_us": 359612,
+          "result": "ESP_OK"
+        },
+        "RECORD": {
+          "elapsed_us": 10628761,
+          "result": "ESP_OK"
+        },
+        "INFER": {
+          "elapsed_us": 3149961,
+          "result": "ESP_OK"
+        },
+        "SAVE": {
+          "elapsed_us": 1554699,
+          "result": "ESP_OK"
+        },
+        "FEEDBACK": {
+          "elapsed_us": 930,
+          "result": "ESP_OK"
+        }
+      },
+      "errors": [],
+      "completed": true,
+      "result": "PASS",
+      "finished": "2026-12-29T15:59:49.225+08:00",
+      "tail_memory": null
+    },
+    {
+      "flow": 2,
+      "started": "2026-12-29T15:59:51.226+08:00",
+      "capture": {
+        "result": "ESP_OK",
+        "session": 2,
+        "capture_id": 2,
+        "elapsed_us": 88316
+      },
+      "record": {
+        "result": "ESP_OK",
+        "session": 2,
+        "samples": 160000,
+        "bytes": 320000,
+        "wall_us": 9894150,
+        "read_errors": 0
+      },
+      "infer": {
+        "result": "ESP_OK",
+        "label": "cat",
+        "confidence": 0.977023,
+        "elapsed_us": 3142014
+      },
+      "save": {
+        "result": "ESP_OK",
+        "session": 2,
+        "record_index": 11,
+        "elapsed_us": 1558911
+      },
+      "stages": {
+        "COMMAND": {
+          "elapsed_us": 1009,
+          "result": "ESP_OK"
+        },
+        "CAPTURE": {
+          "elapsed_us": 365645,
+          "result": "ESP_OK"
+        },
+        "RECORD": {
+          "elapsed_us": 10622305,
+          "result": "ESP_OK"
+        },
+        "INFER": {
+          "elapsed_us": 3145125,
+          "result": "ESP_OK"
+        },
+        "SAVE": {
+          "elapsed_us": 1566436,
+          "result": "ESP_OK"
+        },
+        "FEEDBACK": {
+          "elapsed_us": 850,
+          "result": "ESP_OK"
+        }
+      },
+      "errors": [],
+      "completed": true,
+      "result": "PASS",
+      "finished": "2026-12-29T16:00:08.146+08:00",
+      "tail_memory": [
+        107923,
+        31744,
+        59419,
+        198120,
+        108544,
+        194036
+      ]
+    },
+    {
+      "flow": 3,
+      "started": "2026-12-29T16:00:10.147+08:00",
+      "capture": {
+        "result": "ESP_OK",
+        "session": 3,
+        "capture_id": 3,
+        "elapsed_us": 70697
+      },
+      "record": {
+        "result": "ESP_OK",
+        "session": 3,
+        "samples": 160000,
+        "bytes": 320000,
+        "wall_us": 9892995,
+        "read_errors": 0
+      },
+      "infer": {
+        "result": "ESP_OK",
+        "label": "cat",
+        "confidence": 0.972415,
+        "elapsed_us": 3142148
+      },
+      "save": {
+        "result": "ESP_OK",
+        "session": 3,
+        "record_index": 12,
+        "elapsed_us": 1559989
+      },
+      "stages": {
+        "COMMAND": {
+          "elapsed_us": 899,
+          "result": "ESP_OK"
+        },
+        "CAPTURE": {
+          "elapsed_us": 346608,
+          "result": "ESP_OK"
+        },
+        "RECORD": {
+          "elapsed_us": 10618024,
+          "result": "ESP_OK"
+        },
+        "INFER": {
+          "elapsed_us": 3145378,
+          "result": "ESP_OK"
+        },
+        "SAVE": {
+          "elapsed_us": 1567480,
+          "result": "ESP_OK"
+        },
+        "FEEDBACK": {
+          "elapsed_us": 887,
+          "result": "ESP_OK"
+        }
+      },
+      "errors": [],
+      "completed": true,
+      "result": "PASS",
+      "finished": "2026-12-29T16:00:27.004+08:00",
+      "tail_memory": [
+        107923,
+        31744,
+        59419,
+        198120,
+        108544,
+        192996
+      ]
+    },
+    {
+      "flow": 4,
+      "started": "2026-12-29T16:00:29.004+08:00",
+      "capture": {
+        "result": "ESP_OK",
+        "session": 4,
+        "capture_id": 4,
+        "elapsed_us": 92913
+      },
+      "record": {
+        "result": "ESP_OK",
+        "session": 4,
+        "samples": 160000,
+        "bytes": 320000,
+        "wall_us": 9891092,
+        "read_errors": 0
+      },
+      "infer": {
+        "result": "ESP_OK",
+        "label": "cat",
+        "confidence": 0.980876,
+        "elapsed_us": 3142089
+      },
+      "save": {
+        "result": "ESP_OK",
+        "session": 4,
+        "record_index": 13,
+        "elapsed_us": 1573731
+      },
+      "stages": {
+        "COMMAND": {
+          "elapsed_us": 1181,
+          "result": "ESP_OK"
+        },
+        "CAPTURE": {
+          "elapsed_us": 368417,
+          "result": "ESP_OK"
+        },
+        "RECORD": {
+          "elapsed_us": 10616570,
+          "result": "ESP_OK"
+        },
+        "INFER": {
+          "elapsed_us": 3145265,
+          "result": "ESP_OK"
+        },
+        "SAVE": {
+          "elapsed_us": 1581249,
+          "result": "ESP_OK"
+        },
+        "FEEDBACK": {
+          "elapsed_us": 872,
+          "result": "ESP_OK"
+        }
+      },
+      "errors": [],
+      "completed": true,
+      "result": "PASS",
+      "finished": "2026-12-29T16:00:45.910+08:00",
+      "tail_memory": [
+        107679,
+        31744,
+        59419,
+        198120,
+        108544,
+        192996
+      ]
+    },
+    {
+      "flow": 5,
+      "started": "2026-12-29T16:00:47.910+08:00",
+      "capture": {
+        "result": "ESP_OK",
+        "session": 5,
+        "capture_id": 5,
+        "elapsed_us": 85975
+      },
+      "record": {
+        "result": "ESP_OK",
+        "session": 5,
+        "samples": 160000,
+        "bytes": 320000,
+        "wall_us": 9899997,
+        "read_errors": 0
+      },
+      "infer": {
+        "result": "ESP_OK",
+        "label": "cat",
+        "confidence": 0.978385,
+        "elapsed_us": 3142079
+      },
+      "save": {
+        "result": "ESP_OK",
+        "session": 5,
+        "record_index": 14,
+        "elapsed_us": 1587262
+      },
+      "stages": {
+        "COMMAND": {
+          "elapsed_us": 852,
+          "result": "ESP_OK"
+        },
+        "CAPTURE": {
+          "elapsed_us": 360054,
+          "result": "ESP_OK"
+        },
+        "RECORD": {
+          "elapsed_us": 10626858,
+          "result": "ESP_OK"
+        },
+        "INFER": {
+          "elapsed_us": 3145324,
+          "result": "ESP_OK"
+        },
+        "SAVE": {
+          "elapsed_us": 1593567,
+          "result": "ESP_OK"
+        },
+        "FEEDBACK": {
+          "elapsed_us": 1434,
+          "result": "ESP_OK"
+        }
+      },
+      "errors": [],
+      "completed": true,
+      "result": "PASS",
+      "finished": "2026-12-29T16:01:04.820+08:00",
+      "tail_memory": [
+        107679,
+        31744,
+        59419,
+        198120,
+        108544,
+        192996
+      ]
+    },
+    {
+      "flow": 6,
+      "started": "2026-12-29T16:01:06.821+08:00",
+      "capture": {
+        "result": "ESP_OK",
+        "session": 6,
+        "capture_id": 6,
+        "elapsed_us": 67924
+      },
+      "record": {
+        "result": "ESP_OK",
+        "session": 6,
+        "samples": 160000,
+        "bytes": 320000,
+        "wall_us": 9895029,
+        "read_errors": 0
+      },
+      "infer": {
+        "result": "ESP_OK",
+        "label": "cat",
+        "confidence": 0.979668,
+        "elapsed_us": 3142121
+      },
+      "save": {
+        "result": "ESP_OK",
+        "session": 6,
+        "record_index": 15,
+        "elapsed_us": 1584892
+      },
+      "stages": {
+        "COMMAND": {
+          "elapsed_us": 1039,
+          "result": "ESP_OK"
+        },
+        "CAPTURE": {
+          "elapsed_us": 344642,
+          "result": "ESP_OK"
+        },
+        "RECORD": {
+          "elapsed_us": 10816023,
+          "result": "ESP_OK"
+        },
+        "INFER": {
+          "elapsed_us": 3145360,
+          "result": "ESP_OK"
+        },
+        "SAVE": {
+          "elapsed_us": 1591237,
+          "result": "ESP_OK"
+        },
+        "FEEDBACK": {
+          "elapsed_us": 1104,
+          "result": "ESP_OK"
+        }
+      },
+      "errors": [],
+      "completed": true,
+      "result": "PASS",
+      "finished": "2026-12-29T16:01:23.945+08:00",
+      "tail_memory": [
+        107679,
+        31744,
+        59419,
+        198120,
+        108544,
+        192996
+      ]
+    },
+    {
+      "flow": 7,
+      "started": "2026-12-29T16:01:25.945+08:00",
+      "capture": {
+        "result": "ESP_OK",
+        "session": 7,
+        "capture_id": 7,
+        "elapsed_us": 60329
+      },
+      "record": {
+        "result": "ESP_OK",
+        "session": 7,
+        "samples": 160000,
+        "bytes": 320000,
+        "wall_us": 9901027,
+        "read_errors": 0
+      },
+      "infer": {
+        "result": "ESP_OK",
+        "label": "cat",
+        "confidence": 0.972415,
+        "elapsed_us": 3142071
+      },
+      "save": {
+        "result": "ESP_OK",
+        "session": 7,
+        "record_index": 16,
+        "elapsed_us": 1602250
+      },
+      "stages": {
+        "COMMAND": {
+          "elapsed_us": 914,
+          "result": "ESP_OK"
+        },
+        "CAPTURE": {
+          "elapsed_us": 338504,
+          "result": "ESP_OK"
+        },
+        "RECORD": {
+          "elapsed_us": 10627757,
+          "result": "ESP_OK"
+        },
+        "INFER": {
+          "elapsed_us": 3145400,
+          "result": "ESP_OK"
+        },
+        "SAVE": {
+          "elapsed_us": 1609730,
+          "result": "ESP_OK"
+        },
+        "FEEDBACK": {
+          "elapsed_us": 885,
+          "result": "ESP_OK"
+        }
+      },
+      "errors": [],
+      "completed": true,
+      "result": "PASS",
+      "finished": "2026-12-29T16:01:42.837+08:00",
+      "tail_memory": [
+        107679,
+        31744,
+        59419,
+        198120,
+        108544,
+        192996
+      ]
+    },
+    {
+      "flow": 8,
+      "started": "2026-12-29T16:01:44.838+08:00",
+      "capture": {
+        "result": "ESP_OK",
+        "session": 8,
+        "capture_id": 8,
+        "elapsed_us": 92502
+      },
+      "record": {
+        "result": "ESP_OK",
+        "session": 8,
+        "samples": 160000,
+        "bytes": 320000,
+        "wall_us": 9891577,
+        "read_errors": 0
+      },
+      "infer": {
+        "result": "ESP_OK",
+        "label": "cat",
+        "confidence": 0.978385,
+        "elapsed_us": 3142134
+      },
+      "save": {
+        "result": "ESP_OK",
+        "session": 8,
+        "record_index": 17,
+        "elapsed_us": 1594338
+      },
+      "stages": {
+        "COMMAND": {
+          "elapsed_us": 1064,
+          "result": "ESP_OK"
+        },
+        "CAPTURE": {
+          "elapsed_us": 367841,
+          "result": "ESP_OK"
+        },
+        "RECORD": {
+          "elapsed_us": 10627125,
+          "result": "ESP_OK"
+        },
+        "INFER": {
+          "elapsed_us": 3145356,
+          "result": "ESP_OK"
+        },
+        "SAVE": {
+          "elapsed_us": 1600760,
+          "result": "ESP_OK"
+        },
+        "FEEDBACK": {
+          "elapsed_us": 874,
+          "result": "ESP_OK"
+        }
+      },
+      "errors": [],
+      "completed": true,
+      "result": "PASS",
+      "finished": "2026-12-29T16:02:01.755+08:00",
+      "tail_memory": [
+        107679,
+        31744,
+        59419,
+        198120,
+        108544,
+        192996
+      ]
+    },
+    {
+      "flow": 9,
+      "started": "2026-12-29T16:02:03.756+08:00",
+      "capture": {
+        "result": "ESP_OK",
+        "session": 9,
+        "capture_id": 9,
+        "elapsed_us": 105076
+      },
+      "record": {
+        "result": "ESP_OK",
+        "session": 9,
+        "samples": 160000,
+        "bytes": 320000,
+        "wall_us": 9893051,
+        "read_errors": 0
+      },
+      "infer": {
+        "result": "ESP_OK",
+        "label": "cat",
+        "confidence": 0.978385,
+        "elapsed_us": 3141713
+      },
+      "save": {
+        "result": "ESP_OK",
+        "session": 9,
+        "record_index": 18,
+        "elapsed_us": 1616753
+      },
+      "stages": {
+        "COMMAND": {
+          "elapsed_us": 917,
+          "result": "ESP_OK"
+        },
+        "CAPTURE": {
+          "elapsed_us": 406438,
+          "result": "ESP_OK"
+        },
+        "RECORD": {
+          "elapsed_us": 10622959,
+          "result": "ESP_OK"
+        },
+        "INFER": {
+          "elapsed_us": 3145050,
+          "result": "ESP_OK"
+        },
+        "SAVE": {
+          "elapsed_us": 1624313,
+          "result": "ESP_OK"
+        },
+        "FEEDBACK": {
+          "elapsed_us": 961,
+          "result": "ESP_OK"
+        }
+      },
+      "errors": [],
+      "completed": true,
+      "result": "PASS",
+      "finished": "2026-12-29T16:02:20.783+08:00",
+      "tail_memory": [
+        107679,
+        31744,
+        59419,
+        198120,
+        108544,
+        192996
+      ]
+    },
+    {
+      "flow": 10,
+      "started": "2026-12-29T16:02:22.785+08:00",
+      "capture": {
+        "result": "ESP_OK",
+        "session": 10,
+        "capture_id": 10,
+        "elapsed_us": 87650
+      },
+      "record": {
+        "result": "ESP_OK",
+        "session": 10,
+        "samples": 160000,
+        "bytes": 320000,
+        "wall_us": 9898104,
+        "read_errors": 0
+      },
+      "infer": {
+        "result": "ESP_OK",
+        "label": "cat",
+        "confidence": 0.970688,
+        "elapsed_us": 3141366
+      },
+      "save": {
+        "result": "ESP_OK",
+        "session": 10,
+        "record_index": 19,
+        "elapsed_us": 1602959
+      },
+      "stages": {
+        "COMMAND": {
+          "elapsed_us": 909,
+          "result": "ESP_OK"
+        },
+        "CAPTURE": {
+          "elapsed_us": 441434,
+          "result": "ESP_OK"
+        },
+        "RECORD": {
+          "elapsed_us": 10632176,
+          "result": "ESP_OK"
+        },
+        "INFER": {
+          "elapsed_us": 3144548,
+          "result": "ESP_OK"
+        },
+        "SAVE": {
+          "elapsed_us": 1610470,
+          "result": "ESP_OK"
+        },
+        "FEEDBACK": {
+          "elapsed_us": 884,
+          "result": "ESP_OK"
+        }
+      },
+      "errors": [],
+      "completed": true,
+      "result": "PASS",
+      "finished": "2026-12-29T16:02:39.807+08:00",
+      "tail_memory": [
+        107679,
+        31744,
+        59419,
+        198120,
+        108544,
+        192996
+      ]
+    }
+  ]
+}

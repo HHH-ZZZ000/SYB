@@ -1,0 +1,17 @@
+Source: managed_components/espressif__esp-sr/src/include/esp_mn_speech_commands.h (ESP-SR 2.5.1)
+esp_err_t esp_mn_commands_alloc(const esp_mn_iface_t *multinet, model_iface_data_t *model_data);
+esp_err_t esp_mn_commands_free(void);
+esp_err_t esp_mn_commands_add(int command_id, const char *string);
+esp_err_t esp_mn_commands_clear(void);
+char *esp_mn_commands_get_string(int command_id);
+esp_mn_error_t *esp_mn_commands_update();
+void esp_mn_commands_print(void);
+void esp_mn_active_commands_print(void);
+
+Source: managed_components/espressif__esp-sr/include/esp32s3/esp_afe_sr_iface.h
+typedef int (*esp_afe_sr_iface_op_feed_t)(esp_afe_sr_data_t *afe, const int16_t *in);
+typedef afe_fetch_result_t *(*esp_afe_sr_iface_op_fetch_with_delay_t)(esp_afe_sr_data_t *afe, TickType_t ticks_to_wait);
+typedef int (*esp_afe_sr_iface_op_reset_buffer_t)(esp_afe_sr_data_t *afe);
+typedef void (*esp_afe_sr_iface_op_destroy_t)(esp_afe_sr_data_t *afe);
+
+No runtime command implementation has yet been written or hardware-tested.

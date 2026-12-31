@@ -1,0 +1,19 @@
+{
+  "result": "PASS",
+  "source_serial_log": "D:\\SYB\\1\\cww\\evidence\\P6\\main-p6-voice-dog2-20261229-2035.log",
+  "session": 1,
+  "capture_id": 1,
+  "width": 240,
+  "height": 240,
+  "format": "RGB565",
+  "source_byte_order": "rgb565be",
+  "rgb565_bytes": 115200,
+  "base64_chunks": 400,
+  "sha256_expected": "2f320c135ccabbecf4c61cb63bfe211859766408e5f40ea9da727f5be0cd5eae",
+  "sha256_actual": "2f320c135ccabbecf4c61cb63bfe211859766408e5f40ea9da727f5be0cd5eae",
+  "raw_file": "D:\\SYB\\1\\cww\\evidence\\P6\\frames\\dog\\capture_000001.rgb565",
+  "png_file": "D:\\SYB\\1\\cww\\evidence\\P6\\frames\\dog\\capture_000001.png",
+  "png_bytes": 51077,
+  "png_sha256": "93aaee14c8ef78e0beb0c384dd67f7d2d78da22f53e4178f0f56b157c8219984",
+  "hardware_origin": "decoded from ESP32-S3-EYE serial FRAME_CHUNK records; no synthetic pixels"
+}

@@ -1,0 +1,206 @@
+{
+  "intro": [
+    {
+      "dur": 5.668,
+      "speech": "我是信息与通信学院的胡楚宁，学号 2023400131。",
+      "sub": "胡楚宁 · 信息与通信学院 · 学号 2023400131",
+      "wav": "seg_intro_0.wav"
+    },
+    {
+      "dur": 3.966,
+      "speech": "Memory Pendant，一枚会听、会看、会记忆的智能吊坠。",
+      "sub": "Memory Pendant —— 一枚会听、会看、会记忆的智能吊坠",
+      "wav": "seg_intro_1.wav"
+    },
+    {
+      "dur": 5.651,
+      "speech": "一句「嗨 ESP」唤醒，十秒之内，把眼前的画面与声音，封存成一段可以回看的记忆。",
+      "sub": "一句「嗨 ESP」唤醒，十秒内把画面与声音封存成一段可回看的记忆",
+      "wav": "seg_intro_2.wav"
+    }
+  ],
+  "hardware": [
+    {
+      "dur": 6.852,
+      "speech": "核心是 ESP32-S3-EYE：240 兆赫双核主控，8 兆 Flash，8 兆 PSRAM。",
+      "sub": "核心：ESP32-S3-EYE · 240 MHz 双核 · 8 MB Flash · 8 MB PSRAM",
+      "wav": "seg_hardware_0.wav"
+    },
+    {
+      "dur": 8.036,
+      "speech": "OV2640 摄像头采集 240 乘 240 的 RGB565 画面，板载 LCD 实时显示系统状态。",
+      "sub": "OV2640 采集 240×240 RGB565 画面 · 板载 LCD 实时显示状态",
+      "wav": "seg_hardware_1.wav"
+    },
+    {
+      "dur": 7.668,
+      "speech": "I2S 数字麦克风负责拾音，microSD 卡通过 SDMMC 保存记忆，GPIO0 按键提供备用触发。",
+      "sub": "I2S 数字麦克风拾音 · microSD（SDMMC）存储 · GPIO0 备用触发",
+      "wav": "seg_hardware_2.wav"
+    },
+    {
+      "dur": 4.551,
+      "speech": "所有模块围绕一条串行数据流协作：按需取用，互不抢占。",
+      "sub": "所有模块围绕同一条串行数据流协作：按需取用，互不抢占",
+      "wav": "seg_hardware_3.wav"
+    }
+  ],
+  "boot": [
+    {
+      "dur": 8.336,
+      "speech": "上电后，ESP32-S3 在约 3.2 秒内完成八个子系统初始化，全部返回 ESP_OK。",
+      "sub": "上电约 3.2 秒完成 8 个子系统初始化，全部返回 ESP_OK",
+      "wav": "seg_boot_0.wav"
+    },
+    {
+      "dur": 10.05,
+      "speech": "记忆流程由单控制器状态机串行调度：待机、倾听、命令、拍照、录音、推理、存卡、反馈，再回到待机。",
+      "sub": "单控制器状态机：IDLE → LISTENING → COMMAND → CAPTURE → RECORD → INFER → SAVE → FEEDBACK → IDLE",
+      "wav": "seg_boot_1.wav"
+    },
+    {
+      "dur": 4.986,
+      "speech": "每一步都有明确的超时与失败回退，任何异常都不会让系统停摆。",
+      "sub": "每一步都有超时与失败回退：异常只回 FEEDBACK → IDLE，不停机",
+      "wav": "seg_boot_2.wav"
+    }
+  ],
+  "voice": [
+    {
+      "dur": 7.88,
+      "speech": "语音入口由两级模型接力完成。WakeNet9 持续监听环境，只在听到唤醒词「嗨 ESP」时点亮设备。",
+      "sub": "两级模型接力：WakeNet9 只在听到唤醒词「嗨 ESP」时点亮设备",
+      "wav": "seg_voice_0.wav"
+    },
+    {
+      "dur": 7.667,
+      "speech": "随后 MultiNet7 接管 8 秒倾听窗口，识别运行时注入的三条中文命令：拍照、记录、取消。",
+      "sub": "MultiNet7 接管 8 秒窗口，识别运行时注入的 3 条命令：拍照 / 记录 / 取消",
+      "wav": "seg_voice_1.wav"
+    },
+    {
+      "dur": 5.63,
+      "speech": "唤醒负责叫醒，命令负责决定做什么；GPIO0 按键与语音汇入同一条业务流程。",
+      "sub": "唤醒负责「叫醒」，命令负责「做什么」；GPIO0 按键与语音走同一业务路径",
+      "wav": "seg_voice_2.wav"
+    },
+    {
+      "dur": 7.327,
+      "speech": "针对板载麦克风电平偏低，前端增加 12 分贝增益，唤醒阈值设为 0.45，真实人声稳定唤醒。",
+      "sub": "前端 +12 dB 增益、唤醒阈值 0.45（commit edac32c），真实人声稳定唤醒",
+      "wav": "seg_voice_3.wav"
+    }
+  ],
+  "vision": [
+    {
+      "dur": 7.774,
+      "speech": "拍照命令到达后，OV2640 输出 240 乘 240、115,200 字节的 RGB565 原始帧。",
+      "sub": "OV2640 输出 240×240 RGB565 原始帧，恰好 115,200 字节",
+      "wav": "seg_vision_0.wav"
+    },
+    {
+      "dur": 4.994,
+      "speech": "图像经缩放与归一化，送入 ESP-DL 的 MobileNetV2 猫狗分类模型。",
+      "sub": "缩放与归一化后，送入 ESP-DL 的 MobileNetV2 猫狗分类模型",
+      "wav": "seg_vision_1.wav"
+    },
+    {
+      "dur": 6.847,
+      "speech": "模型 2.37 兆，独立存放在 Flash 分区，加载耗时 0.46 秒，单次推理约 3.13 秒。",
+      "sub": "模型 2.37 MB 驻独立 Flash 分区 · 加载 0.46 s · 单次推理 3.13 s",
+      "wav": "seg_vision_2.wav"
+    },
+    {
+      "dur": 5.27,
+      "speech": "真实相机画面对猫的置信度是 0.9466，对狗是 0.8991。",
+      "sub": "真实相机帧：猫 0.9466（正式固件第 25 条）· 狗 0.8991（P6 语音流程）",
+      "wav": "seg_vision_3.wav"
+    },
+    {
+      "dur": 6.028,
+      "speech": "十次连续压测中，猫的置信度稳定在 0.95 到 0.98 之间，推理结果保持一致。",
+      "sub": "十次连续压测：cat 置信度 0.9497–0.9809，10/10 一致",
+      "wav": "seg_vision_4.wav"
+    }
+  ],
+  "storage": [
+    {
+      "dur": 7.92,
+      "speech": "紧接着是 16 千赫兹、16 位、单声道的十秒录音：160,000 个采样，320,044 字节的 WAV 文件。",
+      "sub": "16 kHz · 16 bit · 单声道 · 10 s · 160,000 samples → WAV 320,044 B",
+      "wav": "seg_storage_0.wav"
+    },
+    {
+      "dur": 9.059,
+      "speech": "实测墙钟 9.90 秒，误差不到百分之一；照片、录音与元数据文本组成三件套，写入 SD 卡的 memory_pendant 目录。",
+      "sub": "实测墙钟 9.90 s（偏差 0.99%）· 三件套写入 /sdcard/memory_pendant/",
+      "wav": "seg_storage_1.wav"
+    },
+    {
+      "dur": 7.862,
+      "speech": "写入采用临时文件、落盘、回读校验、原子重命名四步；失败只回滚本次文件，绝不覆盖已有记录。",
+      "sub": "写入四步：.tmp → fflush + fsync → SHA-256 回读校验 → rename；失败只回滚本次文件",
+      "wav": "seg_storage_2.wav"
+    },
+    {
+      "dur": 6.289,
+      "speech": "记录编号自动递增，最终固件生成的第二十五号记录，包含标签、置信度与完整哈希。",
+      "sub": "编号自动递增：memory_000025 三件套（115,200 B / 320,044 B / 975 B）",
+      "wav": "seg_storage_3.wav"
+    }
+  ],
+  "models": [
+    {
+      "dur": 2.847,
+      "speech": "模型放在哪里？我们实测了三种方案。",
+      "sub": "模型放在哪里？三种存储方案的真实台架对比",
+      "wav": "seg_models_0.wav"
+    },
+    {
+      "dur": 12.578,
+      "speech": "独立 Flash 分区加载 0.46 秒，占用 4.01 兆 PSRAM，真实猫图置信度 0.9466；嵌入固件稍快，但 app 涨到 4.81 兆，参数仍要拷贝，置信度 0.9196。",
+      "sub": "Flash 分区：加载 0.46 s、PSRAM 4.01 MB、cat 0.9466；Embed：app 4.81 MB、param_copy=1、cat 0.9196",
+      "wav": "seg_models_1.wav"
+    },
+    {
+      "dur": 10.665,
+      "speech": "SD 卡方案省 Flash，加载却慢到 2.09 秒，还多占 100 KB 的 PSRAM；四次实测猫置信度在 0.88 到 0.92 之间，三者推理速度一致。",
+      "sub": "SD 卡：加载 2.09 s、+100 KB PSRAM；4 次实测 cat：0.9099 / 0.8933 / 0.9149 / 0.8808",
+      "wav": "seg_models_2.wav"
+    },
+    {
+      "dur": 6.282,
+      "speech": "因此选择独立 Flash 分区；代价是 8 兆 Flash 已用满 99%，几乎没有扩展余量。",
+      "sub": "结论：独立 Flash 分区 · 代价：8 MB Flash 已用约 99%，扩展余量极小",
+      "wav": "seg_models_3.wav"
+    }
+  ],
+  "stability": [
+    {
+      "dur": 5.39,
+      "speech": "稳定性来自真实压测：连续十次完整流程，十次通过，零失败。",
+      "sub": "连续 10 次完整流程：10 / 10 PASS，0 失败",
+      "wav": "seg_stability_0.wav"
+    },
+    {
+      "dur": 5.474,
+      "speech": "35 分钟长稳运行，单次启动、零错误，内存从头到尾保持不变。",
+      "sub": "35 分钟长稳：单次启动、0 panic / 0 WDT、内存基线全程恒定",
+      "wav": "seg_stability_1.wav"
+    },
+    {
+      "dur": 7.403,
+      "speech": "命令超时、语音取消、忙时连续触发，全部安全回到待机；完整流程稳定在 15.7 秒左右。",
+      "sub": "命令超时 / 语音取消 / 忙时拒绝均安全回 IDLE · 完整流程约 15.7 s",
+      "wav": "seg_stability_2.wav"
+    }
+  ],
+  "outro": [
+    {
+      "dur": 6.46,
+      "speech": "从一句话，到一段可回看的记忆。Memory Pendant，让嵌入式 AI 走进真实世界。",
+      "sub": "从一句话，到一段可回看的记忆 —— Memory Pendant",
+      "wav": "seg_outro_0.wav"
+    }
+  ]
+}

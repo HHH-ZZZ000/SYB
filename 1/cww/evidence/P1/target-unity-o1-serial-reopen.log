@@ -1,0 +1,3 @@
+# capture_start=2026-12-28T23:04:33.181+08:00 port=COM3 baud=115200
+2026-12-28T23:04:33.585+08:00 # serial_reopened_after_reset=true
+# capture_end=2026-12-28T23:05:18.239+08:00 found_stop=false

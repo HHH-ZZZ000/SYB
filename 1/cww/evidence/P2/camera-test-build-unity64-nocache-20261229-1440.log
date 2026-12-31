@@ -1,0 +1,64 @@
+﻿python.exe : Activating ESP-IDF 5.4
+所在位置 D:\SYB\1\cww\memory_pendant\tools\idf-local.ps1:34 字符: 15
++ ... dfExports = & "$projectRoot\.venv\Scripts\python.exe" "$env:IDF_PATH\ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Activating ESP-IDF 5.4:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Setting IDF_PATH to 'D:\AI\espressif\esp-idf-v5.4.4'.
+* Checking python version ... 3.12.15
+* Checking python dependencies ... OK
+* Deactivating the current ESP-IDF environment (if any) ... OK
+* Establishing a new ESP-IDF environment ... OK
+* Identifying shell ... powershell.exe
+* Detecting outdated tools in system ... OK - no outdated tools found
+
+Done! You can now compile ESP-IDF projects.
+Go to the project directory and run:
+
+  idf.py build
+
+ninja: Entering directory `D:\SYB\1\cww\memory_pendant\tests\target\camera\build'
+[1/26] Building C object esp-idf/lvgl__lvgl/CMakeFiles/__idf_lvgl__lvgl.dir/src/draw/eve/lv_draw_eve_line.c.obj
+[2/26] Building C object esp-idf/lvgl__lvgl/CMakeFiles/__idf_lvgl__lvgl.dir/src/debugging/test/lv_test_indev_gesture.c.obj
+[3/26] Building C object esp-idf/lvgl__lvgl/CMakeFiles/__idf_lvgl__lvgl.dir/src/draw/eve/lv_draw_eve_fill.c.obj
+[4/26] Building C object esp-idf/lvgl__lvgl/CMakeFiles/__idf_lvgl__lvgl.dir/src/draw/eve/lv_eve.c.obj
+[5/26] Building C object esp-idf/lvgl__lvgl/CMakeFiles/__idf_lvgl__lvgl.dir/src/draw/nanovg/lv_draw_nanovg_vector.c.obj
+[6/26] Building C object esp-idf/lvgl__lvgl/CMakeFiles/__idf_lvgl__lvgl.dir/src/draw/sw/blend/lv_draw_sw_blend_to_argb8888_premultiplied.c.obj
+[7/26] Building ASM object esp-idf/espressif__esp-dsp/CMakeFiles/__idf_espressif__esp-dsp.dir/modules/dotprod/fixed/dspi_dotprod_u16_arp4.S.obj
+[8/26] Building C object esp-idf/lvgl__lvgl/CMakeFiles/__idf_lvgl__lvgl.dir/src/drivers/uefi/lv_uefi_display.c.obj
+[9/26] Building C object esp-idf/lvgl__lvgl/CMakeFiles/__idf_lvgl__lvgl.dir/src/drivers/uefi/lv_uefi_indev_keyboard.c.obj
+[10/26] Building C object esp-idf/lvgl__lvgl/CMakeFiles/__idf_lvgl__lvgl.dir/src/widgets/property/lv_span_properties.c.obj
+[11/26] Building C object esp-idf/lvgl__lvgl/CMakeFiles/__idf_lvgl__lvgl.dir/src/draw/sw/lv_draw_sw_mask.c.obj
+[12/26] Performing build step for 'bootloader'
+[1/1] C:\WINDOWS\system32\cmd.exe /C "cd /D D:\SYB\1\cww\memory_pendant\tests\target\camera\build\bootloader\esp-idf\esptool_py && D:\SYB\1\cww\memory_pendant\.venv\Scripts\python.exe D:/AI/espressif/esp-idf-v5.4.4/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 D:/SYB/1/cww/memory_pendant/tests/target/camera/build/bootloader/bootloader.bin"
+
+Bootloader binary size 0x51d0 bytes. 0x2e30 bytes (36%) free.
+
+
+[13/26] No install step for 'bootloader'
+[14/26] Linking C static library esp-idf\espressif__esp-dsp\libespressif__esp-dsp.a
+[15/26] Completed 'bootloader'
+[16/26] Linking C static library esp-idf\espressif__esp-sr\libespressif__esp-sr.a
+[17/26] Linking C static library esp-idf\lvgl__lvgl\liblvgl__lvgl.a
+[18/26] Linking CXX static library esp-idf\espressif__esp_lvgl_port\liblvgl_port_lib.a
+[19/26] Linking C static library esp-idf\espressif__esp32_s3_eye\libespressif__esp32_s3_eye.a
+[20/26] Linking C static library esp-idf\mp_camera\libmp_camera.a
+[21/26] Linking C static library esp-idf\main\libmain.a
+[22/26] Linking C static library esp-idf\mp_classifier\libmp_classifier.a
+[23/26] Generating ld/sections.ld
+[24/26] Linking CXX executable camera_tests.elf
+[25/26] Generating binary image from built executable
+esptool.py v4.14.0
+
+Creating esp32s3 image...
+
+Merged 2 ELF sections
+
+Successfully created esp32s3 image.
+
+Generated D:/SYB/1/cww/memory_pendant/tests/target/camera/build/camera_tests.bin
+[26/26] C:\WINDOWS\system32\cmd.exe /C "cd /D D:\SYB\1\cww\memory_pendant\tests\target\camera\build\esp-idf\esptool_py && D:\SYB\1\cww\memory_pendant\.venv\Scripts\python.exe D:/AI/espressif/esp-idf-v5.4.4/components/partition_table/check_sizes.py --offset 0x8000 partition --type app D:/SYB/1/cww/memory_pendant/tests/target/camera/build/partition_table/partition-table.bin D:/SYB/1/cww/memory_pendant/tests/target/camera/build/camera_tests.bin"
+camera_tests.bin binary size 0x4cfe0 bytes. Smallest app partition is 0x100000 bytes. 0xb3020 bytes (70%) free.
+
+exit=0

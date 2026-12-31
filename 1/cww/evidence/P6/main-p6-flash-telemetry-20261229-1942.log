@@ -1,0 +1,577 @@
+﻿python.exe : Activating ESP-IDF 5.4
+所在位置 D:\SYB\1\cww\memory_pendant\tools\idf-local.ps1:34 字符: 15
++ ... dfExports = & "$projectRoot\.venv\Scripts\python.exe" "$env:IDF_PATH\ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Activating ESP-IDF 5.4:String) [] 
+   , RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Setting IDF_PATH to 'D:\AI\espressif\esp-idf-v5.4.4'.
+* Checking python version ... 3.12.15
+* Checking python dependencies ... OK
+* Deactivating the current ESP-IDF environment (if any) ... OK
+* Establishing a new ESP-IDF environment ... OK
+* Identifying shell ... powershell.exe
+* Detecting outdated tools in system ... OK - no outdated tools found
+
+Done! You can now compile ESP-IDF projects.
+Go to the project directory and run:
+
+  idf.py build
+
+Executing action: flash
+Serial port COM3
+Connecting...
+Detecting chip type... ESP32-S3
+Running ninja in directory D:\SYB\1\cww\memory_pendant\build
+Executing "ninja flash"...
+[1/5] C:\WINDOWS\system32\cmd.exe /C "cd /D D:\SYB\1\cww\memory_pendant\build\esp-idf\esptool_py && D:\SYB\1\cww\memory_pendant\.venv\Scripts\python.exe D:/AI/espressif/esp-idf-v5.4.4/components/partition_table/check_sizes.py --offset 0x8000 partition --type app D:/SYB/1/cww/memory_pendant/build/partition_table/partition-table.bin D:/SYB/1/cww/memory_pendant/build/memory_pendant.bin"
+
+memory_pendant.bin binary size 0x2c7230 bytes. Smallest app partition is 0x2d6000 bytes. 0xedd0 bytes (2%) free.
+
+
+Warning: The smallest app partition is nearly full (2% free space left)!
+
+
+[2/5] Performing build step for 'bootloader'
+
+[1/1] C:\WINDOWS\system32\cmd.exe /C "cd /D D:\SYB\1\cww\memory_pendant\build\bootloader\esp-idf\esptool_py && D:\SYB\1\cww\memory_pendant\.venv\Scripts\python.exe D:/AI/espressif/esp-idf-v5.4.4/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 D:/SYB/1/cww/memory_pendant/build/bootloader/bootloader.bin"
+
+
+Bootloader binary size 0x51d0 bytes. 0x2e30 bytes (36%) free.
+
+
+
+[3/5] No install step for 'bootloader'
+
+[4/5] Completed 'bootloader'
+
+[4/5] C:\WINDOWS\system32\cmd.exe /C "cd /D D:\AI\espressif\esp-idf-v5.4.4\components\esptool_py && C:\Users\hnn\.espressif\tools\cmake\3.30.2\bin\cmake.exe -D IDF_PATH=D:/AI/espressif/esp-idf-v5.4.4 -D SERIAL_TOOL=D:/SYB/1/cww/memory_pendant/.venv/Scripts/python.exe;;D:/AI/espressif/esp-idf-v5.4.4/components/esptool_py/esptool/esptool.py;--chip;esp32s3 -D SERIAL_TOOL_ARGS=--before=default_reset;--after=hard_reset;write_flash;@flash_args -D WORKING_DIRECTORY=D:/SYB/1/cww/memory_pendant/build -P D:/AI/espressif/esp-idf-v5.4.4/components/esptool_py/run_serial_tool.cmake"
+
+esptool.py --chip esp32s3 -p COM3 -b 460800 --before=default_reset --after=hard_reset write_flash --flash_mode dio --flash_freq 80m --flash_size 8MB 0x0 bootloader/bootloader.bin 0x10000 memory_pendant.bin 0x8000 partition_table/partition-table.bin 0x2e6000 srmodels/srmodels.bin
+
+esptool.py v4.14.0
+
+Serial port COM3
+
+Connecting...
+
+Chip is ESP32-S3 (QFN56) (revision v0.2)
+
+Features: WiFi, BLE, Embedded PSRAM 8MB (AP_3v3)
+
+Crystal is 40MHz
+
+USB mode: USB-Serial/JTAG
+
+MAC: 94:a9:90:1c:70:fc
+
+Uploading stub...
+
+Running stub...
+
+Stub running...
+
+Changing baud rate to 460800
+
+Changed.
+
+Configuring flash size...
+
+Flash will be erased from 0x00000000 to 0x00005fff...
+
+Flash will be erased from 0x00010000 to 0x002d7fff...
+
+Flash will be erased from 0x00008000 to 0x00008fff...
+
+Flash will be erased from 0x002e6000 to 0x005bbfff...
+
+SHA digest in image updated
+
+Compressed 20944 bytes to 13316...
+
+Writing at 0x00000000... (100 %)
+
+Wrote 20944 bytes (13316 compressed) at 0x00000000 in 0.2 seconds (effective 703.0 kbit/s)...
+
+Hash of data verified.
+
+Compressed 2912816 bytes to 1364618...
+
+Writing at 0x00010000... (1 %)
+
+Writing at 0x0001c5c3... (2 %)
+
+Writing at 0x00029845... (3 %)
+
+Writing at 0x0003428c... (4 %)
+
+Writing at 0x0003a1da... (5 %)
+
+Writing at 0x0004206e... (7 %)
+
+Writing at 0x000477f0... (8 %)
+
+Writing at 0x0004d03d... (9 %)
+
+Writing at 0x00054350... (10 %)
+
+Writing at 0x0005a459... (11 %)
+
+Writing at 0x00060002... (13 %)
+
+Writing at 0x000655a8... (14 %)
+
+Writing at 0x0006acfa... (15 %)
+
+Writing at 0x00070b5d... (16 %)
+
+Writing at 0x00075ef9... (17 %)
+
+Writing at 0x0007b39d... (19 %)
+
+Writing at 0x00080cd7... (20 %)
+
+Writing at 0x000862cf... (21 %)
+
+Writing at 0x0008b940... (22 %)
+
+Writing at 0x00092449... (23 %)
+
+Writing at 0x0009899f... (25 %)
+
+Writing at 0x0009dbb4... (26 %)
+
+Writing at 0x000a377b... (27 %)
+
+Writing at 0x000a8c00... (28 %)
+
+Writing at 0x000af244... (29 %)
+
+Writing at 0x000b4710... (30 %)
+
+Writing at 0x000ba4a7... (32 %)
+
+Writing at 0x000c04c2... (33 %)
+
+Writing at 0x000c78ed... (34 %)
+
+Writing at 0x000d42ed... (35 %)
+
+Writing at 0x000e8f5f... (36 %)
+
+Writing at 0x000f39cf... (38 %)
+
+Writing at 0x000faa1b... (39 %)
+
+Writing at 0x00103bda... (40 %)
+
+Writing at 0x0010b862... (41 %)
+
+Writing at 0x00113a5a... (42 %)
+
+Writing at 0x0011ae7f... (44 %)
+
+Writing at 0x00120b86... (45 %)
+
+Writing at 0x00127852... (46 %)
+
+Writing at 0x0012f946... (47 %)
+
+Writing at 0x00135e2d... (48 %)
+
+Writing at 0x0013ba4c... (50 %)
+
+Writing at 0x00141edb... (51 %)
+
+Writing at 0x0014c704... (52 %)
+
+Writing at 0x00152171... (53 %)
+
+Writing at 0x00158f8b... (54 %)
+
+Writing at 0x001616c8... (55 %)
+
+Writing at 0x00168fc3... (57 %)
+
+Writing at 0x00170be0... (58 %)
+
+Writing at 0x00177fee... (59 %)
+
+Writing at 0x001825b2... (60 %)
+
+Writing at 0x0018ff63... (61 %)
+
+Writing at 0x00198614... (63 %)
+
+Writing at 0x0019f50b... (64 %)
+
+Writing at 0x001a798b... (65 %)
+
+Writing at 0x001b25f2... (66 %)
+
+Writing at 0x001b98ea... (67 %)
+
+Writing at 0x001c3679... (69 %)
+
+Writing at 0x001cd36f... (70 %)
+
+Writing at 0x001d96b6... (71 %)
+
+Writing at 0x001e40fe... (72 %)
+
+Writing at 0x001ea9de... (73 %)
+
+Writing at 0x001f455f... (75 %)
+
+Writing at 0x00200a2e... (76 %)
+
+Writing at 0x0020a202... (77 %)
+
+Writing at 0x00214480... (78 %)
+
+Writing at 0x0021dc94... (79 %)
+
+Writing at 0x0022a363... (80 %)
+
+Writing at 0x002323d6... (82 %)
+
+Writing at 0x002538b4... (83 %)
+
+Writing at 0x0025a19b... (84 %)
+
+Writing at 0x0025ffb2... (85 %)
+
+Writing at 0x00265a33... (86 %)
+
+Writing at 0x0026bafc... (88 %)
+
+Writing at 0x002719fd... (89 %)
+
+Writing at 0x00277357... (90 %)
+
+Writing at 0x0028040c... (91 %)
+
+Writing at 0x0028c8b4... (92 %)
+
+Writing at 0x002b1610... (94 %)
+
+Writing at 0x002ba9b4... (95 %)
+
+Writing at 0x002c3399... (96 %)
+
+Writing at 0x002c8dd1... (97 %)
+
+Writing at 0x002cee78... (98 %)
+
+Writing at 0x002d52b3... (100 %)
+
+Wrote 2912816 bytes (1364618 compressed) at 0x00010000 in 14.7 seconds (effective 1582.4 kbit/s)...
+
+Hash of data verified.
+
+Compressed 3072 bytes to 135...
+
+Writing at 0x00008000... (100 %)
+
+Wrote 3072 bytes (135 compressed) at 0x00008000 in 0.0 seconds (effective 964.1 kbit/s)...
+
+Hash of data verified.
+
+Compressed 2972492 bytes to 2326266...
+
+Writing at 0x002e6000... (0 %)
+
+Writing at 0x002ec2ea... (1 %)
+
+Writing at 0x002f074b... (2 %)
+
+Writing at 0x002f4a66... (2 %)
+
+Writing at 0x002f8d73... (3 %)
+
+Writing at 0x002fe654... (4 %)
+
+Writing at 0x003031b7... (4 %)
+
+Writing at 0x00308363... (5 %)
+
+Writing at 0x0030d4a9... (6 %)
+
+Writing at 0x003125cf... (7 %)
+
+Writing at 0x00317284... (7 %)
+
+Writing at 0x0031bd1e... (8 %)
+
+Writing at 0x00320da3... (9 %)
+
+Writing at 0x00325d07... (9 %)
+
+Writing at 0x0032b18b... (10 %)
+
+Writing at 0x0033025f... (11 %)
+
+Writing at 0x00334cc6... (11 %)
+
+Writing at 0x003398d2... (12 %)
+
+Writing at 0x0033e4c2... (13 %)
+
+Writing at 0x003434ea... (14 %)
+
+Writing at 0x003485e1... (14 %)
+
+Writing at 0x0034cec7... (15 %)
+
+Writing at 0x00351d69... (16 %)
+
+Writing at 0x00356d05... (16 %)
+
+Writing at 0x0035bf0e... (17 %)
+
+Writing at 0x00360ab8... (18 %)
+
+Writing at 0x00365390... (19 %)
+
+Writing at 0x0036a1a4... (19 %)
+
+Writing at 0x0036f203... (20 %)
+
+Writing at 0x00374817... (21 %)
+
+Writing at 0x0037a67c... (21 %)
+
+Writing at 0x0037ed6f... (22 %)
+
+Writing at 0x0038359b... (23 %)
+
+Writing at 0x0038815d... (23 %)
+
+Writing at 0x0038cf37... (24 %)
+
+Writing at 0x00391d9b... (25 %)
+
+Writing at 0x00396c53... (26 %)
+
+Writing at 0x0039ba76... (26 %)
+
+Writing at 0x003a08b6... (27 %)
+
+Writing at 0x003a5bc7... (28 %)
+
+Writing at 0x003aa640... (28 %)
+
+Writing at 0x003aee03... (29 %)
+
+Writing at 0x003b3608... (30 %)
+
+Writing at 0x003b7e6e... (30 %)
+
+Writing at 0x003bd8d3... (31 %)
+
+Writing at 0x003c29b0... (32 %)
+
+Writing at 0x003c7793... (33 %)
+
+Writing at 0x003cc6aa... (33 %)
+
+Writing at 0x003d11b9... (34 %)
+
+Writing at 0x003d5dea... (35 %)
+
+Writing at 0x003da40e... (35 %)
+
+Writing at 0x003dea7d... (36 %)
+
+Writing at 0x003e31fa... (37 %)
+
+Writing at 0x003e78cd... (38 %)
+
+Writing at 0x003ec310... (38 %)
+
+Writing at 0x003f17c4... (39 %)
+
+Writing at 0x003f71f2... (40 %)
+
+Writing at 0x003fcc5d... (40 %)
+
+Writing at 0x004026ba... (41 %)
+
+Writing at 0x004080c8... (42 %)
+
+Writing at 0x0040da91... (42 %)
+
+Writing at 0x0041351c... (43 %)
+
+Writing at 0x00418384... (44 %)
+
+Writing at 0x0041d091... (45 %)
+
+Writing at 0x00422118... (45 %)
+
+Writing at 0x004269ed... (46 %)
+
+Writing at 0x0042b1cc... (47 %)
+
+Writing at 0x0043013d... (47 %)
+
+Writing at 0x004352e6... (48 %)
+
+Writing at 0x0043a858... (49 %)
+
+Writing at 0x0043f783... (50 %)
+
+Writing at 0x0044460c... (50 %)
+
+Writing at 0x00448c84... (51 %)
+
+Writing at 0x0044d4d8... (52 %)
+
+Writing at 0x00452195... (52 %)
+
+Writing at 0x0045720b... (53 %)
+
+Writing at 0x0045bf7f... (54 %)
+
+Writing at 0x00460f36... (54 %)
+
+Writing at 0x004657f8... (55 %)
+
+Writing at 0x00469ebb... (56 %)
+
+Writing at 0x0046e316... (57 %)
+
+Writing at 0x0047287d... (57 %)
+
+Writing at 0x004771b4... (58 %)
+
+Writing at 0x0047bc03... (59 %)
+
+Writing at 0x00480a23... (59 %)
+
+Writing at 0x00485b83... (60 %)
+
+Writing at 0x0048ab93... (61 %)
+
+Writing at 0x00494126... (61 %)
+
+Writing at 0x0049dae0... (62 %)
+
+Writing at 0x004a78dc... (63 %)
+
+Writing at 0x004afa29... (64 %)
+
+Writing at 0x004b47a8... (64 %)
+
+Writing at 0x004b9c6c... (65 %)
+
+Writing at 0x004bee17... (66 %)
+
+Writing at 0x004c38e8... (66 %)
+
+Writing at 0x004c82a5... (67 %)
+
+Writing at 0x004ccdb0... (68 %)
+
+Writing at 0x004d1a88... (69 %)
+
+Writing at 0x004d696f... (69 %)
+
+Writing at 0x004db107... (70 %)
+
+Writing at 0x004df6b3... (71 %)
+
+Writing at 0x004e3cb9... (71 %)
+
+Writing at 0x004e8316... (72 %)
+
+Writing at 0x004ec8d3... (73 %)
+
+Writing at 0x004f0e7f... (73 %)
+
+Writing at 0x004f5477... (74 %)
+
+Writing at 0x004f9afb... (75 %)
+
+Writing at 0x004fe13f... (76 %)
+
+Writing at 0x00502e2a... (76 %)
+
+Writing at 0x00507c3b... (77 %)
+
+Writing at 0x0050cb85... (78 %)
+
+Writing at 0x00511b1c... (78 %)
+
+Writing at 0x005167a1... (79 %)
+
+Writing at 0x0051bba4... (80 %)
+
+Writing at 0x005209fe... (80 %)
+
+Writing at 0x0052511f... (81 %)
+
+Writing at 0x00529a36... (82 %)
+
+Writing at 0x0052ea7d... (83 %)
+
+Writing at 0x00533bf4... (83 %)
+
+Writing at 0x00538b2c... (84 %)
+
+Writing at 0x0053d6e1... (85 %)
+
+Writing at 0x005420d7... (85 %)
+
+Writing at 0x00546e00... (86 %)
+
+Writing at 0x0054bd90... (87 %)
+
+Writing at 0x00550426... (88 %)
+
+Writing at 0x00554b34... (88 %)
+
+Writing at 0x00559901... (89 %)
+
+Writing at 0x0055e6ec... (90 %)
+
+Writing at 0x00563981... (90 %)
+
+Writing at 0x00568c42... (91 %)
+
+Writing at 0x0056e2b2... (92 %)
+
+Writing at 0x00576034... (92 %)
+
+Writing at 0x0057b992... (93 %)
+
+Writing at 0x00581188... (94 %)
+
+Writing at 0x0058637b... (95 %)
+
+Writing at 0x0058b4cd... (95 %)
+
+Writing at 0x005907ef... (96 %)
+
+Writing at 0x00594ffa... (97 %)
+
+Writing at 0x00599f01... (97 %)
+
+Writing at 0x0059f2c1... (98 %)
+
+Writing at 0x005a64d0... (99 %)
+
+Writing at 0x005aec17... (100 %)
+
+Wrote 2972492 bytes (2326266 compressed) at 0x002e6000 in 18.1 seconds (effective 1311.3 kbit/s)...
+
+Hash of data verified.
+
+
+
+Leaving...
+
+Hard resetting via RTS pin...
+
+Done

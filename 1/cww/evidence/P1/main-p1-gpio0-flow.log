@@ -1,0 +1,155 @@
+# capture_start=2026-12-28T23:33:25.904+08:00 port=COM3 baud=115200
+2026-12-28T23:33:26.313+08:00 # serial_reopened_after_reset=true
+2026-12-28T23:33:26.314+08:00 ESP-ROM:esp32s3-20210327
+2026-12-28T23:33:26.314+08:00 Build:Mar 27 2021
+2026-12-28T23:33:26.315+08:00 rst:0x15 (USB_UART_CHIP_RESET),boot:0x2a (SPI_FAST_FLASH_BOOT)
+2026-12-28T23:33:26.315+08:00 Saved PC:0x42008a92
+2026-12-28T23:33:26.315+08:00 SPIWP:0xee
+2026-12-28T23:33:26.317+08:00 mode:DIO, clock div:1
+2026-12-28T23:33:26.319+08:00 load:0x3fce2820,len:0x15a0
+2026-12-28T23:33:26.323+08:00 load:0x403c8700,len:0x4
+2026-12-28T23:33:26.323+08:00 load:0x403c8704,len:0xce4
+2026-12-28T23:33:26.326+08:00 load:0x403cb700,len:0x2ee0
+2026-12-28T23:33:26.334+08:00 entry 0x403c8924
+2026-12-28T23:33:26.339+08:00 I (26) boot: ESP-IDF v5.4.4 2nd stage bootloader
+2026-12-28T23:33:26.339+08:00 I (27) boot: compile time Dec 28 2026 23:29:31
+2026-12-28T23:33:26.339+08:00 I (27) boot: Multicore bootloader
+2026-12-28T23:33:26.341+08:00 I (27) boot: chip revision: v0.2
+2026-12-28T23:33:26.341+08:00 I (27) boot: efuse block revision: v1.3
+2026-12-28T23:33:26.341+08:00 I (27) boot.esp32s3: Boot SPI Speed : 80MHz
+2026-12-28T23:33:26.341+08:00 I (28) boot.esp32s3: SPI Mode       : DIO
+2026-12-28T23:33:26.342+08:00 I (28) boot.esp32s3: SPI Flash Size : 8MB
+2026-12-28T23:33:26.342+08:00 I (28) boot: Enabling RNG early entropy source...
+2026-12-28T23:33:26.342+08:00 I (28) boot: Partition Table:
+2026-12-28T23:33:26.343+08:00 I (28) boot: ## Label            Usage          Type ST Offset   Length
+2026-12-28T23:33:26.343+08:00 I (29) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+2026-12-28T23:33:26.343+08:00 I (29) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+2026-12-28T23:33:26.343+08:00 I (29) boot:  2 factory          factory app      00 00 00010000 00271000
+2026-12-28T23:33:26.345+08:00 I (30) boot:  3 model            Unknown data     01 82 00281000 0050c000
+2026-12-28T23:33:26.345+08:00 I (30) boot: End of partition table
+2026-12-28T23:33:26.345+08:00 I (30) esp_image: segment 0: paddr=00010020 vaddr=3c070020 size=14188h ( 82312) map
+2026-12-28T23:33:26.360+08:00 I (45) esp_image: segment 1: paddr=000241b0 vaddr=3fc97200 size=03430h ( 13360) load
+2026-12-28T23:33:26.362+08:00 I (49) esp_image: segment 2: paddr=000275e8 vaddr=40374000 size=08a30h ( 35376) load
+2026-12-28T23:33:26.371+08:00 I (57) esp_image: segment 3: paddr=00030020 vaddr=42000020 size=67020h (421920) map
+2026-12-28T23:33:26.445+08:00 I (131) esp_image: segment 4: paddr=00097048 vaddr=4037ca30 size=0a6e8h ( 42728) load
+2026-12-28T23:33:26.454+08:00 I (141) esp_image: segment 5: paddr=000a1738 vaddr=50000000 size=0001ch (    28) load
+2026-12-28T23:33:26.462+08:00 I (149) boot: Loaded app from partition at offset 0x10000
+2026-12-28T23:33:26.462+08:00 I (149) boot: Disabling RNG early entropy source...
+2026-12-28T23:33:26.464+08:00 I (150) octal_psram: vendor id    : 0x0d (AP)
+2026-12-28T23:33:26.464+08:00 I (150) octal_psram: dev id       : 0x02 (generation 3)
+2026-12-28T23:33:26.465+08:00 I (150) octal_psram: density      : 0x03 (64 Mbit)
+2026-12-28T23:33:26.465+08:00 I (151) octal_psram: good-die     : 0x01 (Pass)
+2026-12-28T23:33:26.465+08:00 I (151) octal_psram: Latency      : 0x01 (Fixed)
+2026-12-28T23:33:26.465+08:00 I (151) octal_psram: VCC          : 0x01 (3V)
+2026-12-28T23:33:26.465+08:00 I (151) octal_psram: SRF          : 0x01 (Fast Refresh)
+2026-12-28T23:33:26.467+08:00 I (152) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+2026-12-28T23:33:26.467+08:00 I (152) octal_psram: BurstLen     : 0x01 (32 Byte)
+2026-12-28T23:33:26.467+08:00 I (152) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+2026-12-28T23:33:26.468+08:00 I (152) octal_psram: DriveStrength: 0x00 (1/1)
+2026-12-28T23:33:26.468+08:00 I (153) MSPI Timing: PSRAM timing tuning index: 4
+2026-12-28T23:33:26.468+08:00 I (153) esp_psram: Found 8MB PSRAM device
+2026-12-28T23:33:26.469+08:00 I (153) esp_psram: Speed: 80MHz
+2026-12-28T23:33:26.469+08:00 I (154) cpu_start: Multicore app
+2026-12-28T23:33:26.893+08:00 I (580) esp_psram: SPI SRAM memory test OK
+2026-12-28T23:33:26.901+08:00 I (589) cpu_start: Pro cpu start user code
+2026-12-28T23:33:26.903+08:00 I (589) cpu_start: cpu freq: 240000000 Hz
+2026-12-28T23:33:26.903+08:00 I (589) app_init: Application information:
+2026-12-28T23:33:26.903+08:00 I (589) app_init: Project name:     memory_pendant
+2026-12-28T23:33:26.904+08:00 I (589) app_init: App version:      456df9a-dirty
+2026-12-28T23:33:26.904+08:00 I (590) app_init: Compile time:     Dec 28 2026 23:11:58
+2026-12-28T23:33:26.904+08:00 I (590) app_init: ELF file SHA256:  417db677d...
+2026-12-28T23:33:26.904+08:00 I (590) app_init: ESP-IDF:          v5.4.4
+2026-12-28T23:33:26.904+08:00 I (590) efuse_init: Min chip rev:     v0.0
+2026-12-28T23:33:26.904+08:00 I (590) efuse_init: Max chip rev:     v0.99 
+2026-12-28T23:33:26.906+08:00 I (590) efuse_init: Chip rev:         v0.2
+2026-12-28T23:33:26.906+08:00 I (590) heap_init: Initializing. RAM available for dynamic allocation:
+2026-12-28T23:33:26.906+08:00 I (591) heap_init: At 3FCAB3B8 len 0003E358 (248 KiB): RAM
+2026-12-28T23:33:26.907+08:00 I (591) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+2026-12-28T23:33:26.907+08:00 I (591) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+2026-12-28T23:33:26.907+08:00 I (591) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+2026-12-28T23:33:26.908+08:00 I (592) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator
+2026-12-28T23:33:26.908+08:00 I (593) spi_flash: detected chip: generic
+2026-12-28T23:33:26.908+08:00 I (593) spi_flash: flash io: dio
+2026-12-28T23:33:26.909+08:00 I (593) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+2026-12-28T23:33:26.909+08:00 I (594) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+2026-12-28T23:33:26.909+08:00 I (594) main_task: Started on CPU0
+2026-12-28T23:33:26.917+08:00 I (604) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+2026-12-28T23:33:26.919+08:00 I (604) main_task: Calling app_main()
+2026-12-28T23:33:26.919+08:00 I (604) memory_pendant: [BOOT] project=memory_pendant stage=P1 idf=v5.4.4
+2026-12-28T23:33:26.920+08:00 I (604) mp_observe: [MEM] stage=BOOT session=0 internal_free=294103 internal_largest=196608 internal_min_free=294103 psram_free=8386188 psram_largest=8257536 psram_min_free=8386188
+2026-12-28T23:33:26.921+08:00 I (604) LVGL: Starting LVGL task
+2026-12-28T23:33:27.032+08:00 I (724) ESP32-S3-EYE: Display initialized with resolution 240x240
+2026-12-28T23:33:27.057+08:00 I (744) ESP32-S3-EYE: Setting LCD backlight: 100%
+2026-12-28T23:33:27.060+08:00 I (744) mp_controller: [BOOT] controller=ready single_writer=true
+2026-12-28T23:33:27.060+08:00 I (744) mp_observe: [MEM] stage=IDLE session=0 internal_free=257603 internal_largest=163840 internal_min_free=257603 psram_free=8386188 psram_largest=8257536 psram_min_free=8386188
+2026-12-28T23:33:27.062+08:00 I (744) gpio: GPIO[0]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+2026-12-28T23:33:27.062+08:00 I (744) button: IoT Button Version: 4.2.3
+2026-12-28T23:33:27.062+08:00 I (744) memory_pendant: [BOOT] p1_ready=true display=ESP_OK button=ESP_OK actions=TEST_STUB artifacts=false
+2026-12-28T23:33:27.064+08:00 I (744) main_task: Returned from app_main()
+2026-12-28T23:33:36.466+08:00 I (10154) mp_controller: [EVENT] type=BUTTON source=button session=1 epoch=0 command=0 result=accepted
+2026-12-28T23:33:36.468+08:00 I (10154) mp_controller: [STATE] from=IDLE to=COMMAND session=1 source=button command=0 error=ESP_OK
+2026-12-28T23:33:36.470+08:00 I (10154) mp_observe: [MEM] stage=COMMAND session=1 internal_free=261839 internal_largest=163840 internal_min_free=257383 psram_free=8386188 psram_largest=8257536 psram_min_free=8386188
+2026-12-28T23:33:36.470+08:00 W (10154) memory_pendant: [TEST_STUB] stage=COMMAND session=1 command=0 hardware_action=false artifact_created=false
+2026-12-28T23:33:36.470+08:00 I (10154) mp_controller: [PERF] stage=COMMAND session=1 elapsed_us=594 result=ESP_OK
+2026-12-28T23:33:36.470+08:00 I (10154) mp_controller: [EVENT] type=ACTION_DONE source=controller session=1 epoch=0 command=0 result=accepted
+2026-12-28T23:33:36.472+08:00 I (10154) mp_controller: [STATE] from=COMMAND to=CAPTURE session=1 source=button command=0 error=ESP_OK
+2026-12-28T23:33:36.482+08:00 I (10164) mp_observe: [MEM] stage=CAPTURE session=1 internal_free=261839 internal_largest=163840 internal_min_free=257383 psram_free=8386188 psram_largest=8257536 psram_min_free=8386188
+2026-12-28T23:33:36.482+08:00 W (10164) memory_pendant: [TEST_STUB] stage=CAPTURE session=1 command=0 hardware_action=false artifact_created=false
+2026-12-28T23:33:36.484+08:00 I (10164) mp_controller: [PERF] stage=CAPTURE session=1 elapsed_us=278 result=ESP_OK
+2026-12-28T23:33:36.485+08:00 I (10164) mp_controller: [EVENT] type=ACTION_DONE source=controller session=1 epoch=0 command=0 result=accepted
+2026-12-28T23:33:36.485+08:00 I (10164) mp_controller: [STATE] from=CAPTURE to=RECORD session=1 source=button command=0 error=ESP_OK
+2026-12-28T23:33:36.486+08:00 I (10174) mp_observe: [MEM] stage=RECORD session=1 internal_free=261839 internal_largest=163840 internal_min_free=257383 psram_free=8386188 psram_largest=8257536 psram_min_free=8386188
+2026-12-28T23:33:36.487+08:00 W (10174) memory_pendant: [TEST_STUB] stage=RECORD session=1 command=0 hardware_action=false artifact_created=false
+2026-12-28T23:33:36.487+08:00 I (10174) mp_controller: [PERF] stage=RECORD session=1 elapsed_us=323 result=ESP_OK
+2026-12-28T23:33:36.487+08:00 I (10174) mp_controller: [EVENT] type=ACTION_DONE source=controller session=1 epoch=0 command=0 result=accepted
+2026-12-28T23:33:36.489+08:00 I (10174) mp_controller: [STATE] from=RECORD to=INFER session=1 source=button command=0 error=ESP_OK
+2026-12-28T23:33:36.490+08:00 I (10174) mp_observe: [MEM] stage=INFER session=1 internal_free=261839 internal_largest=163840 internal_min_free=257383 psram_free=8386188 psram_largest=8257536 psram_min_free=8386188
+2026-12-28T23:33:36.491+08:00 W (10174) memory_pendant: [TEST_STUB] stage=INFER session=1 command=0 hardware_action=false artifact_created=false
+2026-12-28T23:33:36.491+08:00 I (10174) mp_controller: [PERF] stage=INFER session=1 elapsed_us=349 result=ESP_OK
+2026-12-28T23:33:36.492+08:00 I (10174) mp_controller: [EVENT] type=ACTION_DONE source=controller session=1 epoch=0 command=0 result=accepted
+2026-12-28T23:33:36.493+08:00 I (10174) mp_controller: [STATE] from=INFER to=SAVE session=1 source=button command=0 error=ESP_OK
+2026-12-28T23:33:36.493+08:00 I (10174) mp_observe: [MEM] stage=SAVE session=1 internal_free=261839 internal_largest=163840 internal_min_free=257383 psram_free=8386188 psram_largest=8257536 psram_min_free=8386188
+2026-12-28T23:33:36.495+08:00 W (10174) memory_pendant: [TEST_STUB] stage=SAVE session=1 command=0 hardware_action=false artifact_created=false
+2026-12-28T23:33:36.495+08:00 I (10174) mp_controller: [PERF] stage=SAVE session=1 elapsed_us=274 result=ESP_OK
+2026-12-28T23:33:36.496+08:00 I (10174) mp_controller: [EVENT] type=ACTION_DONE source=controller session=1 epoch=0 command=0 result=accepted
+2026-12-28T23:33:36.496+08:00 I (10174) mp_controller: [STATE] from=SAVE to=FEEDBACK session=1 source=button command=0 error=ESP_OK
+2026-12-28T23:33:36.498+08:00 I (10174) mp_observe: [MEM] stage=FEEDBACK session=1 internal_free=261839 internal_largest=163840 internal_min_free=257383 psram_free=8386188 psram_largest=8257536 psram_min_free=8386188
+2026-12-28T23:33:36.498+08:00 W (10174) memory_pendant: [TEST_STUB] stage=FEEDBACK session=1 error=ESP_OK hardware_feedback=false
+2026-12-28T23:33:36.498+08:00 I (10174) mp_controller: [PERF] stage=FEEDBACK session=1 elapsed_us=247 result=ESP_OK
+2026-12-28T23:33:37.482+08:00 I (11174) mp_controller: [EVENT] type=FEEDBACK_DONE source=controller session=1 epoch=0 command=0 result=accepted
+2026-12-28T23:33:37.484+08:00 I (11174) mp_controller: [STATE] from=FEEDBACK to=IDLE session=0 source=none command=0 error=ESP_OK
+2026-12-28T23:33:37.485+08:00 I (11174) mp_observe: [MEM] stage=IDLE session=0 internal_free=261839 internal_largest=163840 internal_min_free=257383 psram_free=8386188 psram_largest=8257536 psram_min_free=8386188
+2026-12-28T23:33:54.497+08:00 I (28184) mp_controller: [EVENT] type=BUTTON source=button session=2 epoch=0 command=0 result=accepted
+2026-12-28T23:33:54.498+08:00 I (28184) mp_controller: [STATE] from=IDLE to=COMMAND session=2 source=button command=0 error=ESP_OK
+2026-12-28T23:33:54.500+08:00 I (28184) mp_observe: [MEM] stage=COMMAND session=2 internal_free=261839 internal_largest=163840 internal_min_free=257383 psram_free=8386188 psram_largest=8257536 psram_min_free=8386188
+2026-12-28T23:33:54.500+08:00 W (28184) memory_pendant: [TEST_STUB] stage=COMMAND session=2 command=0 hardware_action=false artifact_created=false
+2026-12-28T23:33:54.500+08:00 I (28184) mp_controller: [PERF] stage=COMMAND session=2 elapsed_us=583 result=ESP_OK
+2026-12-28T23:33:54.502+08:00 I (28184) mp_controller: [EVENT] type=ACTION_DONE source=controller session=2 epoch=0 command=0 result=accepted
+2026-12-28T23:33:54.502+08:00 I (28184) mp_controller: [STATE] from=COMMAND to=CAPTURE session=2 source=button command=0 error=ESP_OK
+2026-12-28T23:33:54.511+08:00 I (28194) mp_observe: [MEM] stage=CAPTURE session=2 internal_free=261839 internal_largest=163840 internal_min_free=257383 psram_free=8386188 psram_largest=8257536 psram_min_free=8386188
+2026-12-28T23:33:54.511+08:00 W (28194) memory_pendant: [TEST_STUB] stage=CAPTURE session=2 command=0 hardware_action=false artifact_created=false
+2026-12-28T23:33:54.515+08:00 I (28194) mp_controller: [PERF] stage=CAPTURE session=2 elapsed_us=478 result=ESP_OK
+2026-12-28T23:33:54.515+08:00 I (28194) mp_controller: [EVENT] type=ACTION_DONE source=controller session=2 epoch=0 command=0 result=accepted
+2026-12-28T23:33:54.516+08:00 I (28194) mp_controller: [STATE] from=CAPTURE to=RECORD session=2 source=button command=0 error=ESP_OK
+2026-12-28T23:33:54.517+08:00 I (28204) mp_observe: [MEM] stage=RECORD session=2 internal_free=261839 internal_largest=163840 internal_min_free=257383 psram_free=8386188 psram_largest=8257536 psram_min_free=8386188
+2026-12-28T23:33:54.517+08:00 W (28204) memory_pendant: [TEST_STUB] stage=RECORD session=2 command=0 hardware_action=false artifact_created=false
+2026-12-28T23:33:54.519+08:00 I (28204) mp_controller: [PERF] stage=RECORD session=2 elapsed_us=265 result=ESP_OK
+2026-12-28T23:33:54.519+08:00 I (28204) mp_controller: [EVENT] type=ACTION_DONE source=controller session=2 epoch=0 command=0 result=accepted
+2026-12-28T23:33:54.520+08:00 I (28204) mp_controller: [STATE] from=RECORD to=INFER session=2 source=button command=0 error=ESP_OK
+2026-12-28T23:33:54.521+08:00 I (28204) mp_observe: [MEM] stage=INFER session=2 internal_free=261839 internal_largest=163840 internal_min_free=257383 psram_free=8386188 psram_largest=8257536 psram_min_free=8386188
+2026-12-28T23:33:54.522+08:00 W (28204) memory_pendant: [TEST_STUB] stage=INFER session=2 command=0 hardware_action=false artifact_created=false
+2026-12-28T23:33:54.523+08:00 I (28204) mp_controller: [PERF] stage=INFER session=2 elapsed_us=277 result=ESP_OK
+2026-12-28T23:33:54.523+08:00 I (28204) mp_controller: [EVENT] type=ACTION_DONE source=controller session=2 epoch=0 command=0 result=accepted
+2026-12-28T23:33:54.525+08:00 I (28204) mp_controller: [STATE] from=INFER to=SAVE session=2 source=button command=0 error=ESP_OK
+2026-12-28T23:33:54.526+08:00 I (28204) mp_observe: [MEM] stage=SAVE session=2 internal_free=261839 internal_largest=163840 internal_min_free=257383 psram_free=8386188 psram_largest=8257536 psram_min_free=8386188
+2026-12-28T23:33:54.527+08:00 W (28204) memory_pendant: [TEST_STUB] stage=SAVE session=2 command=0 hardware_action=false artifact_created=false
+2026-12-28T23:33:54.527+08:00 I (28204) mp_controller: [PERF] stage=SAVE session=2 elapsed_us=262 result=ESP_OK
+2026-12-28T23:33:54.527+08:00 I (28204) mp_controller: [EVENT] type=ACTION_DONE source=controller session=2 epoch=0 command=0 result=accepted
+2026-12-28T23:33:54.530+08:00 I (28204) mp_controller: [STATE] from=SAVE to=FEEDBACK session=2 source=button command=0 error=ESP_OK
+2026-12-28T23:33:54.532+08:00 I (28204) mp_observe: [MEM] stage=FEEDBACK session=2 internal_free=261839 internal_largest=163840 internal_min_free=257383 psram_free=8386188 psram_largest=8257536 psram_min_free=8386188
+2026-12-28T23:33:54.532+08:00 W (28204) memory_pendant: [TEST_STUB] stage=FEEDBACK session=2 error=ESP_OK hardware_feedback=false
+2026-12-28T23:33:54.533+08:00 I (28204) mp_controller: [PERF] stage=FEEDBACK session=2 elapsed_us=237 result=ESP_OK
+2026-12-28T23:33:55.513+08:00 I (29204) mp_controller: [EVENT] type=FEEDBACK_DONE source=controller session=2 epoch=0 command=0 result=accepted
+2026-12-28T23:33:55.514+08:00 I (29204) mp_controller: [STATE] from=FEEDBACK to=IDLE session=0 source=none command=0 error=ESP_OK
+2026-12-28T23:33:55.515+08:00 I (29204) mp_observe: [MEM] stage=IDLE session=0 internal_free=261839 internal_largest=163840 internal_min_free=257383 psram_free=8386188 psram_largest=8257536 psram_min_free=8386188
+# capture_end=2026-12-28T23:34:25.995+08:00 found_stop=false

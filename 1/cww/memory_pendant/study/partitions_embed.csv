@@ -1,0 +1,7 @@
+# Storage study only (MP_MODEL_MODE=embed, voice disabled): model inside app.
+# factory must hold app (~2.9 MB) + embedded model (2,372,224 B) + headroom.
+# Name,   Type, SubType, Offset,  Size,     Flags
+nvs,      data, nvs,     0x9000,  0x6000,
+phy_init, data, phy,     0xf000,  0x1000,
+factory,  app,  factory, 0x10000, 0x540000,
+# Free tail: 0x550000-0x800000 (0x2b0000 = 2818048 bytes).

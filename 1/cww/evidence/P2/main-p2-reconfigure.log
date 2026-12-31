@@ -1,0 +1,30 @@
+python.exe : Activating ESP-IDF 5.4
+???? D:\SYB\1\cww\memory_pendant\tools\idf-local.ps1:34 ??: 15
++ ... dfExports = & "$projectRoot\.venv\Scripts\python.exe" "$env:IDF_PATH\ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Activating ESP-IDF 5.4:String) [] 
+   , RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Setting IDF_PATH to 'D:\AI\espressif\esp-idf-v5.4.4'.
+* Checking python version ... 3.12.15
+* Checking python dependencies ... OK
+* Deactivating the current ESP-IDF environment (if any) ... OK
+* Establishing a new ESP-IDF environment ... OK
+* Identifying shell ... powershell.exe
+* Detecting outdated tools in system ... OK - no outdated tools found
+
+Done! You can now compile ESP-IDF projects.
+Go to the project directory and run:
+
+  idf.py build
+
+python.exe : CMakeLists.txt not found in project directory D:\SYB
+???? D:\SYB\1\cww\memory_pendant\tools\idf-local.ps1:58 ??: 1
++ & "$projectRoot\.venv\Scripts\python.exe" "$env:IDF_PATH\tools\idf.py ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (CMakeLists.txt ...irectory D:\SYB 
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Executing action: reconfigure

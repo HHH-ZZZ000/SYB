@@ -1,0 +1,12 @@
+﻿# Storage study only (MP_MODEL_MODE=sdcard, voice disabled).
+# The model lives on the SD card at /sdcard/memory_pendant/models/.
+# `catdog` here is a one-time SEED: the study app copies it to the SD card
+# (verified by size + SHA-256) and loads from SD on every boot. Once the SD
+# file exists the seed partition is no longer needed (see
+# partitions_sdcard_pure.csv).
+# Name,   Type, SubType, Offset,  Size,     Flags
+nvs,      data, nvs,     0x9000,  0x6000,
+phy_init, data, phy,     0xf000,  0x1000,
+factory,  app,  factory, 0x10000, 0x2d6000,
+catdog,   data, spiffs,  0x2e6000, 0x244000,
+# Free tail: 0x522000-0x800000 (0x2de000 = 3006464 bytes).

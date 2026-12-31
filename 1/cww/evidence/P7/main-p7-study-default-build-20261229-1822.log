@@ -1,0 +1,171 @@
+﻿Activating ESP-IDF 5.4
+Setting IDF_PATH to 'D:\AI\espressif\esp-idf-v5.4.4'.
+* Checking python version ... 3.12.15
+* Checking python dependencies ... OK
+* Deactivating the current ESP-IDF environment (if any) ... OK
+* Establishing a new ESP-IDF environment ... OK
+* Identifying shell ... powershell.exe
+* Detecting outdated tools in system ... OK - no outdated tools found
+
+Done! You can now compile ESP-IDF projects.
+Go to the project directory and run:
+
+  idf.py build
+
+Executing action: all (aliases: build)
+Running ninja in directory D:\SYB\1\cww\memory_pendant\build
+Executing "ninja all"...
+[0/1] Re-running CMake...
+
+-- ccache will be used for faster recompilation
+-- Building ESP-IDF components for target esp32s3
+NOTICE: Skipping optional dependency: espressif/esp_h264
+
+NOTICE: Skipping optional dependency: espressif/esp_ipa
+
+NOTICE: Skipping optional dependency: espressif/usb
+
+NOTICE: Skipping optional dependency: espressif/freetype
+
+NOTICE: Skipping optional dependency: espressif/libjpeg-turbo
+
+NOTICE: Skipping optional dependency: espressif/libpng
+
+NOTICE: Skipping optional dependency: espressif/lz4
+
+NOTICE: Skipping optional dependency: espressif/esp-dsp
+
+NOTICE: Processing 21 dependencies:
+
+NOTICE: [1/21] espressif/button (4.2.3)
+
+NOTICE: [2/21] espressif/cjson (1.7.19~2)
+
+NOTICE: [3/21] espressif/cmake_utilities (0.5.3)
+
+NOTICE: [4/21] espressif/dl_fft (0.8.1)
+
+NOTICE: [5/21] espressif/esp-dl (3.3.9)
+
+NOTICE: [6/21] espressif/esp-dsp (1.8.0)
+
+NOTICE: [7/21] espressif/esp-sr (2.5.1)
+
+NOTICE: [8/21] espressif/esp32-camera (2.2.0)
+
+NOTICE: [9/21] espressif/esp32_s3_eye (6.0.0)
+
+NOTICE: [10/21] espressif/esp_cam_sensor (2.0.1)
+
+NOTICE: [11/21] espressif/esp_codec_dev (1.5.11)
+
+NOTICE: [12/21] espressif/esp_jpeg (1.3.2)
+
+NOTICE: [13/21] espressif/esp_lvgl_port (2.9.3)
+
+NOTICE: [14/21] espressif/esp_new_jpeg (1.0.2)
+
+NOTICE: [15/21] espressif/esp_sccb_intf (1.1.0)
+
+NOTICE: [16/21] espressif/esp_video (2.0.1)
+
+NOTICE: [17/21] espressif/led_indicator (2.1.2)
+
+NOTICE: [18/21] espressif/led_strip (3.1.1)
+
+NOTICE: [19/21] espressif/usb_host_uvc (2.4.2)
+
+NOTICE: [20/21] lvgl/lvgl (9.6.1)
+
+NOTICE: [21/21] idf (5.4.4)
+
+-- CONFIG_ESP32P4_SELECTS_REV_LESS_V3 is 
+-- IDF_VERSION_MAJOR is 5
+-- IDF_VERSION_MINOR is 4
+-- IDF_VERSION_PATCH is 4
+-- TARGET_LIB_PATH is set to: esp32s3
+NOTICE: Skipping optional dependency: espressif/esp_h264
+
+NOTICE: Skipping optional dependency: espressif/esp_ipa
+
+NOTICE: Skipping optional dependency: espressif/usb
+
+NOTICE: Skipping optional dependency: espressif/freetype
+
+NOTICE: Skipping optional dependency: espressif/libjpeg-turbo
+
+NOTICE: Skipping optional dependency: espressif/libpng
+
+NOTICE: Skipping optional dependency: espressif/lz4
+
+-- Project sdkconfig file D:/SYB/1/cww/memory_pendant/sdkconfig
+Loading defaults file D:/SYB/1/cww/memory_pendant/sdkconfig.defaults...
+
+-- Compiler supported targets: xtensa-esp-elf
+-- USING O3
+-- App "memory_pendant" version: edac32c-dirty
+-- Adding linker script D:/SYB/1/cww/memory_pendant/build/esp-idf/esp_system/ld/memory.ld
+-- Adding linker script D:/SYB/1/cww/memory_pendant/build/esp-idf/esp_system/ld/sections.ld.in
+-- Adding linker script D:/AI/espressif/esp-idf-v5.4.4/components/esp_rom/esp32s3/ld/esp32s3.rom.ld
+-- Adding linker script D:/AI/espressif/esp-idf-v5.4.4/components/esp_rom/esp32s3/ld/esp32s3.rom.api.ld
+-- Adding linker script D:/AI/espressif/esp-idf-v5.4.4/components/esp_rom/esp32s3/ld/esp32s3.rom.bt_funcs.ld
+-- Adding linker script D:/AI/espressif/esp-idf-v5.4.4/components/esp_rom/esp32s3/ld/esp32s3.rom.libgcc.ld
+-- Adding linker script D:/AI/espressif/esp-idf-v5.4.4/components/esp_rom/esp32s3/ld/esp32s3.rom.wdt.ld
+-- Adding linker script D:/AI/espressif/esp-idf-v5.4.4/components/esp_rom/esp32s3/ld/esp32s3.rom.version.ld
+-- Adding linker script D:/AI/espressif/esp-idf-v5.4.4/components/esp_rom/esp32s3/ld/esp32s3.rom.ble_master.ld
+-- Adding linker script D:/AI/espressif/esp-idf-v5.4.4/components/esp_rom/esp32s3/ld/esp32s3.rom.ble_50.ld
+-- Adding linker script D:/AI/espressif/esp-idf-v5.4.4/components/esp_rom/esp32s3/ld/esp32s3.rom.ble_smp.ld
+-- Adding linker script D:/AI/espressif/esp-idf-v5.4.4/components/esp_rom/esp32s3/ld/esp32s3.rom.ble_dtm.ld
+-- Adding linker script D:/AI/espressif/esp-idf-v5.4.4/components/esp_rom/esp32s3/ld/esp32s3.rom.ble_test.ld
+-- Adding linker script D:/AI/espressif/esp-idf-v5.4.4/components/esp_rom/esp32s3/ld/esp32s3.rom.ble_scan.ld
+-- Adding linker script D:/AI/espressif/esp-idf-v5.4.4/components/esp_rom/esp32s3/ld/esp32s3.rom.newlib.ld
+-- Adding linker script D:/AI/espressif/esp-idf-v5.4.4/components/soc/esp32s3/ld/esp32s3.peripherals.ld
+-- BUTTON: 4.2.3
+-- LVGL version: 9.6.1
+-- ESP_CAM_SENSOR: 2.0.1
+-- ESP_VIDEO: 2.0.1
+-- LED_INDICATOR: 2.1.2
+-- mp_classifier model storage mode: partition
+-- CONFIG_ESP32P4_SELECTS_REV_LESS_V3 is 
+-- IDF_VERSION_MAJOR is 5
+-- IDF_VERSION_MINOR is 4
+-- IDF_VERSION_PATCH is 4
+-- TARGET_LIB_PATH is set to: esp32s3
+-- Components: app_trace app_update bootloader bootloader_support bt cmock console cxx driver efuse esp-tls esp_adc esp_app_format esp_bootloader_format esp_coex esp_common esp_driver_ana_cmpr esp_driver_cam esp_driver_dac esp_driver_gpio esp_driver_gptimer esp_driver_i2c esp_driver_i2s esp_driver_isp esp_driver_jpeg esp_driver_ledc esp_driver_mcpwm esp_driver_parlio esp_driver_pcnt esp_driver_ppa esp_driver_rmt esp_driver_sdio esp_driver_sdm esp_driver_sdmmc esp_driver_sdspi esp_driver_spi esp_driver_touch_sens esp_driver_tsens esp_driver_uart esp_driver_usb_serial_jtag esp_eth esp_event esp_gdbstub esp_hal_ieee802154 esp_hid esp_http_client esp_http_server esp_https_ota esp_https_server esp_hw_support esp_lcd esp_local_ctrl esp_mm esp_netif esp_netif_stack esp_partition esp_phy esp_pm esp_psram esp_ringbuf esp_rom esp_security esp_system esp_timer esp_vfs_console esp_wifi espcoredump espressif__button espressif__cjson espressif__cmake_utilities espressif__dl_fft espressif__esp-dl espressif__esp-dsp espressif__esp-sr espressif__esp32-camera espressif__esp32_s3_eye espressif__esp_cam_sensor espressif__esp_codec_dev espressif__esp_jpeg espressif__esp_lvgl_port espressif__esp_new_jpeg espressif__esp_sccb_intf espressif__esp_video espressif__led_indicator espressif__led_strip espressif__usb_host_uvc esptool_py fatfs freertos hal heap http_parser idf_test ieee802154 json log lvgl__lvgl lwip main mbedtls mp_camera mp_classifier mp_controller mp_observe mp_recorder mp_storage mp_voice mqtt newlib nvs_flash nvs_sec_provider openthread partition_table perfmon protobuf-c protocomm pthread rt sdmmc soc spi_flash spiffs tcp_transport touch_element ulp unity usb vfs wear_levelling wifi_provisioning wpa_supplicant xtensa
+-- Component paths: D:/AI/espressif/esp-idf-v5.4.4/components/app_trace D:/AI/espressif/esp-idf-v5.4.4/components/app_update D:/AI/espressif/esp-idf-v5.4.4/components/bootloader D:/AI/espressif/esp-idf-v5.4.4/components/bootloader_support D:/AI/espressif/esp-idf-v5.4.4/components/bt D:/AI/espressif/esp-idf-v5.4.4/components/cmock D:/AI/espressif/esp-idf-v5.4.4/components/console D:/AI/espressif/esp-idf-v5.4.4/components/cxx D:/AI/espressif/esp-idf-v5.4.4/components/driver D:/AI/espressif/esp-idf-v5.4.4/components/efuse D:/AI/espressif/esp-idf-v5.4.4/components/esp-tls D:/AI/espressif/esp-idf-v5.4.4/components/esp_adc D:/AI/espressif/esp-idf-v5.4.4/components/esp_app_format D:/AI/espressif/esp-idf-v5.4.4/components/esp_bootloader_format D:/AI/espressif/esp-idf-v5.4.4/components/esp_coex D:/AI/espressif/esp-idf-v5.4.4/components/esp_common D:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_ana_cmpr D:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_cam D:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_dac D:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_gpio D:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_gptimer D:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_i2c D:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_i2s D:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_isp D:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_jpeg D:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_ledc D:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_mcpwm D:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_parlio D:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_pcnt D:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_ppa D:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_rmt D:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_sdio D:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_sdm D:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_sdmmc D:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_sdspi D:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_spi D:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_touch_sens D:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_tsens D:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_uart D:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_usb_serial_jtag D:/AI/espressif/esp-idf-v5.4.4/components/esp_eth D:/AI/espressif/esp-idf-v5.4.4/components/esp_event D:/AI/espressif/esp-idf-v5.4.4/components/esp_gdbstub D:/AI/espressif/esp-idf-v5.4.4/components/esp_hal_ieee802154 D:/AI/espressif/esp-idf-v5.4.4/components/esp_hid D:/AI/espressif/esp-idf-v5.4.4/components/esp_http_client D:/AI/espressif/esp-idf-v5.4.4/components/esp_http_server D:/AI/espressif/esp-idf-v5.4.4/components/esp_https_ota D:/AI/espressif/esp-idf-v5.4.4/components/esp_https_server D:/AI/espressif/esp-idf-v5.4.4/components/esp_hw_support D:/AI/espressif/esp-idf-v5.4.4/components/esp_lcd D:/AI/espressif/esp-idf-v5.4.4/components/esp_local_ctrl D:/AI/espressif/esp-idf-v5.4.4/components/esp_mm D:/AI/espressif/esp-idf-v5.4.4/components/esp_netif D:/AI/espressif/esp-idf-v5.4.4/components/esp_netif_stack D:/AI/espressif/esp-idf-v5.4.4/components/esp_partition D:/AI/espressif/esp-idf-v5.4.4/components/esp_phy D:/AI/espressif/esp-idf-v5.4.4/components/esp_pm D:/AI/espressif/esp-idf-v5.4.4/components/esp_psram D:/AI/espressif/esp-idf-v5.4.4/components/esp_ringbuf D:/AI/espressif/esp-idf-v5.4.4/components/esp_rom D:/AI/espressif/esp-idf-v5.4.4/components/esp_security D:/AI/espressif/esp-idf-v5.4.4/components/esp_system D:/AI/espressif/esp-idf-v5.4.4/components/esp_timer D:/AI/espressif/esp-idf-v5.4.4/components/esp_vfs_console D:/AI/espressif/esp-idf-v5.4.4/components/esp_wifi D:/AI/espressif/esp-idf-v5.4.4/components/espcoredump D:/SYB/1/cww/memory_pendant/managed_components/espressif__button D:/SYB/1/cww/memory_pendant/managed_components/espressif__cjson D:/SYB/1/cww/memory_pendant/managed_components/espressif__cmake_utilities D:/SYB/1/cww/memory_pendant/managed_components/espressif__dl_fft D:/SYB/1/cww/memory_pendant/managed_components/espressif__esp-dl D:/SYB/1/cww/memory_pendant/managed_components/espressif__esp-dsp D:/SYB/1/cww/memory_pendant/managed_components/espressif__esp-sr D:/SYB/1/cww/memory_pendant/managed_components/espressif__esp32-camera D:/SYB/1/cww/memory_pendant/managed_components/espressif__esp32_s3_eye D:/SYB/1/cww/memory_pendant/managed_components/espressif__esp_cam_sensor D:/SYB/1/cww/memory_pendant/managed_components/espressif__esp_codec_dev D:/SYB/1/cww/memory_pendant/managed_components/espressif__esp_jpeg D:/SYB/1/cww/memory_pendant/managed_components/espressif__esp_lvgl_port D:/SYB/1/cww/memory_pendant/managed_components/espressif__esp_new_jpeg D:/SYB/1/cww/memory_pendant/managed_components/espressif__esp_sccb_intf D:/SYB/1/cww/memory_pendant/managed_components/espressif__esp_video D:/SYB/1/cww/memory_pendant/managed_components/espressif__led_indicator D:/SYB/1/cww/memory_pendant/managed_components/espressif__led_strip D:/SYB/1/cww/memory_pendant/managed_components/espressif__usb_host_uvc D:/AI/espressif/esp-idf-v5.4.4/components/esptool_py D:/AI/espressif/esp-idf-v5.4.4/components/fatfs D:/AI/espressif/esp-idf-v5.4.4/components/freertos D:/AI/espressif/esp-idf-v5.4.4/components/hal D:/AI/espressif/esp-idf-v5.4.4/components/heap D:/AI/espressif/esp-idf-v5.4.4/components/http_parser D:/AI/espressif/esp-idf-v5.4.4/components/idf_test D:/AI/espressif/esp-idf-v5.4.4/components/ieee802154 D:/AI/espressif/esp-idf-v5.4.4/components/json D:/AI/espressif/esp-idf-v5.4.4/components/log D:/SYB/1/cww/memory_pendant/managed_components/lvgl__lvgl D:/AI/espressif/esp-idf-v5.4.4/components/lwip D:/SYB/1/cww/memory_pendant/main D:/AI/espressif/esp-idf-v5.4.4/components/mbedtls D:/SYB/1/cww/memory_pendant/components/mp_camera D:/SYB/1/cww/memory_pendant/components/mp_classifier D:/SYB/1/cww/memory_pendant/components/mp_controller D:/SYB/1/cww/memory_pendant/components/mp_observe D:/SYB/1/cww/memory_pendant/components/mp_recorder D:/SYB/1/cww/memory_pendant/components/mp_storage D:/SYB/1/cww/memory_pendant/components/mp_voice D:/AI/espressif/esp-idf-v5.4.4/components/mqtt D:/AI/espressif/esp-idf-v5.4.4/components/newlib D:/AI/espressif/esp-idf-v5.4.4/components/nvs_flash D:/AI/espressif/esp-idf-v5.4.4/components/nvs_sec_provider D:/AI/espressif/esp-idf-v5.4.4/components/openthread D:/AI/espressif/esp-idf-v5.4.4/components/partition_table D:/AI/espressif/esp-idf-v5.4.4/components/perfmon D:/AI/espressif/esp-idf-v5.4.4/components/protobuf-c D:/AI/espressif/esp-idf-v5.4.4/components/protocomm D:/AI/espressif/esp-idf-v5.4.4/components/pthread D:/AI/espressif/esp-idf-v5.4.4/components/rt D:/AI/espressif/esp-idf-v5.4.4/components/sdmmc D:/AI/espressif/esp-idf-v5.4.4/components/soc D:/AI/espressif/esp-idf-v5.4.4/components/spi_flash D:/AI/espressif/esp-idf-v5.4.4/components/spiffs D:/AI/espressif/esp-idf-v5.4.4/components/tcp_transport D:/AI/espressif/esp-idf-v5.4.4/components/touch_element D:/AI/espressif/esp-idf-v5.4.4/components/ulp D:/AI/espressif/esp-idf-v5.4.4/components/unity D:/AI/espressif/esp-idf-v5.4.4/components/usb D:/AI/espressif/esp-idf-v5.4.4/components/vfs D:/AI/espressif/esp-idf-v5.4.4/components/wear_levelling D:/AI/espressif/esp-idf-v5.4.4/components/wifi_provisioning D:/AI/espressif/esp-idf-v5.4.4/components/wpa_supplicant D:/AI/espressif/esp-idf-v5.4.4/components/xtensa
+-- memory_pendant model_mode=partition voice_enable=ON exclude_components=
+-- Configuring done (28.8s)
+-- Generating done (6.5s)
+-- Build files have been written to: D:/SYB/1/cww/memory_pendant/build
+[1/13] Performing build step for 'bootloader'
+
+[1/1] C:\WINDOWS\system32\cmd.exe /C "cd /D D:\SYB\1\cww\memory_pendant\build\bootloader\esp-idf\esptool_py && D:\SYB\1\cww\memory_pendant\.venv\Scripts\python.exe D:/AI/espressif/esp-idf-v5.4.4/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 D:/SYB/1/cww/memory_pendant/build/bootloader/bootloader.bin"
+
+
+Bootloader binary size 0x51d0 bytes. 0x2e30 bytes (36%) free.
+
+
+
+[2/13] No install step for 'bootloader'
+
+[3/13] Completed 'bootloader'
+
+[4/13] Building CXX object esp-idf/mp_classifier/CMakeFiles/__idf_mp_classifier.dir/mp_classifier.cpp.obj
+
+[5/13] Linking C static library esp-idf\mp_classifier\libmp_classifier.a
+
+[6/13] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/app_main.cpp.obj
+
+FAILED: esp-idf/main/CMakeFiles/__idf_main.dir/app_main.cpp.obj 
+
+ccache C:\Users\hnn\.espressif\tools\xtensa-esp-elf\esp-14.2.0_20260121\xtensa-esp-elf\bin\xtensa-esp32s3-elf-g++.exe -DCJSON_CIRCULAR_LIMIT=10000 -DCJSON_NESTING_LIMIT=1000 -DESP_PLATFORM -DIDF_VER=\"v5.4.4\" -DLV_CONF_INCLUDE_SIMPLE -DMBEDTLS_CONFIG_FILE=\"mbedtls/esp_config.h\" -DMP_VOICE_ENABLE=1 -DSOC_MMU_PAGE_SIZE=CONFIG_MMU_PAGE_SIZE -DSOC_XTAL_FREQ_MHZ=CONFIG_XTAL_FREQ -D_GLIBCXX_HAVE_POSIX_SEMAPHORE -D_GLIBCXX_USE_POSIX_SEMAPHORE -D_GNU_SOURCE -D_POSIX_READER_WRITER_LOCKS -ID:/SYB/1/cww/memory_pendant/build/config -ID:/SYB/1/cww/memory_pendant/main -ID:/AI/espressif/esp-idf-v5.4.4/components/newlib/platform_include -ID:/AI/espressif/esp-idf-v5.4.4/components/freertos/config/include -ID:/AI/espressif/esp-idf-v5.4.4/components/freertos/config/include/freertos -ID:/AI/espressif/esp-idf-v5.4.4/components/freertos/config/xtensa/include -ID:/AI/espressif/esp-idf-v5.4.4/components/freertos/FreeRTOS-Kernel/include -ID:/AI/espressif/esp-idf-v5.4.4/components/freertos/FreeRTOS-Kernel/portable/xtensa/include -ID:/AI/espressif/esp-idf-v5.4.4/components/freertos/FreeRTOS-Kernel/portable/xtensa/include/freertos -ID:/AI/espressif/esp-idf-v5.4.4/components/freertos/esp_additions/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_hw_support/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_hw_support/include/soc -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_hw_support/include/soc/esp32s3 -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_hw_support/dma/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_hw_support/ldo/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_hw_support/debug_probe/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_hw_support/port/esp32s3/. -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_hw_support/port/esp32s3/include -ID:/AI/espressif/esp-idf-v5.4.4/components/heap/include -ID:/AI/espressif/esp-idf-v5.4.4/components/heap/tlsf -ID:/AI/espressif/esp-idf-v5.4.4/components/log/include -ID:/AI/espressif/esp-idf-v5.4.4/components/soc/include -ID:/AI/espressif/esp-idf-v5.4.4/components/soc/esp32s3 -ID:/AI/espressif/esp-idf-v5.4.4/components/soc/esp32s3/include -ID:/AI/espressif/esp-idf-v5.4.4/components/soc/esp32s3/register -ID:/AI/espressif/esp-idf-v5.4.4/components/hal/platform_port/include -ID:/AI/espressif/esp-idf-v5.4.4/components/hal/esp32s3/include -ID:/AI/espressif/esp-idf-v5.4.4/components/hal/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_rom/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_rom/esp32s3/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_rom/esp32s3/include/esp32s3 -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_rom/esp32s3 -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_common/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_system/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_system/port/soc -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_system/port/include/private -ID:/AI/espressif/esp-idf-v5.4.4/components/xtensa/esp32s3/include -ID:/AI/espressif/esp-idf-v5.4.4/components/xtensa/include -ID:/AI/espressif/esp-idf-v5.4.4/components/xtensa/deprecated_include -ID:/AI/espressif/esp-idf-v5.4.4/components/lwip/include -ID:/AI/espressif/esp-idf-v5.4.4/components/lwip/include/apps -ID:/AI/espressif/esp-idf-v5.4.4/components/lwip/include/apps/sntp -ID:/AI/espressif/esp-idf-v5.4.4/components/lwip/lwip/src/include -ID:/AI/espressif/esp-idf-v5.4.4/components/lwip/port/include -ID:/AI/espressif/esp-idf-v5.4.4/components/lwip/port/freertos/include -ID:/AI/espressif/esp-idf-v5.4.4/components/lwip/port/esp32xx/include -ID:/AI/espressif/esp-idf-v5.4.4/components/lwip/port/esp32xx/include/arch -ID:/AI/espressif/esp-idf-v5.4.4/components/lwip/port/esp32xx/include/sys -ID:/SYB/1/cww/memory_pendant/components/mp_camera/include -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__esp32-camera/driver/include -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__esp32-camera/conversions/include -ID:/AI/espressif/esp-idf-v5.4.4/components/driver/deprecated -ID:/AI/espressif/esp-idf-v5.4.4/components/driver/i2c/include -ID:/AI/espressif/esp-idf-v5.4.4/components/driver/touch_sensor/include -ID:/AI/espressif/esp-idf-v5.4.4/components/driver/twai/include -ID:/AI/espressif/esp-idf-v5.4.4/components/driver/touch_sensor/esp32s3/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_pm/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_ringbuf/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_gpio/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_pcnt/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_gptimer/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_spi/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_mcpwm/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_ana_cmpr/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_i2s/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_sdmmc/include -ID:/AI/espressif/esp-idf-v5.4.4/components/sdmmc/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_sdspi/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_sdio/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_dac/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_rmt/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_tsens/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_sdm/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_i2c/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_uart/include -ID:/AI/espressif/esp-idf-v5.4.4/components/vfs/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_ledc/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_parlio/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_usb_serial_jtag/include -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__esp_jpeg/include -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__esp32_s3_eye/include -ID:/AI/espressif/esp-idf-v5.4.4/components/spiffs/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_partition/include -ID:/AI/espressif/esp-idf-v5.4.4/components/fatfs/diskio -ID:/AI/espressif/esp-idf-v5.4.4/components/fatfs/src -ID:/AI/espressif/esp-idf-v5.4.4/components/fatfs/vfs -ID:/AI/espressif/esp-idf-v5.4.4/components/wear_levelling/include -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__button/include -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__button/interface -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_adc/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_adc/interface -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_adc/esp32s3/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_adc/deprecated/include -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__esp_codec_dev/include -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__esp_codec_dev/interface -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__esp_codec_dev/device/include -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__esp_lvgl_port/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_lcd/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_lcd/interface -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_lcd/rgb/include -ID:/SYB/1/cww/memory_pendant/managed_components/lvgl__lvgl -ID:/SYB/1/cww/memory_pendant/managed_components/lvgl__lvgl/src -ID:/SYB/1/cww/memory_pendant/managed_components -ID:/SYB/1/cww/memory_pendant/managed_components/lvgl__lvgl/examples -ID:/SYB/1/cww/memory_pendant/managed_components/lvgl__lvgl/demos -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__esp_video/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_cam/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_cam/interface -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_cam/dvp/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_isp/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_mm/include -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__esp_cam_sensor/include -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__esp_sccb_intf/include -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__esp_sccb_intf/interface -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__esp_sccb_intf/sccb_i2c/include -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__led_indicator/include -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__led_strip/include -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__led_strip/interface -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_timer/include -ID:/AI/espressif/esp-idf-v5.4.4/components/mbedtls/port/include -ID:/AI/espressif/esp-idf-v5.4.4/components/mbedtls/mbedtls/include -ID:/AI/espressif/esp-idf-v5.4.4/components/mbedtls/mbedtls/library -ID:/AI/espressif/esp-idf-v5.4.4/components/mbedtls/esp_crt_bundle/include -ID:/AI/espressif/esp-idf-v5.4.4/components/mbedtls/mbedtls/3rdparty/everest/include -ID:/AI/espressif/esp-idf-v5.4.4/components/mbedtls/mbedtls/3rdparty/p256-m -ID:/AI/espressif/esp-idf-v5.4.4/components/mbedtls/mbedtls/3rdparty/p256-m/p256-m -ID:/SYB/1/cww/memory_pendant/components/mp_classifier/include -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__esp-dl/dl -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__esp-dl/dl/tool/include -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__esp-dl/dl/tensor/include -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__esp-dl/dl/base -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__esp-dl/dl/base/isa -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__esp-dl/dl/math/include -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__esp-dl/dl/model/include -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__esp-dl/dl/module/include -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__esp-dl/fbs_loader/include -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__esp-dl/vision/detect -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__esp-dl/vision/image -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__esp-dl/vision/image/isa -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__esp-dl/vision/recognition -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__esp-dl/vision/classification -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__esp-dl/audio/common -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__esp-dl/audio/speech_features -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__esp-dl/dl/base/isa/tie728 -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__esp-dl/dl/base/isa/xtensa -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__dl_fft -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__dl_fft/base -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__dl_fft/base/isa -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__esp_new_jpeg/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_jpeg/include -ID:/AI/espressif/esp-idf-v5.4.4/components/esp_driver_ppa/include -ID:/AI/espressif/esp-idf-v5.4.4/components/spi_flash/include -ID:/SYB/1/cww/memory_pendant/components/mp_controller/include -ID:/SYB/1/cww/memory_pendant/components/mp_observe/include -ID:/SYB/1/cww/memory_pendant/components/mp_recorder/include -ID:/SYB/1/cww/memory_pendant/components/mp_storage/include -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__esp-sr/esp-tts/esp_tts_chinese/include -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__esp-sr/include/esp32s3 -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__esp-sr/src/include -ID:/SYB/1/cww/memory_pendant/managed_components/espressif__cjson/cJSON -mlongcalls  -fno-builtin-memcpy -fno-builtin-memset -fno-builtin-bzero -fno-builtin-stpcpy -fno-builtin-strncpy -fdiagnostics-color=always -fdiagnostics-color=always -ffunction-sections -fdata-sections -Wall -Werror=all -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=deprecated-declarations -Wextra -Wno-error=extra -Wno-unused-parameter -Wno-sign-compare -Wno-enum-conversion -gdwarf-4 -ggdb -mdisable-hardware-atomics -Os -freorder-blocks -fmacro-prefix-map=D:/SYB/1/cww/memory_pendant=. -fmacro-prefix-map=D:/AI/espressif/esp-idf-v5.4.4=/IDF -fstrict-volatile-bitfields -fno-jump-tables -fno-tree-switch-conversion -std=gnu++2b -fno-exceptions -fno-rtti -fuse-cxa-atexit -DBUTTON_VER_MAJOR=4 -DBUTTON_VER_MINOR=2 -DBUTTON_VER_PATCH=3 -DESP_VIDEO_VER_MAJOR=2 -DESP_VIDEO_VER_MINOR=0 -DESP_VIDEO_VER_PATCH=1 -DESP_CAM_SENSOR_VER_MAJOR=2 -DESP_CAM_SENSOR_VER_MINOR=0 -DESP_CAM_SENSOR_VER_PATCH=1 -DLED_INDICATOR_VER_MAJOR=2 -DLED_INDICATOR_VER_MINOR=1 -DLED_INDICATOR_VER_PATCH=2 -MD -MT esp-idf/main/CMakeFiles/__idf_main.dir/app_main.cpp.obj -MF esp-idf\main\CMakeFiles\__idf_main.dir\app_main.cpp.obj.d -o esp-idf/main/CMakeFiles/__idf_main.dir/app_main.cpp.obj -c D:/SYB/1/cww/memory_pendant/main/app_main.cpp
+D:/SYB/1/cww/memory_pendant/main/app_main.cpp:28:10: fatal error: mp_voice.h: No such file or directory
+   28 | #include "mp_voice.h"
+      |          ^~~~~~~~~~~~
+compilation terminated.
+
+
+ninja: build stopped: subcommand failed.
+
+[0;33mBUG: component_requirements.py: mp_voice.h found in component mp_voice which is already in the requirements list of main[0m
+ninja failed with exit code 1, output of the command is in the D:\SYB\1\cww\memory_pendant\build\log\idf_py_stderr_output_236 and D:\SYB\1\cww\memory_pendant\build\log\idf_py_stdout_output_236

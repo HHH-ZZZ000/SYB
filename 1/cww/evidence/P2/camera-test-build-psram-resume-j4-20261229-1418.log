@@ -1,0 +1,108 @@
+﻿python.exe : Activating ESP-IDF 5.4
+所在位置 D:\SYB\1\cww\memory_pendant\tools\idf-local.ps1:34 字符: 15
++ ... dfExports = & "$projectRoot\.venv\Scripts\python.exe" "$env:IDF_PATH\ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Activating ESP-IDF 5.4:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Setting IDF_PATH to 'D:\AI\espressif\esp-idf-v5.4.4'.
+* Checking python version ... 3.12.15
+* Checking python dependencies ... OK
+* Deactivating the current ESP-IDF environment (if any) ... OK
+* Establishing a new ESP-IDF environment ... OK
+* Identifying shell ... powershell.exe
+* Detecting outdated tools in system ... OK - no outdated tools found
+
+Done! You can now compile ESP-IDF projects.
+Go to the project directory and run:
+
+  idf.py build
+
+ninja: Entering directory `D:\SYB\1\cww\memory_pendant\tests\target\camera\build'
+[1/70] Building C object esp-idf/xtensa/CMakeFiles/__idf_xtensa.dir/xt_trax.c.obj
+[2/70] Building C object esp-idf/xtensa/CMakeFiles/__idf_xtensa.dir/xtensa_intr.c.obj
+[3/70] Building C object esp-idf/usb/CMakeFiles/__idf_usb.dir/hub.c.obj
+[4/70] Building C object esp-idf/esp_driver_gpio/CMakeFiles/__idf_esp_driver_gpio.dir/src/rtc_io.c.obj
+[5/70] Linking C static library esp-idf\esp_driver_gpio\libesp_driver_gpio.a
+[6/70] Building C object esp-idf/esp_lcd/CMakeFiles/__idf_esp_lcd.dir/src/esp_lcd_panel_st7789.c.obj
+[7/70] Linking C static library esp-idf\xtensa\libxtensa.a
+[8/70] Building C object esp-idf/esp_lcd/CMakeFiles/__idf_esp_lcd.dir/i2c/esp_lcd_panel_io_i2c_v1.c.obj
+[9/70] Building C object esp-idf/lvgl__lvgl/CMakeFiles/__idf_lvgl__lvgl.dir/src/debugging/test/lv_test_display.c.obj
+[10/70] Linking C static library esp-idf\esp_driver_cam\libesp_driver_cam.a
+[11/70] Linking C static library esp-idf\usb\libusb.a
+[12/70] Building C object esp-idf/lvgl__lvgl/CMakeFiles/__idf_lvgl__lvgl.dir/src/draw/lv_draw_mask.c.obj
+[13/70] Building C object esp-idf/lvgl__lvgl/CMakeFiles/__idf_lvgl__lvgl.dir/src/draw/nema_gfx/lv_draw_nema_gfx_fill.c.obj
+[14/70] Building C object esp-idf/lvgl__lvgl/CMakeFiles/__idf_lvgl__lvgl.dir/src/draw/nxp/pxp/lv_pxp_cfg.c.obj
+[15/70] Building C object esp-idf/lvgl__lvgl/CMakeFiles/__idf_lvgl__lvgl.dir/src/fs/lv_fs.c.obj
+[16/70] Linking C static library esp-idf\espressif__esp_sccb_intf\libespressif__esp_sccb_intf.a
+[17/70] Building CXX object esp-idf/lvgl__lvgl/CMakeFiles/__idf_lvgl__lvgl.dir/src/libs/gltf/gltf_data/lv_gltf_data_cache.cpp.obj
+[18/70] Linking C static library esp-idf\esp_lcd\libesp_lcd.a
+[19/70] Linking C static library esp-idf\wear_levelling\libwear_levelling.a
+[20/70] Linking C static library esp-idf\espressif__button\libespressif__button.a
+[21/70] Building C object esp-idf/lvgl__lvgl/CMakeFiles/__idf_lvgl__lvgl.dir/examples/widgets/arc/lv_example_arc_event.c.obj
+[22/70] Linking C static library esp-idf\espressif__esp_cam_sensor\libespressif__esp_cam_sensor.a
+[23/70] Linking C static library esp-idf\espressif__usb_host_uvc\libespressif__usb_host_uvc.a
+[24/70] Linking C static library esp-idf\espressif__led_strip\libespressif__led_strip.a
+[25/70] Linking C static library esp-idf\fatfs\libfatfs.a
+[26/70] Linking C static library esp-idf\spiffs\libspiffs.a
+[27/70] Linking C static library esp-idf\espressif__esp_jpeg\libespressif__esp_jpeg.a
+[28/70] Linking C static library esp-idf\espressif__esp_video\libespressif__esp_video.a
+[29/70] Linking C static library esp-idf\espressif__esp_codec_dev\libespressif__esp_codec_dev.a
+[30/70] Linking C static library esp-idf\espressif__led_indicator\libespressif__led_indicator.a
+[31/70] Linking C static library esp-idf\protobuf-c\libprotobuf-c.a
+[32/70] Linking C static library esp-idf\console\libconsole.a
+[33/70] Linking C static library esp-idf\espressif__esp32-camera\libespressif__esp32-camera.a
+[34/70] Linking C static library esp-idf\espressif__dl_fft\libespressif__dl_fft.a
+[35/70] Building ASM object esp-idf/espressif__esp-dl/CMakeFiles/__idf_espressif__esp-dl.dir/dl/base/isa/tie728/dl_tie728_s16_mul2d.S.obj
+[36/70] Linking C static library esp-idf\unity\libunity.a
+[37/70] Linking C static library esp-idf\esp_https_server\libesp_https_server.a
+[38/70] Linking C static library esp-idf\protocomm\libprotocomm.a
+[39/70] Linking C static library esp-idf\json\libjson.a
+[40/70] Linking C static library esp-idf\mp_observe\libmp_observe.a
+[41/70] Linking C static library esp-idf\espressif__cjson\libespressif__cjson.a
+[42/70] Linking C static library esp-idf\app_trace\libapp_trace.a
+[43/70] Linking C static library esp-idf\cmock\libcmock.a
+[44/70] Linking C static library esp-idf\espressif__esp-dsp\libespressif__esp-dsp.a
+[45/70] Linking C static library esp-idf\esp_eth\libesp_eth.a
+[46/70] Linking C static library esp-idf\esp_hid\libesp_hid.a
+[47/70] Linking C static library esp-idf\espressif__esp-dl\libespressif__esp-dl.a
+[48/70] Linking C static library esp-idf\esp_local_ctrl\libesp_local_ctrl.a
+[49/70] Linking C static library esp-idf\espcoredump\libespcoredump.a
+[50/70] Linking C static library esp-idf\nvs_sec_provider\libnvs_sec_provider.a
+[51/70] Linking C static library esp-idf\mqtt\libmqtt.a
+[52/70] Linking C static library esp-idf\perfmon\libperfmon.a
+[53/70] Linking C static library esp-idf\rt\librt.a
+[54/70] Linking C static library esp-idf\touch_element\libtouch_element.a
+[55/70] Linking C static library esp-idf\wifi_provisioning\libwifi_provisioning.a
+[56/70] Linking C static library esp-idf\mp_controller\libmp_controller.a
+[57/70] Linking C static library esp-idf\espressif__esp-sr\libespressif__esp-sr.a
+[58/70] Performing build step for 'bootloader'
+[1/1] C:\WINDOWS\system32\cmd.exe /C "cd /D D:\SYB\1\cww\memory_pendant\tests\target\camera\build\bootloader\esp-idf\esptool_py && D:\SYB\1\cww\memory_pendant\.venv\Scripts\python.exe D:/AI/espressif/esp-idf-v5.4.4/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 D:/SYB/1/cww/memory_pendant/tests/target/camera/build/bootloader/bootloader.bin"
+
+Bootloader binary size 0x51d0 bytes. 0x2e30 bytes (36%) free.
+
+
+[59/70] No install step for 'bootloader'
+[60/70] Completed 'bootloader'
+[61/70] Linking C static library esp-idf\lvgl__lvgl\liblvgl__lvgl.a
+[62/70] Linking CXX static library esp-idf\espressif__esp_lvgl_port\liblvgl_port_lib.a
+[63/70] Linking C static library esp-idf\espressif__esp32_s3_eye\libespressif__esp32_s3_eye.a
+[64/70] Linking C static library esp-idf\mp_camera\libmp_camera.a
+[65/70] Linking C static library esp-idf\main\libmain.a
+[66/70] Linking C static library esp-idf\mp_classifier\libmp_classifier.a
+[67/70] Generating ld/sections.ld
+[68/70] Linking CXX executable camera_tests.elf
+[69/70] Generating binary image from built executable
+esptool.py v4.14.0
+
+Creating esp32s3 image...
+
+Merged 2 ELF sections
+
+Successfully created esp32s3 image.
+
+Generated D:/SYB/1/cww/memory_pendant/tests/target/camera/build/camera_tests.bin
+[70/70] C:\WINDOWS\system32\cmd.exe /C "cd /D D:\SYB\1\cww\memory_pendant\tests\target\camera\build\esp-idf\esptool_py && D:\SYB\1\cww\memory_pendant\.venv\Scripts\python.exe D:/AI/espressif/esp-idf-v5.4.4/components/partition_table/check_sizes.py --offset 0x8000 partition --type app D:/SYB/1/cww/memory_pendant/tests/target/camera/build/partition_table/partition-table.bin D:/SYB/1/cww/memory_pendant/tests/target/camera/build/camera_tests.bin"
+camera_tests.bin binary size 0x4c770 bytes. Smallest app partition is 0x100000 bytes. 0xb3890 bytes (70%) free.
+
+exit=0

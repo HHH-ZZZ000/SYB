@@ -1,0 +1,19 @@
+{
+  "result": "PASS",
+  "source_serial_log": "D:\\SYB\\1\\cww\\evidence\\P2\\main-p2-capture-3-block-read.log",
+  "session": 1,
+  "capture_id": 1,
+  "width": 240,
+  "height": 240,
+  "format": "RGB565",
+  "source_byte_order": "rgb565be",
+  "rgb565_bytes": 115200,
+  "base64_chunks": 400,
+  "sha256_expected": "278ff48aeceaaaaf3e0915f56ddb72a3b6bbf28dfaa39e2a3d8a3c7fd49a676c",
+  "sha256_actual": "278ff48aeceaaaaf3e0915f56ddb72a3b6bbf28dfaa39e2a3d8a3c7fd49a676c",
+  "raw_file": "D:\\SYB\\1\\cww\\evidence\\P2\\capture_000001.rgb565",
+  "png_file": "D:\\SYB\\1\\cww\\evidence\\P2\\capture_000001.png",
+  "png_bytes": 46016,
+  "png_sha256": "dff2d79efaf5de091d8858efeefb8d2e536d794e62ca504072b37de536c00166",
+  "hardware_origin": "decoded from ESP32-S3-EYE serial FRAME_CHUNK records; no synthetic pixels"
+}

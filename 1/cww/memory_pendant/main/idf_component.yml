@@ -1,0 +1,10 @@
+dependencies:
+  idf: ">=5.4,<5.5"
+  espressif/esp-dl: "3.3.9"
+  espressif/esp-sr: "^2.0.0"
+  espressif/esp32-camera: "^2.1.6"
+  espressif/button: "^4.2.3"
+  espressif/esp32_s3_eye:
+    version: "^6.0.0"
+    rules:
+      - if: "target == esp32s3"

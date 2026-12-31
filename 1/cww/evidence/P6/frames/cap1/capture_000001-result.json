@@ -1,0 +1,19 @@
+{
+  "result": "PASS",
+  "source_serial_log": "D:\\SYB\\1\\cww\\evidence\\P6\\main-p6-voice-catdog-cancel-20261229-2022.log",
+  "session": 1,
+  "capture_id": 1,
+  "width": 240,
+  "height": 240,
+  "format": "RGB565",
+  "source_byte_order": "rgb565be",
+  "rgb565_bytes": 115200,
+  "base64_chunks": 400,
+  "sha256_expected": "e66e79a45a54d14820c44253ff10b88457f66158fcf00a01829f8f58a894c94d",
+  "sha256_actual": "e66e79a45a54d14820c44253ff10b88457f66158fcf00a01829f8f58a894c94d",
+  "raw_file": "D:\\SYB\\1\\cww\\evidence\\P6\\frames\\cap1\\capture_000001.rgb565",
+  "png_file": "D:\\SYB\\1\\cww\\evidence\\P6\\frames\\cap1\\capture_000001.png",
+  "png_bytes": 60066,
+  "png_sha256": "2b7333e7247c0a90fbca1be324c02b1357cb02640d2d0109b290780b2f605cae",
+  "hardware_origin": "decoded from ESP32-S3-EYE serial FRAME_CHUNK records; no synthetic pixels"
+}

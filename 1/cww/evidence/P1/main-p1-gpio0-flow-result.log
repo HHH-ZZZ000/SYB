@@ -1,0 +1,5 @@
+source=D:\SYB\1\cww\evidence\P1\main-p1-gpio0-flow.log
+session=1 states=IDLE -> COMMAND -> CAPTURE -> RECORD -> INFER -> SAVE -> FEEDBACK -> IDLE
+session=2 states=IDLE -> COMMAND -> CAPTURE -> RECORD -> INFER -> SAVE -> FEEDBACK -> IDLE
+GPIO0_HARDWARE_FLOWS=2_passed
+FINAL_ACTIVE_SESSION=none

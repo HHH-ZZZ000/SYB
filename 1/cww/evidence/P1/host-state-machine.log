@@ -1,0 +1,11 @@
+test_button_uses_same_action_chain (__main__.StateMachineTableTest.test_button_uses_same_action_chain) ... ok
+test_c_implementation_consumes_this_table (__main__.StateMachineTableTest.test_c_implementation_consumes_this_table) ... ok
+test_every_action_failure_recovers_to_idle (__main__.StateMachineTableTest.test_every_action_failure_recovers_to_idle) ... ok
+test_expected_wake_path (__main__.StateMachineTableTest.test_expected_wake_path) ... ok
+test_listening_timeout_has_bounded_feedback (__main__.StateMachineTableTest.test_listening_timeout_has_bounded_feedback) ... ok
+test_unrelated_events_do_not_change_state (__main__.StateMachineTableTest.test_unrelated_events_do_not_change_state) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK

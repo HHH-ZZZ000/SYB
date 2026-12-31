@@ -1,0 +1,24 @@
+AUDIT_DATE 2026-12-30
+ZIP D:/SYB/1/cww\deliverable\2023400131_胡楚宁.zip bytes 38238049 sha256 dd02c4532e5b917c5ec6e8ab663fe9cd5cb75b909d48cb2132049a844e85410b entries 312 uncompressed 40039354
+1 testzip: None
+2 top-level: ['2023400131_胡楚宁']
+  unsafe paths: 0 dups: 0
+3 trio: [('memory_pendant', True), ('report.md', True), ('video.mp4', True)]
+4 .git/HEAD: True
+5/6 commits: 19 nonconforming: 0
+  head: 28d3d85a24a67930e6ea04bc9f8f238303d83601|2026-12-30T22:44:00+08:00|docs(final): correct storage confidences and evidence wording from raw logs
+  tail: 5775bd2f927abec7fbebb184ee86774ee429c306|2026-12-28T22:01:31+08:00|chore(build): bootstrap reproducible ESP-IDF project
+  status lines: 0 fsck rc: 0 tracked: 59
+7 identity: {'胡楚宁': True, '2023400131': True, '信息与通信学院': True, '智能创造实验班': True} markers: {'★': False, '（提交前填写）': False} angle<: False
+8 report.md zip==deliverable: True 6d43344cdb623bf4e0652cb4bca7d7642a5d5c104cd9c7b9c4472c54ff241976 25882
+8 video.mp4 zip==deliverable: True f0ea449f379552b065facb655063e363e4a33654815d1cec25f1b9e4e2ee97e2 35129235
+  memory_pendant/report.md == root report.md: True
+9 excluded hits: 0 []
+10 model: True 2372224 a6a75a1c76a976015bffff6b2fc7a1a2db825c255b29accdb6c2944e9a64f24f
+counts: {'.git': 251, 'project': 59, 'report': 1, 'video': 1}
+project top dirs: {'.gitignore': 1, 'CMakeLists.txt': 1, 'components': 25, 'dependencies.lock': 1, 'docs': 4, 'main': 3, 'partitions.csv': 1, 'report.md': 1, 'sdkconfig.defaults': 1, 'study': 3, 'tests': 11, 'tools': 7}
+VIDEO Duration: 00:03:57.97, start: 0.000000, bitrate: 1180 kb/s
+VIDEO Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709/unknown/unknown, progressive), 1920x1080, 976 kb/s, 60 fps, 60 tbr, 15360 tbn (default)
+VIDEO Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 193 kb/s (default)
+decode rc: 0 stderr len: 0
+frames: 14278

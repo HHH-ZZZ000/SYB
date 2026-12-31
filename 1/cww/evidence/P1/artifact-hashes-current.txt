@@ -1,0 +1,4 @@
+D:\SYB\1\cww\memory_pendant\build\memory_pendant.bin|595840|b5c7cddb3aa1f24c4c98cdc802909ea1952f69d362cc61f164ea71314e236672
+D:\SYB\1\cww\memory_pendant\build\bootloader\bootloader.bin|20944|2a0f114a02e49ed770699b27efd5dba45dd85b4b52fd02da5707c6f54fb76066
+D:\SYB\1\cww\memory_pendant\build\partition_table\partition-table.bin|3072|4aadc3756e3f2631930c26af47a57c467db1ee89c25530a4c3743498d6c7cfd2
+D:\SYB\1\cww\memory_pendant\tests\target\state_machine\build\state_machine_tests.bin|180064|0fb2104f3861f7a9ae20784d911347cf4533de2f9f31f66ae737433479f41d32
